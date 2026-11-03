@@ -1,0 +1,6 @@
+.env
+.env.*.local
+/dist/*.zip
+.DS_Store
+Thumbs.db
+.idea/

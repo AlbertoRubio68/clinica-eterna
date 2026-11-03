@@ -1,0 +1,139 @@
+:root {
+	--ce-color-ink: #26312e;
+	--ce-color-forest: #23443e;
+	--ce-color-forest-hover: #18352f;
+	--ce-color-sage: #dfe7e0;
+	--ce-color-sage-soft: #edf0e9;
+	--ce-color-sage-deep: #d3ded6;
+	--ce-color-paper: #f7f5f0;
+	--ce-color-white: #fff;
+	--ce-color-white-rgb: 255, 255, 255;
+	--ce-color-forest-rgb: 35, 68, 62;
+	--ce-color-clay: #b47b64;
+	--ce-color-clay-rgb: 180, 123, 100;
+	--ce-color-muted: #68736e;
+	--ce-color-line: #dedcd5;
+	--ce-color-focus: #9b563c;
+
+	--ce-font-body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+	--ce-font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+	--ce-space-1: 0.5rem;
+	--ce-space-2: 0.875rem;
+	--ce-space-3: 1.25rem;
+	--ce-space-4: 2rem;
+	--ce-space-5: 3rem;
+	--ce-space-6: 5rem;
+	--ce-content-width: 1180px;
+	--ce-radius: 2px;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+	font-family: var(--ce-font-body);
+}
+
+body {
+	margin: 0;
+	color: var(--ce-color-ink);
+	background: var(--ce-color-white);
+	line-height: 1.65;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--ce-color-ink);
+	font-family: var(--ce-font-display);
+	font-weight: 400;
+	line-height: 1.12;
+}
+
+a {
+	color: var(--ce-color-forest);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	color: var(--ce-color-forest-hover);
+}
+
+:focus-visible {
+	outline: 2px solid var(--ce-color-focus);
+	outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+	border-radius: var(--ce-radius);
+}
+
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+.button,
+.wp-block-button__link {
+	border: 1px solid var(--ce-color-forest);
+	background: var(--ce-color-forest);
+	color: var(--ce-color-white);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover,
+input[type="submit"]:hover,
+.button:hover,
+.wp-block-button__link:hover {
+	border-color: var(--ce-color-forest-hover);
+	background: var(--ce-color-forest-hover);
+	color: var(--ce-color-white);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
+input[type="number"],
+select,
+textarea {
+	border: 1px solid var(--ce-color-line);
+	background-color: var(--ce-color-white);
+	color: var(--ce-color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}

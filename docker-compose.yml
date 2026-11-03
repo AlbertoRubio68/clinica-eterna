@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${WORDPRESS_DB_NAME:-clinica_eterna}
+      MARIADB_USER: ${WORDPRESS_DB_USER:-clinica}
+      MARIADB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-clinica_eterna_local}
+      MARIADB_ROOT_PASSWORD: ${WORDPRESS_DB_ROOT_PASSWORD:-clinica_eterna_root_local}
+    volumes:
+      - database_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-clinica_eterna}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-clinica}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-clinica_eterna_local}
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./wp-content/themes/clinica-eterna:/var/www/html/wp-content/themes/clinica-eterna
+
+volumes:
+  database_data:
+  wordpress_data:
