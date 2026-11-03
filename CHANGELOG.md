@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 3.0.0 — 2026-11-03
+
+- Añade plantillas editables y fallbacks seguros para About, Contacto, FAQs y páginas legales, sin publicar datos no confirmados.
+- Implementa el archivo visual del Blog, la entrada individual con artículos relacionados y navegación anterior/siguiente.
+- Refuerza la compatibilidad opcional con Polylang mostrando códigos de idioma y documenta su configuración.
+- Fija Docker en `http://localhost:8080`, añade validación reproducible y documenta migración a Arsys, flujo desde Figma, accesibilidad y rendimiento.
+
 ## 2.9.0 — 2026-11-03
 
 - Añade la página de `Tricología y medicina capilar` con plantilla asignable y fallback automático por slug.

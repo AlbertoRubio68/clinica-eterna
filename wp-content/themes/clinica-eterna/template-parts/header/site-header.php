@@ -69,6 +69,7 @@ $language_items = clinica_eterna_get_language_switcher_items();
 								<?php
 								$url          = isset( $language['url'] ) ? $language['url'] : '';
 								$name         = isset( $language['name'] ) ? $language['name'] : '';
+								$code         = isset( $language['code'] ) ? $language['code'] : $name;
 								$current_lang = ! empty( $language['current_lang'] );
 
 								if ( ! $url || ! $name ) {
@@ -76,7 +77,7 @@ $language_items = clinica_eterna_get_language_switcher_items();
 								}
 								?>
 								<li class="language-switcher__item<?php echo $current_lang ? ' is-current' : ''; ?>">
-									<a href="<?php echo esc_url( $url ); ?>"<?php echo $current_lang ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $name ); ?></a>
+									<a href="<?php echo esc_url( $url ); ?>" title="<?php echo esc_attr( $name ); ?>"<?php echo $current_lang ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $code ); ?></a>
 								</li>
 							<?php endforeach; ?>
 						</ul>

@@ -14,7 +14,5 @@ if [[ ! -f "$ROOT_DIR/.env" ]]; then
 fi
 
 docker compose -f "$ROOT_DIR/docker-compose.yml" --project-directory "$ROOT_DIR" up -d
-WEB_PORT="$(sed -n 's/^WEB_PORT=//p' "$ROOT_DIR/.env" | head -n 1)"
-WEB_PORT="${WEB_PORT:-8080}"
-echo "WordPress está iniciando en http://localhost:$WEB_PORT"
+echo 'WordPress está iniciando en http://localhost:8080'
 echo 'Completa el asistente de instalación en el navegador.'

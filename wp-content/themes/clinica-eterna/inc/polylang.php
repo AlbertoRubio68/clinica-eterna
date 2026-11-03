@@ -24,10 +24,35 @@ function clinica_eterna_get_language_switcher_items() {
 
 	$languages = pll_the_languages(
 		array(
-			'raw'           => 1,
-			'hide_if_empty' => 0,
+			'raw'                    => 1,
+			'hide_if_empty'          => 0,
+			'hide_if_no_translation' => 0,
+			'show_names'             => 1,
+			'show_flags'             => 0,
 		)
 	);
 
-	return is_array( $languages ) ? $languages : array();
+	if ( ! is_array( $languages ) ) {
+		return array();
+	}
+
+	$items = array();
+
+	foreach ( $languages as $language ) {
+		if ( empty( $language['url'] ) ) {
+			continue;
+		}
+
+		$slug = ! empty( $language['slug'] ) ? sanitize_key( $language['slug'] ) : '';
+		$name = ! empty( $language['name'] ) ? $language['name'] : $slug;
+
+		$items[] = array(
+			'url'          => $language['url'],
+			'name'         => $name,
+			'code'         => $slug ? strtoupper( $slug ) : $name,
+			'current_lang' => ! empty( $language['current_lang'] ),
+		);
+	}
+
+	return $items;
 }
