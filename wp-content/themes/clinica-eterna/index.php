@@ -18,11 +18,9 @@ get_header();
 		<div class="ce-post-list">
 			<?php while ( have_posts() ) : the_post(); ?>
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'ce-post-card' ); ?>>
-					<?php if ( has_post_thumbnail() ) : ?>
-						<a class="ce-post-card__image" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
-							<?php the_post_thumbnail( 'large' ); ?>
-						</a>
-					<?php endif; ?>
+					<a class="ce-post-card__image" href="<?php the_permalink(); ?>">
+						<?php echo clinica_eterna_get_post_image( get_the_ID(), 'large', '', 'ce-post-card__image-media' ); ?>
+					</a>
 					<div class="ce-post-card__content">
 						<?php the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '">', '</a></h2>' ); ?>
 						<div class="entry-summary"><?php the_excerpt(); ?></div>

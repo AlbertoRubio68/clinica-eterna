@@ -15,42 +15,54 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function clinica_eterna_enqueue_styles() {
-	$version  = clinica_eterna_get_theme_version();
-	$base_uri = get_theme_file_uri( 'assets/css/' );
+	$version = clinica_eterna_get_theme_version();
 
-	wp_enqueue_style(
-		'clinica-eterna-style',
-		get_theme_file_uri( 'style.css' ),
-		array(),
-		$version
+	$styles = array(
+		'clinica-eterna-style'  => array(
+			'file'         => 'style.css',
+			'dependencies' => array(),
+		),
+		'clinica-eterna-tokens' => array(
+			'file'         => 'assets/css/tokens.css',
+			'dependencies' => array( 'clinica-eterna-style' ),
+		),
+		'clinica-eterna-header' => array(
+			'file'         => 'assets/css/header.css',
+			'dependencies' => array( 'clinica-eterna-tokens' ),
+		),
+		'clinica-eterna-home'   => array(
+			'file'         => 'assets/css/home.css',
+			'dependencies' => array( 'clinica-eterna-header' ),
+		),
+		'clinica-eterna-tienda' => array(
+			'file'         => 'assets/css/tienda.css',
+			'dependencies' => array( 'clinica-eterna-home' ),
+		),
 	);
 
-	wp_enqueue_style(
-		'clinica-eterna-tokens',
-		$base_uri . 'tokens.css',
-		array( 'clinica-eterna-style' ),
-		$version
-	);
-
-	wp_enqueue_style(
-		'clinica-eterna-header',
-		$base_uri . 'header.css',
-		array( 'clinica-eterna-tokens' ),
-		$version
-	);
-
-	wp_enqueue_style(
-		'clinica-eterna-home',
-		$base_uri . 'home.css',
-		array( 'clinica-eterna-header' ),
-		$version
-	);
-
-	wp_enqueue_style(
-		'clinica-eterna-tienda',
-		$base_uri . 'tienda.css',
-		array( 'clinica-eterna-home' ),
-		$version
-	);
+	foreach ( $styles as $handle => $style ) {
+		wp_enqueue_style(
+			$handle,
+			get_theme_file_uri( $style['file'] ),
+			$style['dependencies'],
+			$version
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'clinica_eterna_enqueue_styles' );
+
+/**
+ * Carga la navegación móvil sin dependencias externas.
+ *
+ * @return void
+ */
+function clinica_eterna_enqueue_scripts() {
+	wp_enqueue_script(
+		'clinica-eterna-navigation',
+		get_theme_file_uri( 'assets/js/navigation.js' ),
+		array(),
+		clinica_eterna_get_theme_version(),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'clinica_eterna_enqueue_scripts' );

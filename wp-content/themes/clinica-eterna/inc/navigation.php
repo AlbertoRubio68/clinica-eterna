@@ -17,8 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 function clinica_eterna_register_menus() {
 	register_nav_menus(
 		array(
-			'primary' => __( 'Menú principal', 'clinica-eterna' ),
-			'footer'  => __( 'Menú de pie', 'clinica-eterna' ),
+			'primary'    => __( 'Menú principal', 'clinica-eterna' ),
+			'header_cta' => __( 'CTA de reserva en cabecera', 'clinica-eterna' ),
+			'legal'      => __( 'Menú legal', 'clinica-eterna' ),
+			'footer'     => __( 'Menú de pie', 'clinica-eterna' ),
 		)
 	);
 }

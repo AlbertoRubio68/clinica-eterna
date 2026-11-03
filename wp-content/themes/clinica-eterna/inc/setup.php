@@ -41,5 +41,9 @@ function clinica_eterna_setup() {
 			'style',
 		)
 	);
+
+	add_image_size( 'clinica-eterna-hero', 1600, 900, true );
+	add_image_size( 'clinica-eterna-card', 800, 600, true );
+	add_image_size( 'clinica-eterna-square', 800, 800, true );
 }
 add_action( 'after_setup_theme', 'clinica_eterna_setup' );

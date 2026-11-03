@@ -28,3 +28,183 @@ function clinica_eterna_get_theme_version() {
 
 	return $version;
 }
+
+/**
+ * Devuelve la URL de contacto para los CTAs de reserva.
+ *
+ * @return string
+ */
+function clinica_eterna_get_contact_url() {
+	return clinica_eterna_get_page_url( 'contacto', '/contacto/' );
+}
+
+/**
+ * Devuelve una página en el idioma actual cuando Polylang está disponible.
+ *
+ * @param int|WP_Post $page Página o ID de página original.
+ * @return WP_Post|null
+ */
+function clinica_eterna_get_translated_page( $page ) {
+	if ( is_numeric( $page ) ) {
+		$page = get_post( absint( $page ) );
+	}
+
+	if ( ! $page instanceof WP_Post ) {
+		return null;
+	}
+
+	if ( function_exists( 'pll_get_post' ) ) {
+		$translated_id = pll_get_post( $page->ID );
+
+		if ( $translated_id ) {
+			$translated_page = get_post( $translated_id );
+
+			if ( $translated_page instanceof WP_Post ) {
+				return $translated_page;
+			}
+		}
+	}
+
+	return $page;
+}
+
+/**
+ * Devuelve una página por slug, resolviendo su traducción si procede.
+ *
+ * @param string $slug Slug canónico de la página.
+ * @return WP_Post|null
+ */
+function clinica_eterna_get_page_by_slug( $slug ) {
+	$page = get_page_by_path( sanitize_title( $slug ), OBJECT, 'page' );
+
+	return clinica_eterna_get_translated_page( $page );
+}
+
+/**
+ * Devuelve la URL de una página o una ruta interna de fallback.
+ *
+ * @param string $slug Slug canónico de la página.
+ * @param string $fallback_path Ruta interna sin dominio.
+ * @return string
+ */
+function clinica_eterna_get_page_url( $slug, $fallback_path = '/' ) {
+	$page = clinica_eterna_get_page_by_slug( $slug );
+
+	if ( $page instanceof WP_Post ) {
+		$page_url = get_permalink( $page );
+
+		if ( $page_url ) {
+			return $page_url;
+		}
+	}
+
+	return home_url( '/' . ltrim( $fallback_path, '/' ) );
+}
+
+/**
+ * Devuelve clases CSS sanitizadas y consistentes para un componente.
+ *
+ * @param string          $base_class Clase base.
+ * @param string[]        $modifiers Modificadores del componente.
+ * @param string[]|string $additional Clases adicionales.
+ * @return string
+ */
+function clinica_eterna_get_css_classes( $base_class, $modifiers = array(), $additional = array() ) {
+	$classes = array( sanitize_html_class( $base_class ) );
+
+	foreach ( (array) $modifiers as $modifier ) {
+		$modifier = sanitize_html_class( $modifier );
+
+		if ( $modifier ) {
+			$classes[] = $modifier;
+		}
+	}
+
+	foreach ( (array) $additional as $class ) {
+		$class = sanitize_html_class( $class );
+
+		if ( $class ) {
+			$classes[] = $class;
+		}
+	}
+
+	return implode( ' ', array_unique( array_filter( $classes ) ) );
+}
+
+/**
+ * Devuelve un placeholder accesible para una imagen pendiente.
+ *
+ * @param string          $label Texto del placeholder.
+ * @param string[]|string $additional Clases adicionales.
+ * @return string
+ */
+function clinica_eterna_get_image_placeholder( $label = '', $additional = array() ) {
+	$label = $label ? $label : __( 'Imagen pendiente de confirmar', 'clinica-eterna' );
+	$class = clinica_eterna_get_css_classes( 'ce-image-placeholder', array(), $additional );
+
+	return sprintf(
+		'<div class="%1$s" role="img" aria-label="%2$s"><span>%3$s</span></div>',
+		esc_attr( $class ),
+		esc_attr( $label ),
+		esc_html( $label )
+	);
+}
+
+/**
+ * Devuelve una imagen responsive de la biblioteca de medios.
+ *
+ * WordPress añade srcset, sizes, width, height y el alt del adjunto.
+ *
+ * @param int             $attachment_id ID del adjunto.
+ * @param string          $size Tamaño registrado de imagen.
+ * @param string          $alt Texto alternativo opcional.
+ * @param string[]|string $additional Clases adicionales.
+ * @return string
+ */
+function clinica_eterna_get_responsive_image( $attachment_id, $size = 'large', $alt = '', $additional = array() ) {
+	$attachment_id = absint( $attachment_id );
+
+	if ( ! $attachment_id ) {
+		return clinica_eterna_get_image_placeholder( '', $additional );
+	}
+
+	if ( ! $alt ) {
+		$alt = get_post_meta( $attachment_id, '_wp_attachment_image_alt', true );
+	}
+
+	if ( ! $alt ) {
+		$alt = get_the_title( $attachment_id );
+	}
+
+	$attributes = array(
+		'class' => clinica_eterna_get_css_classes( 'ce-responsive-image', array(), $additional ),
+		'alt'   => $alt,
+	);
+	$image  = wp_get_attachment_image( $attachment_id, $size, false, $attributes );
+
+	return $image ? $image : clinica_eterna_get_image_placeholder( '', $additional );
+}
+
+/**
+ * Devuelve la imagen destacada de una entrada o su placeholder.
+ *
+ * @param int             $post_id ID de la entrada.
+ * @param string          $size Tamaño registrado de imagen.
+ * @param string          $alt Texto alternativo opcional.
+ * @param string[]|string $additional Clases adicionales.
+ * @return string
+ */
+function clinica_eterna_get_post_image( $post_id = 0, $size = 'large', $alt = '', $additional = array() ) {
+	$post_id       = $post_id ? absint( $post_id ) : get_the_ID();
+	$attachment_id = get_post_thumbnail_id( $post_id );
+
+	if ( ! $attachment_id ) {
+		return clinica_eterna_get_image_placeholder( '', $additional );
+	}
+
+	if ( ! $alt ) {
+		$alt = get_the_title( $post_id );
+	}
+
+	return clinica_eterna_get_responsive_image( $attachment_id, $size, $alt, $additional );
+}
