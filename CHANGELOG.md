@@ -1,5 +1,52 @@
 # Registro de cambios
 
+## 2.9.0 — 2026-11-03
+
+- Añade la página de `Tricología y medicina capilar` con plantilla asignable y fallback automático por slug.
+- Reutiliza la estructura de categorías de tratamiento con contenido editable mediante bloques y CTA a Contacto.
+- Mantiene los textos pendientes sin promesas clínicas ni resultados garantizados y conserva la compatibilidad de traducción del tema.
+
+## 2.8.0 — 2026-11-03
+
+- Añade la página de `Tecnología médica` con plantilla asignable y fallback automático por slug.
+- Incluye un grid responsive con imagen placeholder y descripción editable por tecnología, además de CTA a Contacto.
+- Mantiene pendientes los nombres, marcas y equipos hasta su confirmación.
+
+## 2.7.0 — 2026-11-03
+
+- Añade la página de `Regeneración y calidad de la piel` con plantilla asignable y fallback automático por slug.
+- Reutiliza la estructura editable de categorías de tratamiento, con catálogo pendiente y CTA a Contacto.
+- Mantiene placeholders y textos pendientes sin inventar tratamientos, resultados ni afirmaciones clínicas.
+
+## 2.6.0 — 2026-11-03
+
+- Añade la página de `Objetivos` con plantilla asignable y fallback automático por slug.
+- Prioriza el contenido de bloques para que cada objetivo pueda editar su imagen y enlace, y muestra placeholders accesibles cuando todavía no hay contenido aprobado.
+- Mantiene el CTA a Contacto sin inventar objetivos, tratamientos, resultados ni afirmaciones clínicas.
+
+## 2.5.0 — 2026-11-03
+
+- Añade la plantilla asignable y el fallback automático de `Medicina estética corporal`.
+- Incluye hero, composiciones alternas y tarjetas visuales editables mediante el contenido de bloques, con placeholders cuando faltan decisiones, imágenes o tratamientos.
+- Mantiene el CTA funcional a Contacto y no inventa tratamientos, resultados ni afirmaciones clínicas.
+
+## 2.4.0 — 2026-11-03
+
+- Añade la plantilla asignable y el fallback automático de `Medicina estética facial`.
+- Generaliza el template part de categorías de tratamiento para reutilizarlo con distintas áreas.
+- Usa la imagen destacada de la Biblioteca de medios en el hero, con placeholder accesible cuando falta.
+- Mantiene el contenido de bloques editable, el CTA a Contacto y los placeholders pendientes sin inventar mensajes de eficacia médica.
+
+## 2.3.0 — 2026-11-03
+
+- Añade la plantilla asignable y el fallback automático de `Estética avanzada`.
+- Incluye hero editable, placeholder de catálogo vacío y CTA a Contacto sin inventar tratamientos concretos.
+
+## 2.2.0 — 2026-11-03
+
+- Añade la plantilla `page-tratamientos.php` para las categorías de tratamientos con hero, seis áreas alternas y CTA final.
+- Mantiene el contenido editable desde bloques, enlaces internos por slug y placeholders sin tratamientos concretos ni datos clínicos inventados.
+
 ## 2.1.0 — 2026-11-03
 
 - Implementa la portada editable: el contenido de la página tiene prioridad y, si está vacío, se muestra un scaffold responsive con hero, objetivos, tratamientos, recomendación, tecnologías, presentación, CTAs y testimonios pendientes.
