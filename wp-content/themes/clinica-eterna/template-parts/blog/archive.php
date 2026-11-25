@@ -22,7 +22,8 @@ $blog_query    = $args['query'] instanceof WP_Query ? $args['query'] : $GLOBALS[
 $archive_title = $args['title'] ? $args['title'] : ( is_home() ? get_the_title( get_option( 'page_for_posts' ) ) : get_the_archive_title() );
 $archive_title = $archive_title ? $archive_title : __( 'Blog', 'clinica-eterna' );
 ?>
-<main id="primary" class="site-main ce-blog">
+<main id="primary" class="site-main ce-blog<?php echo is_home() ? ' ce-blog--figma' : ''; ?>">
+	<?php if ( ! is_home() ) : ?>
 	<section class="ce-blog-hero" aria-labelledby="ce-blog-title">
 		<div class="ce-container ce-blog-hero__inner">
 			<p class="ce-eyebrow"><?php esc_html_e( '[Pendiente de confirmar] Actualidad', 'clinica-eterna' ); ?></p>
@@ -31,32 +32,41 @@ $archive_title = $archive_title ? $archive_title : __( 'Blog', 'clinica-eterna' 
 		</div>
 	</section>
 
+	<?php endif; ?>
+
 	<section class="ce-blog-list ce-container" aria-label="<?php esc_attr_e( 'Artículos', 'clinica-eterna' ); ?>">
-		<?php if ( $blog_query->have_posts() ) : ?>
-			<div class="ce-blog-grid">
+		<div class="ce-blog-grid">
+			<?php if ( is_home() ) : ?>
+				<header class="ce-blog-intro">
+					<?php echo clinica_eterna_get_theme_image( 'assets/images/figma-v3/about/proceso-tratamiento-seguimiento.webp', '', '', array(), 'eager' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<h1><?php esc_html_e( 'Descubre más sobre medicina estética y cuidado de la piel', 'clinica-eterna' ); ?></h1>
+				</header>
+			<?php endif; ?>
+			<?php if ( $blog_query->have_posts() ) : ?>
 				<?php
 				$post_index = 0;
 
 				while ( $blog_query->have_posts() ) :
 					$blog_query->the_post();
 					$post_index++;
-					$is_featured = 1 === $post_index;
+					$is_featured = ! is_home() && 1 === $post_index;
 					?>
 					<article id="post-<?php the_ID(); ?>" <?php post_class( $is_featured ? 'ce-blog-card ce-blog-card--featured' : 'ce-blog-card' ); ?>>
-						<a class="ce-blog-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Leer %s', 'clinica-eterna' ), get_the_title() ) ); ?>">
-							<?php echo clinica_eterna_get_post_image( get_the_ID(), 'clinica-eterna-card', get_the_title() ); ?>
-						</a>
+						<?php get_template_part( 'template-parts/blog/card-image', null, array( 'post_id' => get_the_ID(), 'class' => 'ce-blog-card__image' ) ); ?>
 						<div class="ce-blog-card__content">
 							<p class="ce-blog-card__date"><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></p>
 							<h2 class="entry-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 							<div class="ce-blog-card__excerpt"><?php the_excerpt(); ?></div>
 							<a class="ce-text-link" href="<?php the_permalink(); ?>">
-								<?php esc_html_e( 'Leer artículo', 'clinica-eterna' ); ?> <span aria-hidden="true">→</span>
+								<?php esc_html_e( 'Leer más', 'clinica-eterna' ); ?>
 							</a>
 						</div>
 					</article>
 				<?php endwhile; ?>
-			</div>
+			<?php else : ?>
+				<div class="ce-empty-state" role="status"><p><?php esc_html_e( 'Todavía no hay artículos publicados.', 'clinica-eterna' ); ?></p></div>
+			<?php endif; ?>
+		</div>
 
 			<?php if ( $blog_query->max_num_pages > 1 ) : ?>
 				<nav class="navigation pagination" aria-label="<?php esc_attr_e( 'Navegación de artículos', 'clinica-eterna' ); ?>">
@@ -77,12 +87,7 @@ $archive_title = $archive_title ? $archive_title : __( 'Blog', 'clinica-eterna' 
 					?>
 				</nav>
 			<?php endif; ?>
-		<?php else : ?>
-			<div class="ce-empty-state" role="status">
-				<h2><?php esc_html_e( 'Todavía no hay artículos publicados', 'clinica-eterna' ); ?></h2>
-				<p><?php esc_html_e( 'Cuando el administrador publique entradas, aparecerán aquí.', 'clinica-eterna' ); ?></p>
-			</div>
-		<?php endif; ?>
+
 	</section>
 </main>
 

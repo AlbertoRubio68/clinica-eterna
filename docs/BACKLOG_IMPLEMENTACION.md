@@ -14,7 +14,8 @@ Las validaciones locales del backlog se ejecutan con Docker Compose desde WSL2 c
 - Contenido editable mediante páginas normales, bloques nativos y patrones.
 - Sin ACF inicialmente.
 - Sin Elementor, Bricks ni bloques Gutenberg personalizados.
-- Figma v1 como referencia visual provisional.
+- Figma v2 como referencia visual vigente, especialmente los frames marcados con `✅` del HOME.
+- El backlog específico de adaptación visual está en [`docs/BACKLOG_FIGMA_V2.md`](BACKLOG_FIGMA_V2.md).
 - Imágenes administradas desde la Biblioteca de medios.
 - Los CTAs de reserva apuntan inicialmente a Contacto.
 - No inventar contenido clínico, legal, testimonios ni datos de contacto.

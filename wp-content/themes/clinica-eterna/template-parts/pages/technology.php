@@ -34,7 +34,7 @@ if ( have_posts() ) {
 ?>
 <main id="primary" class="site-main ce-technology">
 	<?php if ( $has_page_content ) : ?>
-		<section class="ce-content-area ce-container" aria-label="<?php echo esc_attr( sprintf( __( 'Contenido de %s', 'clinica-eterna' ), $technology_title ) ); ?>">
+		<section class="ce-editorial-page ce-editorial-page--technology" aria-label="<?php echo esc_attr( sprintf( __( 'Contenido de %s', 'clinica-eterna' ), $technology_title ) ); ?>">
 			<div class="entry-content">
 				<?php the_content(); ?>
 			</div>
@@ -76,8 +76,6 @@ if ( have_posts() ) {
 				</div>
 			</div>
 		</section>
-	<?php endif; ?>
-
 	<section class="ce-technology-cta" aria-labelledby="ce-technology-cta-title">
 		<div class="ce-container">
 			<h2 id="ce-technology-cta-title"><?php esc_html_e( '[Pendiente de confirmar] ¿Quieres conocer más?', 'clinica-eterna' ); ?></h2>
@@ -87,6 +85,7 @@ if ( have_posts() ) {
 			</a>
 		</div>
 	</section>
+	<?php endif; ?>
 </main>
 
 <?php get_footer(); ?>

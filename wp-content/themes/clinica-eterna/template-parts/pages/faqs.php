@@ -32,6 +32,11 @@ if ( have_posts() ) {
 }
 ?>
 <main id="primary" class="site-main ce-faqs">
+	<?php if ( $has_page_content ) : ?>
+		<div class="ce-editorial-page ce-editorial-page--faqs">
+			<div class="entry-content"><?php the_content(); ?></div>
+		</div>
+	<?php else : ?>
 	<section class="ce-faqs-hero" aria-labelledby="ce-faqs-title">
 		<div class="ce-container ce-faqs-hero__inner">
 			<p class="ce-eyebrow"><?php esc_html_e( '[Pendiente de confirmar] Resolvemos tus dudas', 'clinica-eterna' ); ?></p>
@@ -41,11 +46,6 @@ if ( have_posts() ) {
 	</section>
 
 	<section class="ce-faqs-content ce-container" aria-labelledby="ce-faqs-list-title">
-		<?php if ( $has_page_content ) : ?>
-			<div class="entry-content">
-				<?php the_content(); ?>
-			</div>
-		<?php else : ?>
 			<div class="ce-section-heading">
 				<p class="ce-eyebrow"><?php esc_html_e( '[Pendiente de confirmar] Preguntas', 'clinica-eterna' ); ?></p>
 				<h2 id="ce-faqs-list-title"><?php esc_html_e( 'Preguntas frecuentes', 'clinica-eterna' ); ?></h2>
@@ -57,8 +57,8 @@ if ( have_posts() ) {
 					<p><?php esc_html_e( '[Pendiente de confirmar] Respuesta revisada por la clínica.', 'clinica-eterna' ); ?></p>
 				</details>
 			</div>
-		<?php endif; ?>
 	</section>
+	<?php endif; ?>
 </main>
 
 <?php get_footer(); ?>

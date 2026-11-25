@@ -1,0 +1,224 @@
+/* Ajusta los contenedores que añade Gutenberg al diseño público. */
+:is(.ce-home-editorial, .ce-editorial-page) .editor-styles-wrapper,
+:is(.ce-home-editorial, .ce-editorial-page) .editor-styles-wrapper .is-root-container {
+	padding-inline: 0;
+}
+
+:is(.ce-home-editorial, .ce-editorial-page) .editor-styles-wrapper .is-root-container > .wp-block {
+	max-width: none;
+	margin: 0;
+}
+
+.ce-home-editorial .editor-styles-wrapper :is(
+	.ce-home-hero__inner,
+	.ce-container,
+	.ce-section-heading,
+	.ce-carousel,
+	.ce-carousel__viewport,
+	.ce-carousel__track,
+	.ce-treatment-grid,
+	.ce-testimonial-grid
+) {
+	max-width: none;
+}
+
+.ce-home-editorial :is(.ce-home-hero, .ce-home-recommendation, .ce-home-skinlab, .ce-image-card) > .wp-block-group__inner-container {
+	position: static;
+}
+
+.ce-home-editorial .editor-styles-wrapper :is(.ce-home-hero__image, .ce-home-hero__shade, .ce-home-recommendation__image, .ce-home-skinlab__image, .ce-image-card__image),
+.ce-home-editorial .editor-styles-wrapper .ce-image-card h3,
+.ce-home-editorial .editor-styles-wrapper .screen-reader-text:not(.is-selected) {
+	position: absolute;
+}
+
+.ce-home-editorial .editor-styles-wrapper :is(.ce-home-hero__image, .ce-home-hero__shade, .ce-home-recommendation__image, .ce-home-skinlab__image, .ce-theme-image) {
+	max-width: none;
+}
+
+.ce-home-editorial :is(.ce-home-recommendation, .ce-home-skinlab)::after,
+.ce-home-editorial .ce-home-hero__shade {
+	pointer-events: none;
+}
+
+.ce-home-editorial .ce-home-hero__shade .block-list-appender {
+	display: none;
+}
+
+.ce-home-editorial .editor-styles-wrapper :is(.ce-home-hero__image, .ce-home-recommendation__image, .ce-home-skinlab__image, .ce-home-about__media, .ce-image-card) .ce-theme-image :is(img, .components-resizable-box__container),
+.ce-editorial-page .editor-styles-wrapper .ce-figma-process-card .ce-image-card__image :is(img, .components-resizable-box__container) {
+	/* El editor asigna una altura automática a las imágenes de tamaño completo. */
+	height: 100% !important;
+}
+
+.ce-home-editorial .ce-carousel .wp-block-html:not(.is-selected) {
+	position: static;
+	margin: 0;
+}
+
+/* El layout de botones de Gutenberg elimina el margen del bloque hijo. */
+.ce-home-editorial .editor-styles-wrapper .ce-home-valuation .wp-block-buttons {
+	padding-block-start: 1rem;
+}
+
+/* La vista de lista permite editar también la variante que no se muestra. */
+:is(.ce-home-editorial, .ce-editorial-page) .wp-block-image:is(.ce-desktop-only, .ce-mobile-only).is-selected {
+	display: block;
+}
+
+:is(.ce-home-editorial, .ce-editorial-page) :is(.wp-block-group__inner-container, .wp-block-column):has(> .ce-mobile-only.is-selected) > .ce-desktop-only,
+:is(.ce-home-editorial, .ce-editorial-page) :is(.wp-block-group__inner-container, .wp-block-column):has(> .ce-desktop-only.is-selected) > .ce-mobile-only {
+	display: none;
+}
+
+.ce-home-editorial .screen-reader-text.is-selected {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: visible;
+	clip: auto;
+	clip-path: none;
+	white-space: normal;
+}
+
+/* Sobre nosotros y Contacto. */
+.ce-editorial-page .editor-styles-wrapper :is(
+	.ce-container,
+	.ce-testimonial-grid,
+	.ce-figma-value-grid,
+	.ce-figma-about-hero__image,
+	.ce-figma-contact-hero__image,
+	.ce-figma-about-hero__copy,
+	.ce-figma-contact-hero__copy,
+	.ce-theme-image
+) {
+	max-width: none;
+}
+
+.ce-editorial-page .editor-styles-wrapper .ce-figma-process-grid {
+	max-width: none;
+}
+
+.ce-editorial-page :is(.ce-figma-about-hero, .ce-figma-contact-hero) > .wp-block-group__inner-container {
+	position: static;
+}
+
+.ce-editorial-page .editor-styles-wrapper :is(
+	.ce-figma-about-hero__image,
+	.ce-figma-contact-hero__image,
+	.ce-figma-process-card__copy,
+	.ce-image-card__image
+) {
+	position: absolute;
+}
+
+.ce-editorial-page :is(.ce-figma-about-hero, .ce-figma-contact-hero)::after,
+.ce-editorial-page .ce-image-card__shade {
+	pointer-events: none;
+}
+
+.ce-editorial-page .editor-styles-wrapper .ce-figma-value-card h3 {
+	font-family: var(--ce-font-body);
+}
+
+.ce-editorial-page .editor-styles-wrapper .ce-figma-quote {
+	font-family: var(--ce-font-display);
+}
+
+.ce-editorial-page .editor-styles-wrapper .wp-block-button.ce-button {
+	margin-block-end: 0;
+}
+
+.ce-editorial-page .editor-styles-wrapper :is(.ce-figma-values, .ce-figma-process) > .wp-block-group__inner-container > h2 {
+	margin-block: 0.83em;
+}
+
+.ce-editorial-page .editor-styles-wrapper .ce-figma-values > .wp-block-group__inner-container > p {
+	margin-block: 1em;
+}
+
+.ce-editorial-page--about .editor-styles-wrapper .ce-testimonial-card .wp-block-quote {
+	margin: 1em 40px;
+}
+
+.ce-editorial-page--about .editor-styles-wrapper .ce-testimonial-card .wp-block-html:not(.is-selected) {
+	display: flow-root;
+	margin: 0;
+}
+
+.ce-editorial-page .ce-figma-process-card .wp-block-html:not(.is-selected) {
+	position: static;
+	margin: 0;
+}
+
+.ce-editorial-page .ce-figma-contact-map .wp-block-html:not(.is-selected) {
+	height: 100%;
+	margin: 0;
+}
+
+.ce-editorial-page .editor-styles-wrapper :is(
+	.ce-v3-hero__media, .ce-v3-banner__media, .ce-v3-treatment__media,
+	.ce-v3-cards, .ce-v3-card, .ce-v3-card .ce-image-card, .ce-v3-hero__copy, .ce-v3-hero__actions,
+	.ce-v3-banner__copy, .ce-v3-card__details
+) {
+	max-width: none;
+}
+
+.ce-editorial-page :is(.ce-v3-hero, .ce-v3-banner, .ce-v3-card .ce-image-card) > .wp-block-group__inner-container {
+	position: static;
+}
+
+.ce-editorial-page .editor-styles-wrapper :is(
+	.ce-v3-hero__media, .ce-v3-banner__media, .ce-v3-hero__actions, .ce-v3-card .ce-image-card h2
+) {
+	position: absolute;
+}
+
+.ce-editorial-page .editor-styles-wrapper :is(
+	.ce-v3-hero__media, .ce-v3-banner__media, .ce-v3-treatment__media, .ce-v3-card,
+	.ce-figma-about-hero__image, .ce-figma-contact-hero__image, .ce-figma-split__media
+) :is(img, .components-resizable-box__container) {
+	height: 100% !important;
+}
+
+.ce-editorial-page .editor-styles-wrapper :is(.ce-v3-card, .ce-v3-card .ce-image-card, .ce-v3-card__details) {
+	margin-inline: 0;
+}
+
+.ce-editorial-page .editor-styles-wrapper .ce-v3-card .ce-v3-card__details {
+	margin-inline: 1.5rem;
+}
+
+.ce-editorial-page .editor-styles-wrapper .ce-v3-card .ce-image-card h2 {
+	font-family: var(--ce-font-body);
+}
+
+@media (max-width: 767px) {
+	.ce-editorial-page .editor-styles-wrapper .ce-figma-about-hero__copy .wp-block-buttons {
+		position: absolute;
+	}
+
+	.ce-editorial-page .editor-styles-wrapper .ce-v3-card .ce-v3-card__details {
+		margin-inline: 0.5rem;
+	}
+}
+
+.ce-editorial-page--catalogue .editor-styles-wrapper .ce-v3-card .ce-image-card h3 {
+	position: absolute;
+	font-family: var(--ce-font-body);
+}
+
+.ce-editorial-page--faqs .editor-styles-wrapper .is-root-container > .ce-v4-faqs,
+.ce-editorial-page--post .editor-styles-wrapper .is-root-container > .ce-v4-post-copy {
+	margin-inline: auto;
+}
+
+.ce-editorial-page--legal .editor-styles-wrapper .is-root-container > .wp-block + .wp-block,
+.ce-editorial-page--post .editor-styles-wrapper .ce-v4-post-copy .wp-block + .wp-block {
+	margin-block-start: 1rem;
+}
+
+.ce-editorial-page--post .editor-styles-wrapper .ce-v4-post-cover .wp-block-image img {
+	height: 100% !important;
+}

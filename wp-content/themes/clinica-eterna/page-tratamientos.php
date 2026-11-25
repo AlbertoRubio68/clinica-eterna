@@ -66,7 +66,7 @@ if ( have_posts() ) {
 ?>
 <main id="primary" class="site-main ce-treatment-categories">
 	<?php if ( $has_page_content ) : ?>
-		<section class="ce-content-area ce-container" aria-label="<?php esc_attr_e( 'Contenido de categorías de tratamientos', 'clinica-eterna' ); ?>">
+		<section class="ce-editorial-page ce-editorial-page--treatments" aria-label="<?php esc_attr_e( 'Contenido de categorías de tratamientos', 'clinica-eterna' ); ?>">
 			<div class="entry-content">
 				<?php the_content(); ?>
 			</div>

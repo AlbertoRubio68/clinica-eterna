@@ -32,6 +32,11 @@ if ( have_posts() ) {
 }
 ?>
 <main id="primary" class="site-main ce-contact">
+	<?php if ( $has_page_content ) : ?>
+		<div class="ce-editorial-page ce-editorial-page--contact" aria-label="<?php echo esc_attr( sprintf( __( 'Información de %s', 'clinica-eterna' ), $contact_title ) ); ?>">
+			<div class="entry-content"><?php the_content(); ?></div>
+		</div>
+	<?php else : ?>
 	<section class="ce-contact-hero" aria-labelledby="ce-contact-title">
 		<div class="ce-container ce-contact-hero__inner">
 			<div>
@@ -77,6 +82,8 @@ if ( have_posts() ) {
 			<p><?php esc_html_e( 'Configura el contenido de esta página cuando se haya aprobado el canal de contacto y reserva.', 'clinica-eterna' ); ?></p>
 		</div>
 	</section>
+	<?php endif; ?>
+	<?php get_template_part( 'template-parts/pages/contact-request' ); ?>
 </main>
 
 <?php get_footer(); ?>

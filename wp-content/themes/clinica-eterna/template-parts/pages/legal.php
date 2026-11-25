@@ -34,7 +34,6 @@ if ( have_posts() ) {
 <main id="primary" class="site-main ce-legal">
 	<section class="ce-legal-hero" aria-labelledby="ce-legal-title">
 		<div class="ce-container ce-legal-hero__inner">
-			<p class="ce-eyebrow"><?php esc_html_e( 'Información del sitio', 'clinica-eterna' ); ?></p>
 			<h1 id="ce-legal-title"><?php echo esc_html( $legal_title ); ?></h1>
 		</div>
 	</section>

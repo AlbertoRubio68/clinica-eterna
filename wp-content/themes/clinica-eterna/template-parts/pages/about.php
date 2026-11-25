@@ -35,11 +35,9 @@ if ( have_posts() ) {
 ?>
 <main id="primary" class="site-main ce-about">
 	<?php if ( $has_page_content ) : ?>
-		<section class="ce-content-area ce-container" aria-label="<?php echo esc_attr( sprintf( __( 'Contenido de %s', 'clinica-eterna' ), $about_title ) ); ?>">
-			<div class="entry-content">
-				<?php the_content(); ?>
-			</div>
-		</section>
+		<div class="ce-editorial-page ce-editorial-page--about" aria-label="<?php echo esc_attr( sprintf( __( 'Contenido de %s', 'clinica-eterna' ), $about_title ) ); ?>">
+			<div class="entry-content"><?php the_content(); ?></div>
+		</div>
 	<?php else : ?>
 		<section class="ce-about-hero" aria-labelledby="ce-about-title">
 			<div class="ce-container ce-about-hero__inner">
@@ -76,15 +74,17 @@ if ( have_posts() ) {
 		</section>
 	<?php endif; ?>
 
-	<section class="ce-editorial-cta" aria-labelledby="ce-about-cta-title">
-		<div class="ce-container">
-			<h2 id="ce-about-cta-title"><?php esc_html_e( '[Pendiente de confirmar] ¿Quieres hablar con la clínica?', 'clinica-eterna' ); ?></h2>
-			<p><?php esc_html_e( '[Pendiente de confirmar] Texto de cierre y siguiente paso.', 'clinica-eterna' ); ?></p>
-			<a class="button" href="<?php echo esc_url( $contact_url ); ?>">
-				<?php esc_html_e( 'Contactar con la clínica', 'clinica-eterna' ); ?>
-			</a>
-		</div>
-	</section>
+	<?php if ( ! $has_page_content ) : ?>
+		<section class="ce-editorial-cta" aria-labelledby="ce-about-cta-title">
+			<div class="ce-container">
+				<h2 id="ce-about-cta-title"><?php esc_html_e( '[Pendiente de confirmar] ¿Quieres hablar con la clínica?', 'clinica-eterna' ); ?></h2>
+				<p><?php esc_html_e( '[Pendiente de confirmar] Texto de cierre y siguiente paso.', 'clinica-eterna' ); ?></p>
+				<a class="button" href="<?php echo esc_url( $contact_url ); ?>">
+					<?php esc_html_e( 'Contactar con la clínica', 'clinica-eterna' ); ?>
+				</a>
+			</div>
+		</section>
+	<?php endif; ?>
 </main>
 
 <?php get_footer(); ?>

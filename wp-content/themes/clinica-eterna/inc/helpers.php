@@ -151,6 +151,71 @@ function clinica_eterna_get_image_placeholder( $label = '', $additional = array(
 }
 
 /**
+ * Devuelve una imagen incluida en el tema, opcionalmente con variante móvil.
+ *
+ * Se usa para recursos visuales aportados junto al tema cuando todavía no se
+ * han cargado en la Biblioteca de medios. Los contenidos editoriales siguen
+ * viviendo en WordPress y no se deducen de la imagen.
+ *
+ * @param string          $path Ruta relativa a la imagen de escritorio.
+ * @param string          $alt Texto alternativo.
+ * @param string          $mobile_path Ruta relativa opcional para móvil.
+ * @param string[]|string $additional Clases adicionales.
+ * @param string          $loading Estrategia de carga.
+ * @param string          $fetchpriority Prioridad de descarga (`high`, `low` o `auto`).
+ * @return string
+ */
+function clinica_eterna_get_theme_image( $path, $alt = '', $mobile_path = '', $additional = array(), $loading = 'lazy', $fetchpriority = '' ) {
+	$path = ltrim( (string) $path, '/' );
+
+	if ( ! $path || ! file_exists( get_theme_file_path( $path ) ) ) {
+		return '';
+	}
+
+	$mobile_path = ltrim( (string) $mobile_path, '/' );
+	$mobile_file = $mobile_path ? get_theme_file_path( $mobile_path ) : '';
+	$mobile_path = $mobile_path && file_exists( $mobile_file ) ? $mobile_path : '';
+	$loading     = in_array( $loading, array( 'lazy', 'eager' ), true ) ? $loading : 'lazy';
+	$fetchpriority = in_array( $fetchpriority, array( 'high', 'low', 'auto' ), true ) ? $fetchpriority : '';
+	$class       = clinica_eterna_get_css_classes( 'ce-theme-image', array(), $additional );
+	$dimensions  = getimagesize( get_theme_file_path( $path ) );
+	$attributes  = array(
+		'class'    => $class,
+		'src'      => get_theme_file_uri( $path ),
+		'alt'      => $alt,
+		'loading'  => $loading,
+		'decoding' => 'async',
+	);
+
+	if ( is_array( $dimensions ) ) {
+		$attributes['width']  = absint( $dimensions[0] );
+		$attributes['height'] = absint( $dimensions[1] );
+	}
+
+	if ( $fetchpriority ) {
+		$attributes['fetchpriority'] = $fetchpriority;
+	}
+
+	$attribute_html = '';
+
+	foreach ( $attributes as $attribute => $value ) {
+		$attribute_html .= sprintf( ' %1$s="%2$s"', esc_attr( $attribute ), esc_attr( $value ) );
+	}
+
+	$image = sprintf( '<img%1$s />', $attribute_html );
+
+	if ( $mobile_path ) {
+		return sprintf(
+			'<picture><source media="(max-width: 767px)" srcset="%1$s" />%2$s</picture>',
+			esc_url( get_theme_file_uri( $mobile_path ) ),
+			$image
+		);
+	}
+
+	return $image;
+}
+
+/**
  * Devuelve una imagen responsive de la biblioteca de medios.
  *
  * WordPress añade srcset, sizes, width, height y el alt del adjunto.

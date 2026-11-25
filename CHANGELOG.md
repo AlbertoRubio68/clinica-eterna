@@ -1,5 +1,249 @@
 # Registro de cambios
 
+## 3.3.42 — 2026-11-26
+
+- Completa las traducciones de IPL, bruxismo, skinboosters y el objetivo de manos y escote; actualiza los títulos de Protocolos Phytocosm en ambos idiomas.
+- Sincroniza los metadatos SEO catalanes de las siete categorías y de las dos entradas. Separa las notas SEO y del banner de cookies del cuerpo editorial.
+- Corrige enlaces Markdown, apartados y listas legales, y recupera el párrafo catalán de transferencias internacionales conservando los bloques editables y las revisiones de WordPress.
+- Aplica los textos del banner de cookies del documento en castellano y catalán, y unifica el nombre SmartXide Punto en las galerías de Inicio.
+
+## 3.3.41 — 2026-11-25
+
+- Añade Dermalux Flex MD a la galería de tecnologías de Inicio en castellano y catalán mediante bloques editables. La actualización conserva las tarjetas existentes y evita duplicados.
+
+## 3.3.40 — 2026-11-25
+
+- Ajusta el ancho del titular de Regeneración en escritorio manteniendo la composición móvil.
+
+## 3.3.39 — 2026-11-25
+
+- Implementa la sección Regeneración y calidad de la piel con sus once recursos originales y añade Dermalux Flex MD en castellano y catalán.
+- Completa las descripciones de tratamientos y objetivos, las FAQs y los contenidos editoriales del documento. Los enlaces de Objetivos apuntan a cada tratamiento y abren su desplegable al llegar.
+- Conserva pendientes las CTA de PRP y exosomas, según las indicaciones de revisión del documento.
+
+## 3.3.38 — 2026-11-25
+
+- Revisa la exportación v5 y añade la importación editorial desde el documento proporcionado, con revisiones de WordPress, títulos SEO y metadescripciones.
+
+## 3.3.37 — 2026-11-25
+
+- Muestra el selector de idiomas en la cabecera móvil y adapta los botones de Inicio a los textos más largos.
+
+## 3.3.36 — 2026-11-25
+
+- Conserva las plantillas y el diseño de Gutenberg de las páginas vinculadas con Polylang. Integra las llamadas a reservar en catalán con el canal existente y conserva el idioma al volver del formulario.
+- Reutiliza la imagen de la entrada original en las tarjetas del blog cuando su traducción no incluye imagen propia.
+
+## 3.3.35 — 2026-11-24
+
+- Incorpora la traducción al catalán de las cadenas del tema, incluidas la navegación, las opciones de cookies y la interfaz de contacto. Las traducciones de páginas, entradas, menús y widgets se gestionan en WordPress.
+
+## 3.3.34 — 2026-11-13
+
+- Añade ajustes de integraciones, el flujo de reserva por Doctoralia y el formulario de contacto y valoración.
+- Prepara Search Console, datos estructurados de la clínica, medición con consentimiento y enlace de newsletter. El mapa se carga al solicitarlo.
+
+## 3.3.33 — 2026-11-13
+
+- Incorpora los diseños aprobados de la última exportación de Figma para cuatro fichas de tratamiento, preguntas frecuentes, Blog y las páginas legales.
+- Sustituye las imágenes provisionales de Tecnología médica por los recursos suministrados y añade la variante clara de la cabecera compartida.
+
+## 3.3.32 — 2026-11-13
+
+- Corrige la orientación del chevrón para retroceder en las galerías de Inicio.
+
+## 3.3.31 — 2026-11-13
+
+- Usa los iconos de Figma en las galerías de Objetivos y Tecnologías de Inicio y oculta el control de cada lado al alcanzar su extremo.
+
+## 3.3.30 — 2026-11-13
+
+- Reduce el espacio vertical del cierre de Sobre nosotros y de los datos y mapa de Contacto en móvil. Ajusta los banners de cita de las páginas de Figma v3 a su contenido, con los mismos estilos en la web y Gutenberg.
+
+- Aplica Lora a «Medicina estética avanzada en Manresa» en el hero de Inicio y en Gutenberg.
+
+## 3.3.29 — 2026-11-13
+
+- Implementa los seis diseños aprobados de Figma v3. Actualiza las fotos de Sobre nosotros y Contacto y añade bloques editables a Tratamientos, Objetivos y Tecnología médica.
+- Comparte los estilos adaptables entre la web y Gutenberg. Usa el logotipo médico en la cabecera común de móvil e incorpora los desplegables de Objetivos y Tecnología médica.
+- Añade la opción `--v3` al importador editorial de WordPress.
+
+## 3.3.28 — 2026-11-13
+
+- Unifica la cabecera de todo el sitio con el diseño de Figma. La misma plantilla y los mismos estilos se usan junto al pie común. La cabecera se superpone a las portadas con imagen y usa un fondo azul en las demás vistas.
+
+## 3.3.27 — 2026-11-13
+
+- Añade los iconos de teléfono, WhatsApp, correo, ubicación y horario al bloque de información de Contacto en la web y Gutenberg.
+
+## 3.3.26 — 2026-11-13
+
+- Ajusta el pie de página a Figma v2 con cinco columnas en escritorio, el orden móvil, los iconos sociales y el separador a todo el ancho.
+
+## 3.3.25 — 2026-11-13
+
+- Ajusta la cabecera superpuesta de Inicio, Sobre nosotros y Contacto a Figma v2. Amplía el logotipo, acerca la navegación a la marca, recupera el botón blanco de reserva y muestra la variante Skin Lab con el icono de menú en móvil.
+
+## 3.3.24 — 2026-11-13
+
+- Centra el bloque de texto de Contacto junto al mapa y alinea el título, la introducción, la dirección y los horarios al mismo margen en la web y en Gutenberg.
+
+## 3.3.23 — 2026-11-13
+
+- Aplica el diseño de Sobre nosotros y Contacto en las vistas de escritorio y móvil de Gutenberg, con las hojas de estilo compartidas por la web.
+- Genera las capas de las tarjetas de Proceso como bloques HTML válidos en el importador de Figma.
+
+## 3.3.22 — 2026-11-12
+
+- Reutiliza los estilos de Inicio en su lienzo de Gutenberg. Los banners de Recomendación médica y Eterna Skin Lab muestran el fondo, el texto y el botón en la misma composición que la portada.
+
+## 3.3.21 — 2026-11-12
+
+- Aplica Lora a los titulares y Mulish a los destacados y textos en el lienzo de Gutenberg. El editor y la web comparten las fuentes locales.
+
+## 3.3.20 — 2026-11-12
+
+- Centra el texto y el botón de Recomendación médica y Eterna Skin Lab como un conjunto. Ajusta el ancho, el interlineado y la separación de ambos banners a los frames de escritorio y móvil de Figma v2.
+- Aplica Lora a los titulares y Mulish a los destacados y textos largos. El tema sirve las fuentes variables localmente e incluye las licencias OFL.
+
+## 3.3.19 — 2026-11-12
+
+- Corrige la estructura Gutenberg de Inicio con grupos nativos de botones y citas editables. Los carruseles conservan controles de navegación y las valoraciones pueden recorrerse en móvil.
+- Ajusta los encuadres, las tarjetas, los banners y los botones de la portada a los frames de escritorio y móvil de Figma v2.
+- Añade `--home-only` al importador de Figma para actualizar exclusivamente Inicio.
+
+## Herramientas — 2026-11-12
+
+- Añade una captura de página local y un informe HTML con deslizador para comparar con imágenes de Figma. Documenta instalación y uso en el flujo de trabajo.
+- Archivos: `scripts/compare-figma.py`, `docs/FLUJO_FIGMA.md`, `README.md`, `docs/ESTADO_TAREAS.md`.
+
+## 3.3.18 — 2026-11-12
+
+- Ajusta el carrusel desktop de objetivos al encuadre de Figma: tarjetas altas con una cuarta tarjeta parcial, botón ancho y navegación superpuesta.
+
+## 3.3.17 — 2026-11-12
+
+- Ajusta el hero desktop de HOME a Figma v2: titular en una línea, subtítulo serif y botones outline con las dimensiones de la referencia.
+
+## 3.3.16 — 2026-11-12
+
+- Corrige la composición desktop de HOME v2: centra el contenido de los banners y limita la altura de la sección de presentación.
+
+## 3.3.15 — 2026-11-12
+
+- Evita que la etiqueta del botón de sección se parta en dos líneas en móviles estrechos.
+
+## 3.3.14 — 2026-11-12
+
+- Mantiene juntos el título de sección y su botón en el contenedor interno Gutenberg en móvil.
+
+## 3.3.13 — 2026-11-12
+
+- Recupera los botones píldora de Figma y alinea los títulos de sección con sus acciones en la misma fila en móvil.
+- Ajusta la escala del titular de HOME para mantener saltos de línea equilibrados en escritorio.
+
+## 3.3.12 — 2026-11-12
+
+- Añade tratamiento responsive específico para tablet: evita el recorte del titular de HOME y reorganiza las tarjetas de tratamientos.
+- Cambia la navegación al menú compacto hasta 960 px para evitar que el header se desborde en tablets.
+
+## 3.3.11 — 2026-11-12
+
+- Sincroniza la altura del contenedor interno de Gutenberg con el hero de CONTACTO en escritorio.
+
+## 3.3.10 — 2026-11-12
+
+- Quita el borde y fondo Gutenberg duplicados de los botones de ABOUT y CONTACTO y aplica el estilo outline/solid al enlace visible.
+- Ajusta el alto desktop del hero de CONTACTO y la escala del título de ABOUT en móvil.
+
+## 3.3.9 — 2026-11-12
+
+- Alinea las alturas de los heroes ABOUT y CONTACTO y las escalas tipográficas de sus frames v2.
+- Elimina el CTA de fallback de ABOUT cuando la página ya tiene la composición Figma en bloques.
+
+## 3.3.8 — 2026-11-12
+
+- Corrige el salto literal `\n` al inicio del contenido de páginas Figma y en el script que las genera.
+- Reduce el hero de ABOUT y CONTACTO en móvil para ajustarlo a la altura de los frames v2 y ajusta la escala del titular de ABOUT.
+- Usa una fotografía de consulta disponible en los recursos del tema para el hero de CONTACTO.
+
+## 3.3.7 — 2026-11-12
+
+- Corrige el alto de las imágenes de presentación y banners al atravesar los contenedores internos de bloques Group de WordPress.
+- Ajusta el carrusel de tecnologías a tres tarjetas visibles en escritorio, con continuidad horizontal según Figma v2.
+
+## 3.3.6 — 2026-11-12
+
+- Elimina el estilo de botón duplicado del wrapper Gutenberg de las acciones de sección para que el radio reducido se aplique al botón visible.
+
+## 3.3.5 — 2026-11-12
+
+- Ajusta la altura del hero de escritorio al alto del viewport para que portátiles con pantallas más bajas muestren más contenido inicial sin alterar la composición a 1080 px.
+
+## 3.3.4 — 2026-11-12
+
+- Ajusta la imagen del hero al ancho completo para evitar franjas vacías en pantallas grandes y recortes incorrectos en anchos intermedios.
+- Elimina el doble borde de los botones Gutenberg de HOME, aplica estados outline/solid sobre el enlace visible y reduce el radio a 8 px.
+- Reduce el radio de los botones de acción de sección para ajustarlo mejor a HOME v2.
+
+## 3.3.3 — 2026-11-12
+
+- Fuerza el grid de tratamientos de HOME sobre el layout flex predeterminado de WordPress: tres columnas en escritorio y dos en móvil.
+- Aplica el layout de dos columnas de la presentación About al contenedor interno real de Gutenberg y lo apila en móvil.
+
+## 3.3.2 — 2026-11-11
+
+- Hace que la portada renderice únicamente el contenido de Inicio guardado en bloques nativos de WordPress y elimina el fallback duplicado.
+
+## 3.3.1 — 2026-11-11
+
+- Corrige la aplicación de layouts dentro de los contenedores internos que WordPress genera para los bloques Group.
+- Ajusta el ancho de composición a los frames Figma, las proporciones de tarjetas, el centrado del hero y los grids responsive de HOME, ABOUT y CONTACTO.
+
+## 3.3.0 — 2026-11-11
+
+- Carga copy provisional editable en bloques para HOME y prepara la portada para secciones full-bleed sin el contenedor editorial limitante.
+- Implementa en bloques nativos las composiciones definitivas marcadas con ✅ en Figma v2: HOME, ABOUT y CONTACTO, con textos, CTAs, contacto y horarios revisables desde WordPress.
+- Ajusta los templates editoriales de About y Contacto para renderizar el contenido de bloques a ancho completo y conserva los fallbacks cuando una página está vacía.
+- Extiende el header superpuesto con logo claro a las páginas About y Contacto para mantener la composición hero de los frames ✅.
+- Añade estilos responsive para los bloques de Figma v2, reutilizando los recursos gráficos disponibles y manteniendo el footer editable por widgets.
+
+## 3.2.1 — 2026-11-06
+
+- Refuerza la accesibilidad de los carruseles de HOME v2 con regiones
+  etiquetadas y navegación por flechas de teclado, manteniendo soporte táctil
+  y `prefers-reduced-motion`.
+
+## 3.2.0 — 2026-11-06
+
+- Adapta la portada fallback a la composición visual de Figma v2: hero overlay,
+  carruseles de objetivos y tecnologías, grid de tratamientos, banners,
+  presentación, Skin Lab, valoración y testimonios editoriales pendientes.
+- Añade tokens visuales de referencia v2, botones tipo píldora, estados de foco,
+  scroll táctil con controles accesibles y soporte de movimiento reducido.
+- Añade header superpuesto al hero en HOME y footer navy con cinco columnas
+  editables; mantiene pendientes los datos editoriales no confirmados.
+- Documenta el inventario de componentes y deja trazabilidad del backlog
+  `HOME-V2`.
+
+## 3.1.1 — 2026-11-06
+
+- Reserva `fetchpriority="high"` para el hero principal y evita que el logo compita por la misma prioridad de descarga.
+- Mantiene el logo eager y añade una prioridad de descarga opcional al helper de imágenes del tema.
+
+## 3.1.0 — 2026-11-06
+
+- Incorpora los recursos aportados en `Home.zip` y `Logos.zip`, optimizados a WebP y SVG dentro del tema.
+- Usa el hero responsive, imágenes de tratamientos, tecnologías, presentación y Skin Lab en la portada de fallback.
+- Añade el logo negro como fallback de la cabecera cuando todavía no existe un logo configurado en WordPress.
+- Mantiene los textos clínicos y editoriales pendientes de aprobación; las imágenes no se convierten en afirmaciones de eficacia.
+
+## 3.0.1 — 2026-11-05
+
+- Corrige el enlace de Tecnología médica en la portada: apuntaba al slug inexistente `tecnologia` en lugar de `tecnologia-medica`.
+- Añade `scripts/create-pages.php` para crear de forma idempotente las páginas mínimas, asignar sus plantillas y configurar portada, página de entradas, privacidad y enlaces permanentes en el entorno local (CONT-010).
+- Añade `scripts/configure-navigation.php` para preparar de forma idempotente los menús principal, CTA, legal y pie en el entorno local (avance de CONT-021), sin inventar datos de contacto ni contenido editorial.
+
 ## 3.0.0 — 2026-11-03
 
 - Añade plantillas editables y fallbacks seguros para About, Contacto, FAQs y páginas legales, sin publicar datos no confirmados.

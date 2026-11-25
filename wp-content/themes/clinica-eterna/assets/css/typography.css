@@ -1,0 +1,47 @@
+@font-face {
+	font-family: Lora;
+	src: url('../fonts/lora-normal.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Lora;
+	src: url('../fonts/lora-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Mulish;
+	src: url('../fonts/mulish-normal.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 200 1000;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Mulish;
+	src: url('../fonts/mulish-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 200 1000;
+	font-display: swap;
+}
+
+:root {
+	/* Lora para titulares y Mulish para destacados y texto. */
+	--ce-font-body: Mulish, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+	--ce-font-display: Lora, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+.editor-styles-wrapper,
+.editor-styles-wrapper :is(.wp-block-paragraph, .wp-block-list, .wp-block-quote, .wp-block-pullquote, .wp-block-button__link),
+.editor-styles-wrapper .ce-image-card h3 {
+	font-family: var(--ce-font-body);
+}
+
+.editor-styles-wrapper :is(h1, h2, h3, h4, h5, h6, .editor-post-title__input) {
+	font-family: var(--ce-font-display);
+}

@@ -41,7 +41,7 @@ if ( have_posts() ) {
 ?>
 <main id="primary" class="site-main ce-treatment-category">
 	<?php if ( $has_page_content ) : ?>
-		<section class="ce-content-area ce-container" aria-label="<?php echo esc_attr( sprintf( __( 'Contenido de %s', 'clinica-eterna' ), $category_title ) ); ?>">
+		<section class="<?php echo has_block( 'core/group' ) ? 'ce-editorial-page ce-editorial-page--catalogue' : 'ce-content-area ce-container'; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Contenido de %s', 'clinica-eterna' ), $category_title ) ); ?>">
 			<div class="entry-content">
 				<?php the_content(); ?>
 			</div>
@@ -108,7 +108,6 @@ if ( have_posts() ) {
 				</div>
 			</section>
 		<?php endif; ?>
-	<?php endif; ?>
 
 	<section class="ce-treatment-category-cta" aria-labelledby="ce-treatment-cta-title">
 		<div class="ce-container">
@@ -119,6 +118,7 @@ if ( have_posts() ) {
 			</a>
 		</div>
 	</section>
+	<?php endif; ?>
 </main>
 
 <?php get_footer(); ?>

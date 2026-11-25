@@ -5,6 +5,11 @@
  * @package ClinicaEterna
  */
 
+if ( 'post' === get_post_type() && has_block( 'core/group' ) && str_contains( get_post()->post_content, 'ce-v4-post-cover' ) ) {
+	get_template_part( 'template-parts/blog/editorial-post' );
+	return;
+}
+
 get_header();
 ?>
 

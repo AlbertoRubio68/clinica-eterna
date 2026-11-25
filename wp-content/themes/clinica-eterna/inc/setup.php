@@ -47,3 +47,13 @@ function clinica_eterna_setup() {
 	add_image_size( 'clinica-eterna-square', 800, 800, true );
 }
 add_action( 'after_setup_theme', 'clinica_eterna_setup' );
+
+/**
+ * Conserva el orden editorial para entradas con la misma fecha de publicación.
+ */
+function clinica_eterna_blog_order( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_home() && ! $query->get( 'orderby' ) ) {
+		$query->set( 'orderby', array( 'date' => 'DESC', 'menu_order' => 'ASC', 'ID' => 'DESC' ) );
+	}
+}
+add_action( 'pre_get_posts', 'clinica_eterna_blog_order' );

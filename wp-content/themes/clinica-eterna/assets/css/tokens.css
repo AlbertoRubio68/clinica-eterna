@@ -1,5 +1,5 @@
 :root {
-	/* Paleta provisional de Figma v1; todavía no aprobada por el negocio. */
+	/* Paleta de referencia visual Figma v2; todavía no aprobada por el negocio. */
 	--ce-color-ink: #26312e;
 	--ce-color-forest: #23443e;
 	--ce-color-forest-hover: #18352f;
@@ -15,10 +15,17 @@
 	--ce-color-muted: #68736e;
 	--ce-color-line: #dedcd5;
 	--ce-color-focus: #9b563c;
+	--ce-color-navy: #354b75;
+	--ce-color-footer: #3b4c70;
+	--ce-color-footer-divider: #9da5b7;
+	--ce-color-navy-deep: #131d3a;
+	--ce-color-navy-deep-rgb: 19, 29, 58;
+	--ce-color-navy-hover: #273c64;
+	--ce-color-navy-rgb: 53, 75, 117;
+	--ce-color-pink: #ebd8d5;
+	--ce-color-pink-rgb: 235, 216, 213;
 
-	/* Tipografía: se usan familias del sistema y no se cargan fuentes externas. */
-	--ce-font-body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-	--ce-font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+	/* Escala tipográfica compartida con typography.css. */
 	--ce-font-size-xs: 0.72rem;
 	--ce-font-size-sm: 0.85rem;
 	--ce-font-size-body: 1rem;
@@ -47,8 +54,10 @@
 	--ce-content-width-wide: 1440px;
 	--ce-radius-sm: 2px;
 	--ce-radius-md: 8px;
+	--ce-radius-card: 1.5rem;
+	--ce-radius-pill: 999px;
 	--ce-radius-round: 50%;
-	--ce-radius: var(--ce-radius-sm);
+	--ce-radius: var(--ce-radius-pill);
 
 	/* Elevación y movimiento. */
 	--ce-shadow-subtle: 0 0.8rem 2rem rgba(var(--ce-color-forest-rgb), 0.1);
