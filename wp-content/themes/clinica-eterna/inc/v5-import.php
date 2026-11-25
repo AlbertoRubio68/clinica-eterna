@@ -576,6 +576,7 @@ function ce_v5_admin() {
 			preg_match_all( '/<img[^>]*src="([^"]+)"/', $post->post_content, $images );
 			$record[ $language ] = array(
 				'id' => $id,
+				'content_hash' => hash( 'sha256', $post->post_content ),
 				'url' => get_permalink( $id ),
 				'title' => $post->post_title,
 				'texts' => array_map( static fn( $match ) => array( $match[1], html_entity_decode( wp_strip_all_tags( $match[2] ), ENT_QUOTES, 'UTF-8' ) ), $texts ),
