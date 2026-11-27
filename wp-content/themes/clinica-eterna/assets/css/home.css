@@ -3816,20 +3816,6 @@
 	.ce-home-editorial .ce-section-heading--split h2 {
 		font-size: clamp(1.05rem, 5vw, 1.35rem);
 	}
-	.ce-home-editorial .ce-home-section--objectives .ce-section-heading--split,
-	.ce-home-editorial .ce-home-section--objectives .ce-section-heading--split > .wp-block-group__inner-container {
-		align-items: flex-end;
-		flex-direction: column;
-		text-align: right;
-	}
-
-	.ce-home-editorial .ce-home-section--objectives .ce-section-heading--split h2 {
-		max-width: 100%;
-	}
-
-	.ce-home-editorial .ce-home-section--objectives .ce-section-heading__action {
-		align-self: flex-end;
-	}
 
 	.ce-home-editorial .ce-section-heading__action .wp-block-button__link {
 		min-width: clamp(7rem, 47vw, 11.2rem);

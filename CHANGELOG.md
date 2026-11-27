@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 3.3.57 — 2026-11-27
+
+- Restaura la disposición anterior del título Qué quieres mejorar y el botón Ver objetivos en la portada móvil, retirando la alineación a la derecha y en columna añadida en 3.3.56. Se aplica a ES/CA.
+
 ## 3.3.56 — 2026-11-27
 
 - Alinea a la derecha el título Qué quieres mejorar y el botón Ver objetivos en la portada móvil, con el botón debajo del título. Aplica también a la versión catalana y conserva la distribución de escritorio.
