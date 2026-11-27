@@ -3537,6 +3537,35 @@
 	padding-block: 0;
 }
 
+/* El área visible llega a ambos bordes; el espacio de los extremos se desplaza con las tarjetas. */
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel {
+	--ce-carousel-edge-space: clamp(1rem, 1.7vw, 1.5rem);
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__viewport {
+	scroll-padding-inline: var(--ce-carousel-edge-space);
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__item:first-child {
+	margin-inline-start: var(--ce-carousel-edge-space);
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__track > .wp-block-group__inner-container::after {
+	flex: 0 0 calc(var(--ce-carousel-edge-space) - 0.6rem);
+	content: '';
+}
+
+@media (min-width: 768px) {
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) {
+		container-type: inline-size;
+	}
+
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel {
+		width: 100cqi;
+		margin-inline: calc(50% - 50cqi);
+	}
+}
+
 .ce-home-editorial .ce-carousel__controls {
 	position: absolute;
 	inset: 50% 0.5rem auto;

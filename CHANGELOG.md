@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 3.3.52 — 2026-11-27
+
+- Extiende los sliders de Objetivos y Tecnologías hasta ambos bordes de pantalla durante el desplazamiento.
+- Añade un margen de 16–24 px al principio y al final del recorrido, con ajuste de scroll snap, compartido entre ES/CA y móvil/escritorio.
+
+## 3.3.51 — 2026-11-27
+
+- Extiende los sliders de Objetivos y Tecnologías hasta el borde derecho de la pantalla en escritorio y tablet, manteniendo la alineación izquierda y el ancho completo móvil.
+- Calcula el ancho desde la sección para evitar desbordamientos por la barra de desplazamiento del navegador.
+
 ## 3.3.50 — 2026-11-27
 
 - Reduce el ancho, alto y espaciado de los botones principales y la reserva de cabecera; centraliza sus medidas en los tokens del tema.
