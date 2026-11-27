@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 3.3.50 — 2026-11-27
+
+- Reduce el ancho, alto y espaciado de los botones principales y la reserva de cabecera; centraliza sus medidas en los tokens del tema.
+- Ajusta los botones móviles con una altura mínima de 44 px y compacta el acceso flotante de WhatsApp. Los estilos se comparten entre ES/CA y el editor.
+
 ## 3.3.49 — 2026-11-27
 
 - Iguala los títulos y párrafos de las cuatro tarjetas de Valores y los tres pasos del Proceso de About al tamaño de cuerpo de la web, compartido por las versiones castellana y catalana y el lienzo del editor.

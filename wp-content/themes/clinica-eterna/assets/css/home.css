@@ -157,7 +157,7 @@
 }
 
 .ce-home-hero .ce-button {
-	padding: 0.9rem 1.45rem;
+	padding: var(--ce-button-padding);
 	border-radius: var(--ce-radius);
 }
 
@@ -997,8 +997,8 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 2.65rem;
-	padding: 0.7rem 1.65rem;
+	min-height: var(--ce-button-height-mobile);
+	padding: 0.625rem 1.4rem;
 	border: 1px solid transparent;
 	border-radius: var(--ce-radius-pill);
 	font-size: var(--ce-font-size-xs);
@@ -2088,7 +2088,9 @@
 
 .ce-home-editorial .ce-button .wp-block-button__link,
 .ce-editorial-page .ce-button .wp-block-button__link {
-	min-height: 2.65rem;
+	padding: var(--ce-button-padding);
+	line-height: 1.2;
+	min-height: var(--ce-button-height-mobile);
 	border-radius: var(--ce-radius-pill);
 }
 
@@ -2817,9 +2819,9 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: min(22.5rem, 80vw);
-	min-height: 3.8125rem;
-	font-size: 1.125rem;
+	width: min(var(--ce-button-width), 80vw);
+	min-height: var(--ce-button-height);
+	font-size: var(--ce-button-font-size);
 	line-height: 1.08;
 }
 
@@ -3138,9 +3140,9 @@
 }
 
 .ce-editorial-page :is(.ce-figma-about-hero, .ce-figma-contact-hero, .ce-figma-split, .ce-figma-contact-cta, .ce-figma-process) .wp-block-button__link {
-	width: min(22.5rem, 80vw);
-	min-height: 3.8125rem;
-	font-size: 1.125rem;
+	width: min(var(--ce-button-width), 80vw);
+	min-height: var(--ce-button-height);
+	font-size: var(--ce-button-font-size);
 }
 
 @media (max-width: 767px) {
@@ -3188,9 +3190,9 @@
 	}
 
 	.ce-editorial-page :is(.ce-figma-about-hero, .ce-figma-contact-hero, .ce-figma-split, .ce-figma-contact-cta, .ce-figma-process) .wp-block-button__link {
-		width: min(14rem, 80vw);
-		min-height: 3.25rem;
-		font-size: 1rem;
+		width: min(var(--ce-button-width-mobile), 80vw);
+		min-height: var(--ce-button-height-mobile);
+		font-size: var(--ce-button-font-size-mobile);
 	}
 
 	.ce-editorial-page :is(.ce-v3-hero, .ce-v3-hero__copy) {
@@ -3222,9 +3224,9 @@
 	}
 
 	.ce-editorial-page :is(.ce-v3-hero, .ce-v3-banner, .ce-v3-treatment, .ce-v3-card) .wp-block-button__link {
-		width: min(14rem, 80vw);
-		min-height: 3.25rem;
-		font-size: 1rem;
+		width: min(var(--ce-button-width-mobile), 80vw);
+		min-height: var(--ce-button-height-mobile);
+		font-size: var(--ce-button-font-size-mobile);
 	}
 
 	.ce-editorial-page .ce-v3-treatment {
@@ -3403,10 +3405,10 @@
 	}
 
 	.ce-home-editorial .ce-home-section--objectives .ce-section-heading__action .wp-block-button__link {
-		width: 22.5rem;
-		min-width: 22.5rem;
-		min-height: 3.85rem;
-		font-size: 1.1rem;
+		width: var(--ce-button-width);
+		min-width: var(--ce-button-width);
+		min-height: var(--ce-button-height);
+		font-size: var(--ce-button-font-size);
 		font-weight: 500;
 		letter-spacing: 0;
 	}
@@ -3452,10 +3454,10 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 22.5rem;
-		min-height: 3.85rem;
-		padding: 0.75rem 1.5rem;
-		font-size: 1.1rem;
+		width: var(--ce-button-width);
+		min-height: var(--ce-button-height);
+		padding: var(--ce-button-padding);
+		font-size: var(--ce-button-font-size);
 		font-weight: 500;
 		letter-spacing: 0;
 		text-transform: uppercase;
@@ -3700,9 +3702,9 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: min(22.5rem, 80vw);
-	min-height: 3.85rem;
-	font-size: 1.1rem;
+	width: min(var(--ce-button-width), 80vw);
+	min-height: var(--ce-button-height);
+	font-size: var(--ce-button-font-size);
 	font-weight: 500;
 	text-transform: uppercase;
 }
@@ -3725,9 +3727,9 @@
 	}
 
 	.ce-home-editorial .ce-home-section .ce-section-heading__action .wp-block-button__link {
-		width: 22.5rem;
-		min-height: 3.85rem;
-		font-size: 1.1rem;
+		width: var(--ce-button-width);
+		min-height: var(--ce-button-height);
+		font-size: var(--ce-button-font-size);
 		font-weight: 500;
 		letter-spacing: 0;
 	}
@@ -3754,14 +3756,14 @@
 	}
 
 	.ce-home-editorial .ce-home-hero__actions {
-		width: min(100%, 14rem);
+		width: min(100%, var(--ce-button-width-mobile));
 		gap: 0.65rem;
 		margin: clamp(3.5rem, 20vw, 6rem) auto 0;
 	}
 
 	.ce-home-editorial .ce-home-hero__actions .wp-block-button__link {
-		min-height: 3.1rem;
-		font-size: 0.9rem;
+		min-height: var(--ce-button-height-mobile);
+		font-size: 0.875rem;
 	}
 
 	.ce-home-editorial .ce-home-section {
@@ -3783,7 +3785,7 @@
 
 	.ce-home-editorial .ce-section-heading__action .wp-block-button__link {
 		min-width: clamp(7rem, 47vw, 11.2rem);
-		min-height: 2.65rem;
+		min-height: var(--ce-button-height-mobile);
 		font-size: clamp(0.66rem, 3.6vw, 1rem);
 		white-space: normal;
 	}
@@ -3823,9 +3825,9 @@
 	}
 
 	.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-about__content, .ce-home-skinlab__content, .ce-home-valuation) .wp-block-button__link {
-		width: min(14rem, 80vw);
-		min-height: 3rem;
-		font-size: 0.95rem;
+		width: min(var(--ce-button-width-mobile), 80vw);
+		min-height: var(--ce-button-height-mobile);
+		font-size: var(--ce-button-font-size-mobile);
 	}
 
 	.ce-home-editorial .ce-home-recommendation__content p:not(.ce-eyebrow) {
@@ -3838,9 +3840,9 @@
 	}
 
 	.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-skinlab__content) .wp-block-button__link {
-		min-height: 3.25rem;
+		min-height: var(--ce-button-height-mobile);
 		padding-block: 0.5rem;
-		font-size: 1rem;
+		font-size: var(--ce-button-font-size-mobile);
 		line-height: 1.1;
 	}
 
@@ -3849,7 +3851,7 @@
 	}
 
 	.ce-home-editorial .ce-home-skinlab__content .wp-block-button__link {
-		padding-inline: 2.75rem;
+		padding-inline: 1rem;
 	}
 
 	.ce-home-editorial .ce-home-testimonials .ce-testimonial-grid {
@@ -4159,16 +4161,16 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: min(22.5rem, 80vw);
-	min-height: 3.8125rem;
-	font-size: 1.125rem;
+	width: min(var(--ce-button-width), 80vw);
+	min-height: var(--ce-button-height);
+	font-size: var(--ce-button-font-size);
 }
 
 @media (max-width: 767px) {
 	.ce-v4-post-copy .wp-block-button__link {
-		width: min(14rem, 80vw);
-		min-height: 3.25rem;
-		font-size: 1rem;
+		width: min(var(--ce-button-width-mobile), 80vw);
+		min-height: var(--ce-button-height-mobile);
+		font-size: var(--ce-button-font-size-mobile);
 	}
 }
 
@@ -4291,8 +4293,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.625rem;
-	min-height: 3.5rem;
-	padding: 0.75rem 1.25rem;
+	min-height: 3rem;
+	padding: 0.625rem 1rem;
 	border: 1px solid var(--ce-color-white);
 	border-radius: var(--ce-radius-pill);
 	background: var(--ce-color-navy);

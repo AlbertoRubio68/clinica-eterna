@@ -38,6 +38,15 @@
 	--ce-line-height-body: 1.65;
 	--ce-line-height-tight: 1.12;
 
+	/* Tamaños compartidos de las llamadas a la acción. */
+	--ce-button-width: 20rem;
+	--ce-button-height: 3.25rem;
+	--ce-button-font-size: 1rem;
+	--ce-button-width-mobile: 13rem;
+	--ce-button-height-mobile: 2.75rem;
+	--ce-button-font-size-mobile: 0.9375rem;
+	--ce-button-padding: 0.5rem 1rem;
+
 	/* Escala de espaciado compartida por secciones y componentes. */
 	--ce-space-0: 0;
 	--ce-space-1: 0.5rem;
