@@ -2367,7 +2367,7 @@
 .ce-figma-value-card h3 {
 	margin: 0;
 	font-family: var(--ce-font-body);
-	font-size: 0.78rem;
+	font-size: var(--ce-font-size-body);
 	font-weight: var(--ce-font-weight-bold);
 	text-transform: uppercase;
 }
@@ -2375,7 +2375,7 @@
 .ce-figma-value-card p {
 	margin: 0.65rem 0 0;
 	color: var(--ce-color-muted);
-	font-size: var(--ce-font-size-sm);
+	font-size: var(--ce-font-size-body);
 }
 
 .ce-figma-split--space .ce-figma-split__copy {
@@ -2417,12 +2417,12 @@
 .ce-figma-process-card__copy h3 {
 	position: static;
 	margin: 0;
-	font-size: 0.78rem;
+	font-size: var(--ce-font-size-body);
 }
 
 .ce-figma-process-card__copy p {
 	margin: 0.5rem 0 0;
-	font-size: var(--ce-font-size-sm);
+	font-size: var(--ce-font-size-body);
 }
 
 .ce-figma-process > .ce-button {

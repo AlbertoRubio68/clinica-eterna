@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 3.3.49 — 2026-11-27
+
+- Iguala los títulos y párrafos de las cuatro tarjetas de Valores y los tres pasos del Proceso de About al tamaño de cuerpo de la web, compartido por las versiones castellana y catalana y el lienzo del editor.
+
 ## 3.3.48 — 2026-11-27
 
 - Elimina el fondo azul base de las tarjetas ce-image-card en ambas versiones de idioma.
