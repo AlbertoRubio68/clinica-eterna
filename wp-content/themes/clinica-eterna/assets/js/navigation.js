@@ -162,7 +162,7 @@
 				return;
 			}
 			var detail = target.closest( 'details' ) || target.querySelector( 'details' );
-			if ( detail ) {
+			if ( detail && ! detail.classList.contains( 'ce-v3-card__details' ) ) {
 				detail.open = true;
 			}
 			target.scrollIntoView( { block: 'start' } );
@@ -170,12 +170,6 @@
 
 		window.addEventListener( 'hashchange', revealFragment );
 		revealFragment();
-
-		if ( ! window.matchMedia( '(max-width: 767px)' ).matches ) {
-			document.querySelectorAll( '.ce-v3-card__details--desktop-open' ).forEach( function ( details ) {
-				details.open = true;
-			} );
-		}
 	}
 
 	if ( 'loading' === document.readyState ) {

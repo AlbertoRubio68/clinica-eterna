@@ -23,6 +23,7 @@ require_once $clinica_eterna_inc_dir . '/widgets.php';
 require_once $clinica_eterna_inc_dir . '/helpers.php';
 require_once $clinica_eterna_inc_dir . '/integrations.php';
 require_once $clinica_eterna_inc_dir . '/contact-requests.php';
+require_once $clinica_eterna_inc_dir . '/contact-data.php';
 require_once $clinica_eterna_inc_dir . '/polylang.php';
 require_once $clinica_eterna_inc_dir . '/patterns.php';
 require_once $clinica_eterna_inc_dir . '/v5-import.php';

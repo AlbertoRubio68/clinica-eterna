@@ -359,9 +359,9 @@ function ce_contact_content() {
 	$contact_html = '<strong>ETERNA Medicina Estética y Regenerativa<br>by Dra. Patricia Correa</strong><br><br>' .
 		'<a class="ce-contact-detail-link ce-contact-detail-link--phone" href="tel:+34601887005" aria-label="Llamar al +34 601 887 005">+34 601 887 005</a><br>' .
 		'<a class="ce-contact-detail-link ce-contact-detail-link--whatsapp" href="https://wa.me/34601887005" aria-label="WhatsApp: +34 601 887 005">+34 601 887 005</a><br>' .
-		'<a class="ce-contact-detail-link ce-contact-detail-link--email" href="mailto:clinica@eternamedicinaestetica.com">clinica@eternamedicinaestetica.com</a><br>' .
+		'<a class="ce-contact-detail-link ce-contact-detail-link--email" href="mailto:info@eternamedicinaestetica.com">info@eternamedicinaestetica.com</a><br>' .
 		'<a class="ce-contact-detail-link ce-contact-detail-link--location" href="https://maps.app.goo.gl/AUcYb2YHMXPPwe4e8">Passeig de Pere III, 57B Entresuelo 2ª, 08242 Manresa, Barcelona</a>';
-	$schedule_html = '<strong>Lunes:</strong> 10:00–14:30<br><strong>Martes:</strong> 10:00–14:30 | 15:00–19:30<br><strong>Miércoles:</strong> 10:00–18:00<br><strong>Jueves:</strong> 10:00–14:00 | 15:00–19:30<br><strong>Viernes:</strong> 10:00–14:00<br><strong>Sábado y Domingo:</strong> Cerrado';
+	$schedule_html = '<strong>Lunes:</strong> 10:00–14:30<br><strong>Martes:</strong> 10:00–14:30 | 15:00–19:30<br><strong>Miércoles:</strong> 10:00–18:00<br><strong>Jueves:</strong> 10:00–19:30<br><strong>Viernes:</strong> 10:00–14:00<br><strong>Sábado y Domingo:</strong> Cerrado';
 	$map = ce_figma_contact_map();
 	return "<!-- clinica-eterna-figma-content v1 -->\n" .
 		ce_figma_group( 'ce-figma-contact-hero', ce_figma_group( 'ce-figma-contact-hero__image', ce_figma_image( '/wp-content/themes/clinica-eterna/assets/images/home/hero-desktop.webp', 'Consulta de ETERNA en Manresa', 'ce-theme-image', '/wp-content/themes/clinica-eterna/assets/images/home/hero-mobile.webp' ) ) . ce_figma_group( 'ce-figma-contact-hero__copy', ce_figma_paragraph( 'Cuéntanos qué quieres mejorar y empieza con una valoración médica personalizada con la Dra. Patricia Correa.', 'ce-figma-contact-hero__lead' ) . ce_figma_button( 'Agenda tu cita', '/contacto/', 'ce-button ce-button--outline' ) ) ) .
@@ -753,7 +753,7 @@ function ce_figma_footer_widgets() {
 			'Contacto',
 			'<p>ETERNA Medicina Estética y Regenerativa<br>by Dra. Patricia Correa</p>' .
 			'<p><a href="https://maps.app.goo.gl/AUcYb2YHMXPPwe4e8">Passeig de Pere III, 57B</a>, Entresuelo 2ª<br>08242 Manresa, Barcelona</p>' .
-			'<p><a href="tel:+34601887005">Tel.: 601 887 005</a><br><a href="mailto:clinica@eternamedicinaestetica.com">clinica@eternamedicinaestetica.com</a></p>' .
+			'<p><a href="tel:+34601887005">Tel.: 601 887 005</a><br><a href="mailto:info@eternamedicinaestetica.com">info@eternamedicinaestetica.com</a></p>' .
 			'<p>Directora Médica:<br>Dra. Patricia Correa<br>Col. 53130</p>',
 		),
 		'footer-horario' => array(
@@ -763,7 +763,7 @@ function ce_figma_footer_widgets() {
 					'Lunes: 10:00–14:30',
 					'Martes: 10:00–14:30 | 15:00–19:30',
 					'Miércoles: 10:00–18:00',
-					'Jueves: 10:00–14:00 | 15:00–19:30',
+					'Jueves: 10:00–19:30',
 					'Viernes: 10:00–14:00',
 					'Sábado: Cerrado',
 					'Domingo: Cerrado',
@@ -858,7 +858,7 @@ function ce_figma_v4_data() {
       ],
       [
         "li",
-        "NIF 1 CIF: [NÚMERO] Domicilio profesional: Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona Teléfono de contacto: 601 887 005 Correo electrónico: clinica@eternamedicinaestetica.com Sitio web: www.eternamedicinaestetica.com Directora médica: Dra. Patricia Correa Número de colegiada y colegio profesional: [CONFIRMAR DATOS] Número de autorización o registro sanitario del centro: [NÚMERO, SI CORRESPONDE] Datos de inscripción registral de la entidad: [SI CORRESPONDE]"
+        "NIF 1 CIF: [NÚMERO] Domicilio profesional: Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona Teléfono de contacto: 601 887 005 Correo electrónico: info@eternamedicinaestetica.com Sitio web: www.eternamedicinaestetica.com Directora médica: Dra. Patricia Correa Número de colegiada y colegio profesional: [CONFIRMAR DATOS] Número de autorización o registro sanitario del centro: [NÚMERO, SI CORRESPONDE] Datos de inscripción registral de la entidad: [SI CORRESPONDE]"
       ],
       [
         "p",
@@ -1084,7 +1084,7 @@ function ce_figma_v4_data() {
       ],
       [
         "li",
-        "Correo electrónico: clinica@eternamedicinaestetica.com"
+        "Correo electrónico: info@eternamedicinaestetica.com"
       ],
       [
         "li",
@@ -1546,7 +1546,7 @@ function ce_figma_v4_data() {
       ],
       [
         "li",
-        "Domicilio: Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona Correo electrónico: clinica@eternamedicinaestetica.com"
+        "Domicilio: Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona Correo electrónico: info@eternamedicinaestetica.com"
       ],
       [
         "p",
@@ -1754,7 +1754,7 @@ function ce_figma_v4_data() {
       ],
       [
         "p",
-        "clinica@eternamedicinaestetica.com"
+        "info@eternamedicinaestetica.com"
       ]
     ],
     "terms": [
@@ -1800,7 +1800,7 @@ function ce_figma_v4_data() {
       ],
       [
         "li",
-        "Correo electrónico: clinica@eternamedicinaestetica.com. [CONFIRMAR]."
+        "Correo electrónico: info@eternamedicinaestetica.com. [CONFIRMAR]."
       ],
       [
         "li",
@@ -2084,7 +2084,7 @@ function ce_figma_v4_data() {
       ],
       [
         "p",
-        "Correo electrónico: clinica@eternamedicinaestetica.com."
+        "Correo electrónico: info@eternamedicinaestetica.com."
       ],
       [
         "li",

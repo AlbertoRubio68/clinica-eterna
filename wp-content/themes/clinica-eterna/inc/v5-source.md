@@ -662,7 +662,7 @@ En cumplimiento de lo establecido en el artículo 10 de la Ley 34/2002, de 11 de
 * **NIF / CIF:** \[NÚMERO\]  
 * **Domicilio profesional:** Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona  
 * **Teléfono de contacto:** 601 887 005  
-* **Correo electrónico:** clinica@eternamedicinaestetica.com  
+* **Correo electrónico:** info@eternamedicinaestetica.com  
 * **Sitio web:** [www\.eternamedicinaestetica.com](http://www.eternamedicinaestetica.com/)  
 * **Directora médica:** Dra. Patricia Correa  
 * **Número de colegiada y colegio profesional:** \[CONFIRMAR DATOS\]  
@@ -779,7 +779,7 @@ El responsable del tratamiento de los datos recogidos a través de este sitio we
 * **Responsable / Razón social:** \[NOMBRE COMPLETO O RAZÓN SOCIAL\]  
 * **NIF / CIF:** \[NÚMERO\]  
 * **Dirección:** Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona  
-* **Correo electrónico:** clinica@eternamedicinaestetica.com  
+* **Correo electrónico:** info@eternamedicinaestetica.com  
 * **Teléfono:** 601 887 005  
 * **Delegado de Protección de Datos, cuando corresponda:** \[IDENTIFICACIÓN Y DATOS DE CONTACTO\]
 
@@ -934,7 +934,7 @@ Los usuarios podrán ejercer los derechos que les reconoce la normativa de prote
 
 Para ejercer estos derechos, el usuario podrá enviar una solicitud a:
 
-**clinica@eternamedicinaestetica.com**
+**info@eternamedicinaestetica.com**
 
 La clínica podrá solicitar información adicional cuando resulte necesaria para verificar la identidad de la persona solicitante.
 
@@ -1010,7 +1010,7 @@ El sitio web [www\.eternamedicinaestetica.com](http://www.eternamedicinaestetica
 * **Titular:** \[NOMBRE COMPLETO O RAZÓN SOCIAL\]  
 * **NIF / CIF:** \[NÚMERO\]  
 * **Domicilio:** Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona  
-* **Correo electrónico:** clinica@eternamedicinaestetica.com
+* **Correo electrónico:** info@eternamedicinaestetica.com
 
 El responsable informará sobre las cookies utilizadas en el sitio web y facilitará los mecanismos necesarios para que los usuarios puedan gestionar sus preferencias.
 
@@ -1142,7 +1142,7 @@ El sitio web pertenece a ETERNA Medicina Estética y Regenerativa, centro dedica
 * **NIF / CIF:** \[NÚMERO\].  
 * **Domicilio:** Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona. \[CONFIRMAR\].  
 * **Teléfono:** 601 887 005\. \[CONFIRMAR\].  
-* **Correo electrónico:** clinica@eternamedicinaestetica.com. \[CONFIRMAR\].  
+* **Correo electrónico:** info@eternamedicinaestetica.com. \[CONFIRMAR\].  
 * **Sitio web:** [www\.eternamedicinaestetica.com](http://www.eternamedicinaestetica.com/).
 
 En adelante, se denominará «ETERNA» al titular del sitio web.
@@ -1283,7 +1283,7 @@ Los usuarios podrán contactar con ETERNA para formular consultas, comunicar inc
 
 Los canales de contacto habilitados son:
 
-* **Correo electrónico:** clinica@eternamedicinaestetica.com.  
+* **Correo electrónico:** info@eternamedicinaestetica.com.  
 * **Teléfono:** 601 887 005\.  
 * **Dirección:** Passeig de Pere III, 57B, Entresuelo 2.º, 08242 Manresa, Barcelona.
 

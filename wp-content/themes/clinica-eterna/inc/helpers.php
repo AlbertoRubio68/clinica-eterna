@@ -273,3 +273,20 @@ function clinica_eterna_get_post_image( $post_id = 0, $size = 'large', $alt = ''
 
 	return clinica_eterna_get_responsive_image( $attachment_id, $size, $alt, $additional );
 }
+
+/**
+ * Mantiene cerradas al cargar las tarjetas Saber más, incluido el contenido ya guardado.
+ *
+ * @param string $html HTML del bloque Details.
+ * @return string
+ */
+function clinica_eterna_close_card_details( $html ) {
+	$tags = new WP_HTML_Tag_Processor( $html );
+
+	if ( $tags->next_tag( 'DETAILS' ) && $tags->has_class( 'ce-v3-card__details' ) ) {
+		$tags->remove_attribute( 'open' );
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/details', 'clinica_eterna_close_card_details' );

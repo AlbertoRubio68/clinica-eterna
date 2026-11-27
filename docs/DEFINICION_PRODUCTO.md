@@ -4,6 +4,8 @@ Este documento es la fuente de decisiones del proyecto. Una propuesta no se cons
 
 ## Confirmado
 
+- **Datos de contacto actualizados (2026-11-27):** correo público info@eternamedicinaestetica.com; horario de los jueves 10:00–19:30.
+
 - **Negocio:** medicina estética y regenerativa.
 - **Público objetivo:** personas a quienes les importa mucho la estética.
 - **Objetivo del sitio:** informar sobre los servicios y productos y facilitar la reserva de citas.

@@ -46,8 +46,8 @@ function ce_v5_card( $entry, $file, $index = 0 ) {
 	if ( ! $entry['hold'] ) {
 		$copy .= ce_v5_cta( $entry['cta'] ?? 'Agenda tu valoración' );
 	}
-	$class = 'ce-v3-card__details' . ( $index > 0 && $index < 3 ? ' ce-v3-card__details--desktop-open' : '' );
-	$details = '<!-- wp:details ' . wp_json_encode( array( 'className' => $class, 'showContent' => 0 === $index ) ) . ' --><details class="wp-block-details ' . esc_attr( $class ) . '"' . ( 0 === $index ? ' open' : '' ) . '><summary>' . esc_html( $entry['summary'] ?? 'Saber más' ) . '</summary>' . $copy . '</details><!-- /wp:details -->';
+	$class = 'ce-v3-card__details';
+	$details = '<!-- wp:details ' . wp_json_encode( array( 'className' => $class, 'showContent' => false ) ) . ' --><details class="wp-block-details ' . esc_attr( $class ) . '"><summary>' . esc_html( $entry['summary'] ?? 'Saber más' ) . '</summary>' . $copy . '</details><!-- /wp:details -->';
 	return ce_v5_group( 'ce-v3-card', ce_v5_group( 'ce-image-card', $image . ce_v5_heading( $entry['title'], 2, false ) ) . $details, $entry['anchor'] ?? sanitize_title( $entry['title'] ) );
 }
 

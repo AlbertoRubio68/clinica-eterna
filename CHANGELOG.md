@@ -1,5 +1,24 @@
 # Registro de cambios
 
+## 3.3.56 — 2026-11-27
+
+- Alinea a la derecha el título Qué quieres mejorar y el botón Ver objetivos en la portada móvil, con el botón debajo del título. Aplica también a la versión catalana y conserva la distribución de escritorio.
+
+## 3.3.55 — 2026-11-27
+
+- Actualiza el correo público a info@eternamedicinaestetica.com y el horario de los jueves a 10:00–19:30, en castellano y catalán.
+- Incluye una actualización única del contenido, metadatos y widgets al cargar el tema, conservando revisiones de páginas y copia de las opciones modificadas. Sustituye el destinatario de contacto solo si ya estaba configurado con el correo anterior.
+- Actualiza las fuentes editoriales y los datos del generador para mantener los nuevos datos en futuras importaciones.
+
+## 3.3.54 — 2026-11-27
+
+- Los desplegables Saber más de las tarjetas de Tratamientos y Objetivos se sirven cerrados en todos los tamaños e idiomas, incluso si el contenido guardado tenía el atributo open.
+- Elimina la apertura automática en escritorio y por enlaces con ancla; conserva la apertura manual. Alinea la vista previa del editor y las nuevas tarjetas de la importación v5 con el estado cerrado.
+
+## 3.3.53 — 2026-11-27
+
+- Coloca el enlace Leer más inmediatamente debajo de la descripción en las tarjetas del Blog, eliminando el margen automático que lo empujaba al fondo. Se aplica también a la versión catalana.
+
 ## 3.3.52 — 2026-11-27
 
 - Extiende los sliders de Objetivos y Tecnologías hasta ambos bordes de pantalla durante el desplazamiento.

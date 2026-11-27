@@ -6,7 +6,7 @@ wp.domReady( function () {
 
 	let canvas;
 	let previewObserver;
-	const detailSelector = '.ce-v3-card__details--desktop-open';
+	const detailSelector = '.ce-v3-card__details';
 
 	function applyCanvasClasses() {
 		previewObserver?.disconnect();
@@ -19,7 +19,6 @@ wp.domReady( function () {
 		if ( ! root.matches( '.ce-editorial-page--objectives, .ce-editorial-page--technology, .ce-editorial-page--catalogue' ) ) {
 			return;
 		}
-		const narrow = canvas.contentWindow.matchMedia( '(max-width: 767px)' );
 		const initialized = new WeakSet();
 		function previewDetails() {
 			root.querySelectorAll( detailSelector ).forEach( function ( details ) {
@@ -27,19 +26,13 @@ wp.domReady( function () {
 					initialized.add( details );
 					// Espera al montaje del bloque antes de activar su estado de vista previa.
 					canvas.contentWindow.requestAnimationFrame( function () {
-						details.open = ! narrow.matches;
+						details.open = false;
 					} );
 				}
 			} );
 		}
 		previewObserver = new MutationObserver( previewDetails );
 		previewObserver.observe( root, { childList: true, subtree: true } );
-		narrow.addEventListener( 'change', function () {
-			root.querySelectorAll( detailSelector ).forEach( function ( details ) {
-				initialized.delete( details );
-			} );
-			previewDetails();
-		} );
 		previewDetails();
 	}
 
