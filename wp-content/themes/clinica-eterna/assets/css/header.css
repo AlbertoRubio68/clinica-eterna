@@ -6,8 +6,13 @@
 	color: var(--ce-color-white);
 }
 
-/* La cabecera flota cuando el primer bloque contiene una imagen de portada. */
-.site-header:has(+ .site-main > :is(.ce-home-editorial, .ce-editorial-page) > .entry-content > :first-child:is(.ce-home-hero, .ce-figma-about-hero, .ce-figma-contact-hero, .ce-v3-hero) img[src]) {
+/* WordPress puede envolver el comentario editorial en un párrafo vacío. */
+:is(.ce-home-editorial, .ce-editorial-page) > .entry-content > p:empty:has(~ :is(.ce-home-hero, .ce-figma-about-hero, .ce-figma-contact-hero, .ce-v3-hero)) {
+	display: none;
+}
+
+/* La cabecera flota sobre el primer bloque con contenido, si es una portada. */
+.site-header:has(+ .site-main > :is(.ce-home-editorial, .ce-editorial-page) > .entry-content > :nth-child(1 of :not(p:empty)):is(.ce-home-hero, .ce-figma-about-hero, .ce-figma-contact-hero, .ce-v3-hero) img[src]) {
 	position: absolute;
 	inset-block-start: var(--wp-admin--admin-bar--height, 0px);
 	inset-inline: 0;

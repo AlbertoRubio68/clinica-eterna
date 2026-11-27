@@ -104,13 +104,16 @@ $render_social_icons = static function ( $html ) {
 						?>
 					</p>
 				<?php endif; ?>
-				<?php if ( $integrations['newsletter'] || clinica_eterna_measurement_enabled() ) : ?>
+				<?php if ( $integrations['newsletter'] || clinica_eterna_whatsapp_url() || clinica_eterna_faz_active() ) : ?>
 					<div class="ce-footer-integrations">
+						<?php if ( clinica_eterna_whatsapp_url() ) : ?>
+							<a href="<?php echo esc_url( clinica_eterna_whatsapp_url() ); ?>" rel="noreferrer" referrerpolicy="no-referrer"><?php esc_html_e( 'Contactar por WhatsApp', 'clinica-eterna' ); ?></a>
+						<?php endif; ?>
 						<?php if ( $integrations['newsletter'] ) : ?>
 							<a href="<?php echo esc_url( $integrations['newsletter'] ); ?>" rel="noreferrer"><?php esc_html_e( 'Suscribirme a la newsletter', 'clinica-eterna' ); ?></a>
 						<?php endif; ?>
-						<?php if ( clinica_eterna_measurement_enabled() ) : ?>
-							<button type="button" data-ce-cookie-settings hidden><?php esc_html_e( 'Configurar cookies', 'clinica-eterna' ); ?></button>
+						<?php if ( clinica_eterna_faz_active() ) : ?>
+							<a href="#faz-consent" data-faz-open-preferences="1" aria-haspopup="dialog"><?php esc_html_e( 'Configurar cookies', 'clinica-eterna' ); ?></a>
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>

@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/faz-cookie.php';
+
 function clinica_eterna_integrations() {
 	return wp_parse_args(
 		get_option( 'clinica_eterna_integrations', array() ),
@@ -125,6 +127,14 @@ function clinica_eterna_booking_event() {
 	return clinica_eterna_integrations()['doctoralia'] ? 'ce_booking_click' : 'ce_contact_click';
 }
 
+function clinica_eterna_whatsapp_url() {
+	$number = preg_replace( '/[+\s().-]/', '', (string) clinica_eterna_integrations()['whatsapp'] );
+	if ( ! preg_match( '/^[1-9][0-9]{7,14}$/D', $number ) ) {
+		return '';
+	}
+	return 'https://wa.me/' . $number . '?text=' . rawurlencode( __( 'Hola, me gustaría recibir información sobre ETERNA.', 'clinica-eterna' ) );
+}
+
 function clinica_eterna_booking_url() {
 	$settings = clinica_eterna_integrations();
 	if ( $settings['doctoralia'] ) {
@@ -161,14 +171,17 @@ add_filter( 'render_block_core/button', static function ( $html, $block ) {
 add_filter( 'render_block_core/paragraph', static function ( $html ) {
 	$tag    = new WP_HTML_Tag_Processor( $html );
 	$number = clinica_eterna_integrations()['whatsapp'];
+	$url    = clinica_eterna_whatsapp_url();
 	while ( $tag->next_tag( array( 'tag_name' => 'A', 'class_name' => 'ce-contact-detail-link--whatsapp' ) ) ) {
-		if ( ! $number ) {
+		if ( ! $url ) {
 			$tag->remove_attribute( 'href' );
 			$tag->set_attribute( 'hidden', true );
 			continue;
 		}
-		$tag->set_attribute( 'href', 'https://wa.me/' . $number );
+		$tag->set_attribute( 'href', $url );
 		$tag->set_attribute( 'aria-label', 'WhatsApp: +' . $number );
+		$tag->set_attribute( 'rel', 'noreferrer' );
+		$tag->set_attribute( 'referrerpolicy', 'no-referrer' );
 		// El número original se conserva en Gutenberg; el publicado sigue el ajuste.
 		if ( $tag->next_token() && '#text' === $tag->get_token_type() ) {
 			$tag->set_modifiable_text( '34601887005' === $number ? '+34 601 887 005' : '+' . $number );
@@ -193,13 +206,15 @@ add_filter( 'render_block_core/html', static function ( $html ) {
 	if ( 'www.google.com' !== wp_parse_url( $source, PHP_URL_HOST ) || '/maps' !== wp_parse_url( $source, PHP_URL_PATH ) ) {
 		return $html;
 	}
+	$source = add_query_arg( 'hl', function_exists( 'pll_current_language' ) && 'ca' === pll_current_language() ? 'ca' : 'es', $source );
 	return sprintf(
-		'<div class="ce-figma-map ce-map-preview" data-ce-map="%1$s"><p>%2$s</p><button class="ce-button ce-button--solid" type="button" data-ce-load-map hidden>%3$s</button><a href="%4$s">%5$s</a></div>',
+		'<div class="ce-figma-map ce-map-preview" data-ce-map><p>%2$s</p><button class="ce-button ce-button--solid" type="button" data-ce-load-map hidden>%3$s</button><a href="%4$s" rel="noreferrer">%5$s</a><iframe data-faz-src="%1$s" data-faz-category="functional" title="%6$s" referrerpolicy="no-referrer"></iframe></div>',
 		esc_url( $source, array( 'https' ) ),
-		esc_html__( 'El mapa se carga desde Google Maps al abrirlo.', 'clinica-eterna' ),
+		esc_html__( 'El mapa de Google Maps se carga solo si aceptas las cookies funcionales.', 'clinica-eterna' ),
 		esc_html__( 'Cargar mapa', 'clinica-eterna' ),
 		esc_url( clinica_eterna_map_url() ),
-		esc_html__( 'Abrir en Google Maps', 'clinica-eterna' )
+		esc_html__( 'Abrir en Google Maps', 'clinica-eterna' ),
+		esc_attr__( 'Mapa de ETERNA en Manresa', 'clinica-eterna' )
 	);
 } );
 
@@ -239,7 +254,13 @@ function clinica_eterna_has_legacy_gtm() {
 }
 
 function clinica_eterna_measurement_enabled() {
-	return clinica_eterna_integrations()['gtm'] && ! is_user_logged_in() && ! clinica_eterna_has_legacy_gtm();
+	return clinica_eterna_faz_active() && clinica_eterna_integrations()['gtm'] && ! is_user_logged_in() && ! clinica_eterna_has_legacy_gtm();
+}
+
+function clinica_eterna_faz_active() {
+	$plugin = 'faz-cookie-manager/faz-cookie-manager.php';
+	return in_array( $plugin, (array) get_option( 'active_plugins' ), true ) ||
+		( is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )[ $plugin ] ) );
 }
 
 function clinica_eterna_measurement_page() {
@@ -252,13 +273,21 @@ add_action( 'wp_enqueue_scripts', static function () {
 	wp_enqueue_script( $handle, get_theme_file_uri( 'assets/js/integrations.js' ), array(), clinica_eterna_get_theme_version(), true );
 	$gtm = clinica_eterna_measurement_page() && clinica_eterna_measurement_enabled() ? clinica_eterna_integrations()['gtm'] : '';
 	wp_add_inline_script( $handle, 'window.clinicaEternaIntegrations = ' . wp_json_encode(
-		array( 'gtm' => $gtm, 'mapTitle' => __( 'Mapa de ETERNA en Manresa', 'clinica-eterna' ) ),
+		array(
+			'gtm' => $gtm,
+			'faz' => clinica_eterna_faz_active(),
+			'mapTitle' => __( 'Mapa de ETERNA en Manresa', 'clinica-eterna' ),
+			'mapSettingsLabel' => __( 'Configurar cookies para cargar el mapa', 'clinica-eterna' ),
+			'mapLoadLabel' => __( 'Cargar mapa', 'clinica-eterna' ),
+			'fazCloseLabel' => clinica_eterna_faz_text( 'Close' ),
+			'fazRevisitLabel' => __( 'Configurar cookies', 'clinica-eterna' ),
+		),
 		JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 	) . ';', 'before' );
 } );
 
 add_action( 'wp_footer', static function () {
-	if ( clinica_eterna_measurement_enabled() ) {
-		get_template_part( 'template-parts/footer/cookie-preferences' );
+	if ( clinica_eterna_whatsapp_url() ) {
+		get_template_part( 'template-parts/footer/whatsapp' );
 	}
 } );

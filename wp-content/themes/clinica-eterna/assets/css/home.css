@@ -1158,7 +1158,7 @@
 	overflow: hidden;
 	min-height: 10.75rem;
 	border-radius: var(--ce-radius-card);
-	background: var(--ce-color-navy-deep);
+	background: none;
 	color: var(--ce-color-white);
 }
 
@@ -4283,55 +4283,58 @@
 	margin: 0;
 }
 
-.ce-cookie-panel {
+.ce-whatsapp-launcher {
 	position: fixed;
-	z-index: 50;
-	inset-inline-end: 1rem;
-	inset-block-end: 1rem;
-	width: min(calc(100% - 2rem), 31rem);
-	max-height: calc(100% - 2rem);
-	overflow: auto;
-	padding: 1.25rem;
-	border: 1px solid var(--ce-color-line);
-	border-radius: 0.75rem;
-	background: var(--ce-color-white);
-	box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 16%);
-	color: var(--ce-color-ink);
-}
-
-.ce-cookie-panel h2 {
-	margin: 0;
-	font-size: 1.25rem;
-}
-
-.ce-cookie-panel__actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-}
-
-.ce-cookie-panel button {
-	padding: 0.625rem 0.875rem;
-	border: 1px solid var(--ce-color-navy);
+	z-index: 30;
+	inset-inline-end: max(1rem, env(safe-area-inset-right));
+	inset-block-end: max(1rem, env(safe-area-inset-bottom));
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	min-height: 3.5rem;
+	padding: 0.75rem 1.25rem;
+	border: 1px solid var(--ce-color-white);
 	border-radius: var(--ce-radius-pill);
+	background: var(--ce-color-navy);
+	box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 18%);
+	color: var(--ce-color-white);
+	font-family: var(--ce-font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+}
+
+.ce-whatsapp-launcher:hover,
+.ce-whatsapp-launcher:focus-visible {
 	background: var(--ce-color-white);
 	color: var(--ce-color-navy);
-	font: inherit;
-	cursor: pointer;
 }
 
-.ce-cookie-panel button:hover {
-	background: var(--ce-color-navy);
-	color: var(--ce-color-white);
+.ce-whatsapp-launcher:focus-visible {
+	outline: 3px solid var(--ce-color-navy);
+	outline-offset: 3px;
 }
 
-#ce-cookie-options {
-	margin-top: 0.75rem;
+.ce-whatsapp-launcher__icon {
+	width: 1.5rem;
+	height: 1.5rem;
+	background: currentColor;
+	mask: var(--ce-contact-icon) center / contain no-repeat;
 }
 
-#ce-cookie-options label {
-	display: block;
-	margin-bottom: 0.625rem;
+body:has(.faz-consent-container:not(.faz-hide), .faz-modal.faz-modal-open, .main-navigation.is-open) .ce-whatsapp-launcher {
+	display: none;
+}
+
+body:has(.ce-whatsapp-launcher) .site-footer__bottom {
+	padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media print {
+	.ce-whatsapp-launcher {
+		display: none;
+	}
 }
 
 .site-footer .ce-footer-integrations {
@@ -4355,8 +4358,7 @@
 	text-underline-offset: 0.15em;
 }
 
-.ce-map-preview [hidden],
-.ce-cookie-panel[hidden],
+[data-ce-map] [hidden],
 .ce-footer-integrations [hidden],
 .ce-contact-detail-link--whatsapp[hidden] {
 	display: none;
@@ -4376,3 +4378,5 @@
 		font-size: clamp(2.25rem, 3vw, 3.375rem);
 	}
 }
+
+.ce-map-preview iframe { display: none; }

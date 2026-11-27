@@ -1,5 +1,36 @@
 # Registro de cambios
 
+## 3.3.48 — 2026-11-27
+
+- Elimina el fondo azul base de las tarjetas ce-image-card en ambas versiones de idioma.
+
+## 3.3.47 — 2026-11-26
+
+- Recupera la cabecera transparente sobre las portadas cuando WordPress introduce párrafos vacíos con comentarios técnicos delante del hero tras la migración.
+- Mantiene el fondo de las cabeceras sin portada y oculta únicamente los párrafos vacíos que preceden a un bloque de portada conocido.
+
+## 3.3.46 — 2026-11-26
+
+- Completa las descripciones y duraciones nativas del inventario de FAZ en ES/CA, conservando los valores previos para restauración.
+- Corrige las etiquetas de los interruptores para lectores de pantalla y publica los accesos reales para retirar el consentimiento en ambas políticas.
+
+## 3.3.45 — 2026-11-26
+
+- Ajusta las etiquetas secundarias y accesibles de FAZ, el mapa en catalán y la convivencia con el botón de WhatsApp.
+- Verifica rechazo, aceptación por categorías y retirada del permiso del mapa; incorpora el bloqueo de cookies opcionales emitidas desde PHP.
+
+## 3.3.44 — 2026-11-26
+
+- Sustituye el panel de consentimiento del tema por FAZ Cookie Manager 1.40.0, instalado y configurado en WordPress en castellano y catalán.
+- Google Maps utiliza un iframe sin src y los atributos de bloqueo de FAZ. GTM requiere consentimiento analítico explícito; retirar permisos detiene el contenido mediante recarga.
+- Conecta el enlace permanente del pie al panel de FAZ, elimina el almacenamiento de preferencias anterior y completa las etiquetas accesibles en ambos idiomas.
+- Publica el inventario de FAZ en lugar de la tabla de cookies de ejemplo y explica el servicio externo de Google Maps.
+
+## 3.3.43 — 2026-11-26
+
+- Integra WhatsApp con acceso flotante en todas las páginas y enlace en el pie. Comparte el número configurable con Contacto y un mensaje inicial en castellano o catalán.
+- Los enlaces usan el formato oficial de WhatsApp, sin scripts externos ni envío automático de mensajes. El acceso flotante respeta las áreas seguras del móvil y se oculta mientras el panel de cookies está abierto.
+
 ## 3.3.42 — 2026-11-26
 
 - Completa las traducciones de IPL, bruxismo, skinboosters y el objetivo de manos y escote; actualiza los títulos de Protocolos Phytocosm en ambos idiomas.

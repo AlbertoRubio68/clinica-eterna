@@ -3,6 +3,11 @@
 return array(
 	'language' => 'ca',
 	'messages' => array(
+		'El mapa de Google Maps se carga solo si aceptas las cookies funcionales.' => 'El mapa de Google Maps només es carrega si acceptes les galetes funcionals.',
+		'Configurar cookies para cargar el mapa' => 'Configura les galetes per carregar el mapa',
+		'Hola, me gustaría recibir información sobre ETERNA.' => 'Hola, m’agradaria rebre informació sobre ETERNA.',
+		'Contactar con ETERNA por WhatsApp (se abre en una pestaña nueva)' => 'Contacta amb ETERNA per WhatsApp (s’obre en una pestanya nova)',
+		'Contactar por WhatsApp' => 'Contacta per WhatsApp',
 		'[Pendiente de confirmar] ¿Quieres conocer más?' => '[Pendent de confirmació] En vols saber més?',
 		'[Pendiente de confirmar] ¿Quieres hablar con la clínica?' => '[Pendent de confirmació] Vols parlar amb la clínica?',
 		'[Pendiente de confirmar] ¿Quieres saber más?' => '[Pendent de confirmació] En vols saber més?',
