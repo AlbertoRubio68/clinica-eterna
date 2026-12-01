@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 3.3.60 — 2026-11-27
+
+- Mantiene en una misma fila móvil el título y el botón de las secciones Objetivos, Tratamientos y Tecnologías, en castellano y catalán. Aplica el ajuste directamente al tema servido por localhost.
+
 ## 3.3.57 — 2026-11-27
 
 - Restaura la disposición anterior del título Qué quieres mejorar y el botón Ver objetivos en la portada móvil, retirando la alineación a la derecha y en columna añadida en 3.3.56. Se aplica a ES/CA.
