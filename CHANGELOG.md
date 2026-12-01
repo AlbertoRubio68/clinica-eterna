@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 3.3.71 — 2026-12-01
+
+- Deja únicamente Instagram y TikTok en “Síguenos” del footer; quita Facebook y YouTube.
+
+## 3.3.70 — 2026-12-01
+
+- Actualiza los enlaces de Instagram y TikTok del footer a los perfiles de @drapatriciacorrea y añade el icono SVG de TikTok.
+
 ## 3.3.69 — 2026-12-01
 
 - Oculta en escritorio los botones exclusivos del menú móvil para evitar duplicados; siguen apareciendo al desplegar el menú en móvil.

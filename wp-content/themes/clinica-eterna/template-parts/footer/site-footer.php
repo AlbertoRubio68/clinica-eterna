@@ -16,39 +16,18 @@ $footer_columns = array(
 $legal_menu_location = has_nav_menu( 'legal' ) ? 'legal' : 'footer';
 $integrations = clinica_eterna_integrations();
 
-$render_social_icons = static function ( $html ) {
-	$icons = array(
-		'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>',
-		'youtube'   => '<path fill-rule="evenodd" d="M23 7a3 3 0 0 0-2.1-2.1C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7a30 30 0 0 0 0 10 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a30 30 0 0 0 0-10ZM9.5 15.4v-6.8l6.2 3.4-6.2 3.4Z"/>',
-		'facebook'  => '<path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.4a25 25 0 0 0-2.8-.2c-2.9 0-5 1.8-5 5.2v2.1H7V13h2.9v9z"/>',
-	);
-
-	$anchor = '<a\b([^>]*)>\s*(Instagram|YouTube|Facebook)\s*</a>';
-	return preg_replace_callback(
-		'~' . $anchor . '(?:\s*<br\s*/?>\s*' . $anchor . ')*~i',
-		static function ( $group ) use ( $anchor, $icons ) {
-			preg_match_all( '~' . $anchor . '~i', $group[0], $links, PREG_SET_ORDER );
-			$output = '<span class="site-footer__social-links">';
-			foreach ( $links as $link ) {
-				$name = $link[2];
-				$svg  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $icons[ strtolower( $name ) ] . '</svg>';
-				$tag  = new WP_HTML_Tag_Processor( $link[0] );
-				$tag->next_tag( 'a' );
-				$url  = esc_url( (string) $tag->get_attribute( 'href' ) );
-
-				if ( $url && '#' !== $url ) {
-					$tag->add_class( 'site-footer__social-link' );
-					$tag->set_attribute( 'aria-label', $name );
-					$output .= preg_replace( '~>(?:\s*' . $name . '\s*)</a>$~i', '>' . $svg . '</a>', $tag->get_updated_html() );
-				} else {
-					$output .= '<span class="site-footer__social-link" role="img" aria-label="' . esc_attr( $name ) . '">' . $svg . '</span>';
-				}
-			}
-			return $output . '</span>';
-		},
-		$html
-	);
-};
+$social_links = array(
+	array(
+		'label' => 'Instagram: @drapatriciacorrea',
+		'url'   => 'https://www.instagram.com/drapatriciacorrea/?hl=es',
+		'icon'  => '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>',
+	),
+	array(
+		'label' => 'TikTok: @drapatriciacorrea',
+		'url'   => 'https://www.tiktok.com/@drapatriciacorrea',
+		'icon'  => '<path d="M19.6 6.8a5.9 5.9 0 0 1-3.6-1.2v8.1a5.5 5.5 0 1 1-5.5-5.5c.4 0 .8 0 1.2.1v3a2.6 2.6 0 1 0 1.8 2.5V2.5h2.7a5.9 5.9 0 0 0 3.4 3.4v.9Z"/>',
+	),
+);
 ?>
 <footer class="site-footer">
 	<div class="site-footer__inner">
@@ -56,12 +35,14 @@ $render_social_icons = static function ( $html ) {
 			<?php foreach ( $footer_columns as $sidebar_id => $column_label ) : ?>
 				<section class="site-footer__column site-footer__column--<?php echo esc_attr( str_replace( 'footer-', '', $sidebar_id ) ); ?>">
 					<h2 class="site-footer__column-title"><?php echo esc_html( $column_label ); ?></h2>
-					<?php if ( 'footer-redes' === $sidebar_id && is_active_sidebar( $sidebar_id ) ) : ?>
-						<?php
-						ob_start();
-						dynamic_sidebar( $sidebar_id );
-						echo $render_social_icons( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML de los widgets de WordPress.
-						?>
+					<?php if ( 'footer-redes' === $sidebar_id ) : ?>
+						<div class="site-footer__social-links">
+							<?php foreach ( $social_links as $social_link ) : ?>
+								<a class="site-footer__social-link" href="<?php echo esc_url( $social_link['url'] ); ?>" aria-label="<?php echo esc_attr( $social_link['label'] ); ?>" target="_blank" rel="noopener noreferrer">
+									<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><?php echo $social_link['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVGs estáticos del tema. ?></svg>
+								</a>
+							<?php endforeach; ?>
+						</div>
 					<?php elseif ( is_active_sidebar( $sidebar_id ) ) : ?>
 						<?php dynamic_sidebar( $sidebar_id ); ?>
 					<?php elseif ( 'footer-legal' === $sidebar_id && has_nav_menu( $legal_menu_location ) ) : ?>
