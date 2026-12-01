@@ -166,8 +166,8 @@ input[type="reset"],
 input[type="submit"],
 .button,
 .wp-block-button__link {
-	border: 1px solid var(--ce-color-forest);
-	background: var(--ce-color-forest);
+	border: 1px solid var(--ce-color-navy);
+	background: var(--ce-color-navy);
 	color: var(--ce-color-white);
 	font-weight: 600;
 	letter-spacing: 0.02em;
@@ -180,9 +180,24 @@ input[type="reset"]:hover,
 input[type="submit"]:hover,
 .button:hover,
 .wp-block-button__link:hover {
-	border-color: var(--ce-color-forest-hover);
-	background: var(--ce-color-forest-hover);
+	border-color: var(--ce-color-navy-hover);
+	background: var(--ce-color-navy-hover);
 	color: var(--ce-color-white);
+}
+
+:is(a.ce-button, button.ce-button, .wp-block-button__link, a.button, .header-cta-menu a, .header-cta, input[type="submit"]) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--ce-button-height-mobile);
+	border-radius: var(--ce-radius-pill);
+	text-align: center;
+	text-decoration: none;
+	transition: background-color var(--ce-duration-fast) var(--ce-ease-standard), border-color var(--ce-duration-fast) var(--ce-ease-standard), color var(--ce-duration-fast) var(--ce-ease-standard), transform var(--ce-duration-fast) var(--ce-ease-standard);
+}
+
+:is(a.ce-button, button.ce-button, .wp-block-button__link, a.button, .header-cta-menu a, .header-cta, input[type="submit"]):is(:hover, :focus-visible) {
+	transform: translateY(-1px);
 }
 
 input[type="text"],
@@ -209,5 +224,9 @@ textarea {
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
+	}
+
+	:is(a.ce-button, button.ce-button, .wp-block-button__link, a.button, .header-cta-menu a, .header-cta, input[type="submit"], .ce-blog .page-numbers, .ce-whatsapp-launcher):is(:hover, :focus-visible) {
+		transform: none;
 	}
 }

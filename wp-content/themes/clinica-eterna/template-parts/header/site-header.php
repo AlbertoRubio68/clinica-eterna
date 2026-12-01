@@ -6,6 +6,7 @@
  */
 
 $booking_url    = clinica_eterna_booking_url();
+$gift_card_url  = clinica_eterna_integrations()['gift_card'];
 $has_booking    = clinica_eterna_integrations()['doctoralia'] || clinica_eterna_integrations()['recipient'];
 $language_items = clinica_eterna_get_language_switcher_items();
 $light_header = is_home() || is_archive() || is_page_template( array( 'page-templates/legal.php', 'page-templates/faqs.php', 'page-templates/blog.php' ) )
@@ -46,16 +47,28 @@ $theme_logo     = clinica_eterna_get_theme_image(
 					<span class="menu-toggle__label"><?php esc_html_e( 'Menú', 'clinica-eterna' ); ?></span>
 					<span class="menu-toggle__icon" aria-hidden="true"></span>
 				</button>
+				<div id="primary-menu">
 				<?php
 				wp_nav_menu(
 					array(
 						'theme_location' => 'primary',
-						'menu_id'        => 'primary-menu',
+						'menu_id'        => 'primary-menu-links',
 						'container'      => false,
 						'fallback_cb'    => 'wp_page_menu',
 					)
 				);
 				?>
+				<div class="mobile-menu-actions">
+					<a class="header-cta" href="<?php echo esc_url( $booking_url ); ?>" data-ce-contact-action="<?php echo esc_attr( clinica_eterna_booking_event() ); ?>">
+						<?php esc_html_e( 'Reserva cita', 'clinica-eterna' ); ?>
+					</a>
+					<?php if ( $gift_card_url ) : ?>
+						<a class="header-cta header-gift-card" href="<?php echo esc_url( $gift_card_url ); ?>"><?php esc_html_e( 'Tarjeta de regalo', 'clinica-eterna' ); ?></a>
+					<?php else : ?>
+						<button class="header-cta header-gift-card" type="button" disabled><?php esc_html_e( 'Tarjeta de regalo', 'clinica-eterna' ); ?></button>
+					<?php endif; ?>
+				</div>
+				</div>
 			</nav>
 
 			<div class="site-header__actions">
@@ -75,6 +88,12 @@ $theme_logo     = clinica_eterna_get_theme_image(
 					<a class="header-cta" href="<?php echo esc_url( $booking_url ); ?>" data-ce-contact-action="<?php echo esc_attr( clinica_eterna_booking_event() ); ?>">
 						<?php esc_html_e( 'Reserva cita', 'clinica-eterna' ); ?>
 					</a>
+				<?php endif; ?>
+
+				<?php if ( $gift_card_url ) : ?>
+					<a class="header-cta header-gift-card" href="<?php echo esc_url( $gift_card_url ); ?>"><?php esc_html_e( 'Tarjeta de regalo', 'clinica-eterna' ); ?></a>
+				<?php else : ?>
+					<button class="header-cta header-gift-card" type="button" disabled><?php esc_html_e( 'Tarjeta de regalo', 'clinica-eterna' ); ?></button>
 				<?php endif; ?>
 
 				<?php if ( $language_items ) : ?>

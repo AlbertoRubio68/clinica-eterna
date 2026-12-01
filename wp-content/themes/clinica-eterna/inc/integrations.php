@@ -18,6 +18,7 @@ function clinica_eterna_integrations() {
 			'gtm'        => '',
 			'search'     => '',
 			'doctoralia' => '',
+			'gift_card'  => '',
 			'whatsapp'   => '34601887005',
 			'recipient'  => '',
 			'newsletter' => '',
@@ -42,6 +43,7 @@ function clinica_eterna_sanitize_integrations( $input ) {
 				$valid = preg_match( '/^[A-Za-z0-9_-]{10,128}$/D', $value );
 				break;
 			case 'doctoralia':
+			case 'gift_card':
 			case 'newsletter':
 				$host  = wp_parse_url( $value, PHP_URL_HOST );
 				$valid = $host && 'https' === wp_parse_url( $value, PHP_URL_SCHEME ) && ! wp_parse_url( $value, PHP_URL_USER ) && ! wp_parse_url( $value, PHP_URL_PASS );
@@ -71,6 +73,7 @@ function clinica_eterna_integration_fields() {
 		'gtm'        => array( __( 'Google Tag Manager', 'clinica-eterna' ), 'text', __( 'ID GTM-… de un contenedor configurado para consentimiento. Configura GA4 y las etiquetas autorizadas en el contenedor.', 'clinica-eterna' ) ),
 		'search'     => array( __( 'Google Search Console', 'clinica-eterna' ), 'text', __( 'Valor content de la etiqueta de verificación. Deja vacío si verificas mediante DNS.', 'clinica-eterna' ) ),
 		'doctoralia' => array( __( 'Doctoralia', 'clinica-eterna' ), 'url', __( 'URL HTTPS de reserva de la clínica en Doctoralia España.', 'clinica-eterna' ) ),
+		'gift_card'  => array( __( 'Tarjeta de regalo', 'clinica-eterna' ), 'url', __( 'URL HTTPS a la que llevará el botón de la cabecera. Déjala vacía hasta tener el enlace definitivo.', 'clinica-eterna' ) ),
 		'whatsapp'   => array( __( 'WhatsApp Business', 'clinica-eterna' ), 'tel', __( 'Número internacional. Ejemplo: +34 601 887 005.', 'clinica-eterna' ) ),
 		'recipient'  => array( __( 'Correo de recepción', 'clinica-eterna' ), 'email', __( 'Activa el formulario de Contacto. Comprueba la entrega de correo de WordPress antes de usarlo con pacientes.', 'clinica-eterna' ) ),
 		'newsletter' => array( __( 'Newsletter', 'clinica-eterna' ), 'url', __( 'URL HTTPS del formulario público de suscripción de tu proveedor.', 'clinica-eterna' ) ),

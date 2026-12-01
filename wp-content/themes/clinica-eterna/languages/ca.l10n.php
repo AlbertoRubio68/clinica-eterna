@@ -186,6 +186,8 @@ return array(
 		'Rechazar todo' => 'Rebutja-ho tot',
 		'Regeneración y calidad de la piel' => 'Regeneració i qualitat de la pell',
 		'Reserva cita' => 'Demana cita',
+		'Tarjeta de regalo' => 'Targeta regal',
+		'URL HTTPS a la que llevará el botón de la cabecera. Déjala vacía hasta tener el enlace definitivo.' => 'URL HTTPS on dirigirà el botó de la capçalera. Deixa-la buida fins que tinguis l’enllaç definitiu.',
 		'Reservar en Doctoralia' => 'Reserva a Doctoralia',
 		'Revisa el valor de %s.' => 'Revisa el valor de %s.',
 		'Revisa los campos del formulario y vuelve a intentarlo.' => 'Revisa els camps del formulari i torna-ho a provar.',

@@ -4,6 +4,10 @@ Este documento es la fuente de decisiones del proyecto. Una propuesta no se cons
 
 ## Confirmado
 
+- **Tarjeta de regalo (2026-12-01):** botón junto a Reserva cita en la cabecera de escritorio, localizado en castellano y catalán. Su destino se configurará después; hasta entonces permanece desactivado.
+
+- **Botones (2026-12-01):** el sitio usa dos variantes de acción: contorno transparente y azul sólido. Comparten comportamiento de hover, foco visible y tamaño táctil; se aplican en castellano y catalán.
+
 - **Datos de contacto actualizados (2026-11-27):** correo público info@eternamedicinaestetica.com; horario de los jueves 10:00–19:30.
 
 - **Negocio:** medicina estética y regenerativa.

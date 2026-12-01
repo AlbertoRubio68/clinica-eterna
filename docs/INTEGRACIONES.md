@@ -12,6 +12,7 @@ Los ajustes están en **WordPress → Ajustes → Integraciones ETERNA**. Los id
 | Meta y TikTok | El punto de integración es Tag Manager. Los píxeles quedan desactivados hasta comprobar la elegibilidad de la clínica y el alcance autorizado en cada cuenta. Mantén fuera de estas plataformas los clics de solicitud o reserva y los datos que puedan revelar atención sanitaria. |
 | WhatsApp Business | Botón flotante en todas las páginas, enlace en el pie y acceso de Contacto, con el mismo número configurable. Está precargado +34 601 887 005. El mensaje inicial cambia entre castellano y catalán según la página. Vaciar el número oculta los accesos. La cuenta Business se gestiona en WhatsApp. |
 | Doctoralia | Pega el enlace público HTTPS de reserva de Doctoralia España. La cabecera y los botones de cita usan ese destino cuando está configurado. El formulario sigue disponible desde Contacto si hay correo receptor. |
+| Tarjeta de regalo | Pega la URL HTTPS definitiva en este campo. Hasta entonces, el botón junto a Reserva cita se muestra desactivado; al guardar la URL se convierte en un enlace. El mismo destino se usa en castellano y catalán. |
 | Formulario | Guarda el correo receptor para mostrar el formulario de contacto y valoración. Configura y verifica el transporte de correo y una entrega real a ese buzón. |
 | Newsletter | Cuando elijas un proveedor, pega la URL HTTPS de su formulario público de suscripción. Se añade un enlace al pie. La captación y la baja se gestionan en el proveedor por separado. |
 

@@ -430,15 +430,14 @@
 .ce-category-cta .button {
 	margin-top: 0.75rem;
 	border-color: var(--ce-color-white);
-	background-color: var(--ce-color-white);
-	color: var(--ce-color-forest);
+	background-color: transparent;
+	color: var(--ce-color-white);
 }
 
 .ce-category-cta .button:hover,
-.ce-category-cta .button:focus {
-	border-color: var(--ce-color-sage);
-	background-color: var(--ce-color-sage);
-	color: var(--ce-color-forest-hover);
+.ce-category-cta .button:focus-visible {
+	background-color: rgba(255, 255, 255, 0.12);
+	color: var(--ce-color-white);
 }
 
 .ce-treatment-hero {
@@ -572,15 +571,14 @@
 .ce-treatment-category-cta .button {
 	margin-top: 0.75rem;
 	border-color: var(--ce-color-white);
-	background-color: var(--ce-color-white);
-	color: var(--ce-color-forest);
+	background-color: transparent;
+	color: var(--ce-color-white);
 }
 
 .ce-treatment-category-cta .button:hover,
-.ce-treatment-category-cta .button:focus {
-	border-color: var(--ce-color-sage);
-	background-color: var(--ce-color-sage);
-	color: var(--ce-color-forest-hover);
+.ce-treatment-category-cta .button:focus-visible {
+	background-color: rgba(255, 255, 255, 0.12);
+	color: var(--ce-color-white);
 }
 
 .ce-objectives-hero {
@@ -680,15 +678,14 @@
 .ce-objectives-cta .button {
 	margin-top: 0.75rem;
 	border-color: var(--ce-color-white);
-	background-color: var(--ce-color-white);
-	color: var(--ce-color-forest);
+	background-color: transparent;
+	color: var(--ce-color-white);
 }
 
 .ce-objectives-cta .button:hover,
-.ce-objectives-cta .button:focus {
-	border-color: var(--ce-color-sage);
-	background-color: var(--ce-color-sage);
-	color: var(--ce-color-forest-hover);
+.ce-objectives-cta .button:focus-visible {
+	background-color: rgba(255, 255, 255, 0.12);
+	color: var(--ce-color-white);
 }
 
 .ce-technology-hero {
@@ -791,15 +788,14 @@
 .ce-technology-cta .button {
 	margin-top: 0.75rem;
 	border-color: var(--ce-color-white);
-	background-color: var(--ce-color-white);
-	color: var(--ce-color-forest);
+	background-color: transparent;
+	color: var(--ce-color-white);
 }
 
 .ce-technology-cta .button:hover,
-.ce-technology-cta .button:focus {
-	border-color: var(--ce-color-sage);
-	background-color: var(--ce-color-sage);
-	color: var(--ce-color-forest-hover);
+.ce-technology-cta .button:focus-visible {
+	background-color: rgba(255, 255, 255, 0.12);
+	color: var(--ce-color-white);
 }
 
 @media (max-width: 767px) {
@@ -1024,8 +1020,8 @@
 
 .ce-button--outline:hover,
 .ce-button--outline:focus-visible {
-	background: var(--ce-color-white);
-	color: var(--ce-color-navy);
+	background: rgba(255, 255, 255, 0.12);
+	color: var(--ce-color-white);
 }
 
 .ce-button--solid {
@@ -1742,15 +1738,14 @@
 .ce-editorial-cta .button {
 	margin-top: 0.75rem;
 	border-color: var(--ce-color-white);
-	background-color: var(--ce-color-white);
-	color: var(--ce-color-forest);
+	background-color: transparent;
+	color: var(--ce-color-white);
 }
 
 .ce-editorial-cta .button:hover,
-.ce-editorial-cta .button:focus {
-	border-color: var(--ce-color-sage);
-	background-color: var(--ce-color-sage);
-	color: var(--ce-color-forest-hover);
+.ce-editorial-cta .button:focus-visible {
+	background-color: rgba(255, 255, 255, 0.12);
+	color: var(--ce-color-white);
 }
 
 .ce-about-hero,
@@ -1978,15 +1973,24 @@
 	align-items: center;
 	justify-content: center;
 	min-width: 2.5rem;
-	min-height: 2.5rem;
+	min-height: 2.75rem;
 	padding: 0.5rem 0.75rem;
-	border: 1px solid var(--ce-color-line);
+	border: 1px solid var(--ce-color-navy);
+	border-radius: var(--ce-radius-pill);
+	background: transparent;
+	color: var(--ce-color-navy);
 	text-decoration: none;
+	transition: background-color var(--ce-duration-fast) var(--ce-ease-standard), border-color var(--ce-duration-fast) var(--ce-ease-standard), color var(--ce-duration-fast) var(--ce-ease-standard), transform var(--ce-duration-fast) var(--ce-ease-standard);
+}
+
+.ce-blog .page-numbers:is(:hover, :focus-visible) {
+	background: rgba(var(--ce-color-navy-rgb), 0.08);
+	transform: translateY(-1px);
 }
 
 .ce-blog .page-numbers.current {
-	border-color: var(--ce-color-forest);
-	background: var(--ce-color-forest);
+	border-color: var(--ce-color-navy);
+	background: var(--ce-color-navy);
 	color: var(--ce-color-white);
 }
 
@@ -2137,9 +2141,11 @@
 }
 
 .ce-home-editorial .ce-button--outline .wp-block-button__link:hover,
-.ce-home-editorial .ce-button--outline .wp-block-button__link:focus-visible {
-	background: var(--ce-color-white);
-	color: var(--ce-color-navy);
+.ce-home-editorial .ce-button--outline .wp-block-button__link:focus-visible,
+.ce-editorial-page .ce-button--outline .wp-block-button__link:hover,
+.ce-editorial-page .ce-button--outline .wp-block-button__link:focus-visible {
+	background: rgba(255, 255, 255, 0.12);
+	color: var(--ce-color-white);
 }
 
 .ce-home-editorial .ce-button--solid .wp-block-button__link:hover,
@@ -2187,19 +2193,20 @@
 .ce-home-editorial .ce-carousel__controls button {
 	display: inline-grid;
 	place-items: center;
-	width: 2.25rem;
-	height: 2.25rem;
+	width: 2.75rem;
+	height: 2.75rem;
 	padding: 0;
 	border: 1px solid var(--ce-color-navy);
 	border-radius: var(--ce-radius-round);
-	background: var(--ce-color-white);
-	color: var(--ce-color-navy);
+	background: var(--ce-color-navy);
+	color: var(--ce-color-white);
 	font-size: 1rem;
 }
 
 .ce-home-editorial .ce-carousel__controls button:hover,
 .ce-home-editorial .ce-carousel__controls button:focus-visible {
-	background: var(--ce-color-navy);
+	border-color: var(--ce-color-navy-hover);
+	background: var(--ce-color-navy-hover);
 	color: var(--ce-color-white);
 }
 
@@ -2831,8 +2838,13 @@
 }
 
 .ce-editorial-page :is(.ce-v3-treatment, .ce-v3-card) .wp-block-button__link {
-	border-color: var(--ce-color-footer);
-	background: var(--ce-color-footer);
+	border-color: var(--ce-color-navy);
+	background: var(--ce-color-navy);
+}
+
+.ce-editorial-page :is(.ce-v3-treatment, .ce-v3-card) .wp-block-button__link:is(:hover, :focus-visible) {
+	border-color: var(--ce-color-navy-hover);
+	background: var(--ce-color-navy-hover);
 }
 
 .ce-editorial-page .ce-v3-banner__copy {
@@ -3593,15 +3605,19 @@
 .ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button {
 	position: relative;
 	border: 0;
-	background: var(--ce-color-white);
-	color: var(--ce-color-ink);
+	background: var(--ce-color-navy);
+	color: var(--ce-color-white);
 	font-size: 0;
 	cursor: pointer;
 }
 
 .ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button:focus-visible {
-	outline: 2px solid var(--ce-color-ink);
+	outline: 2px solid var(--ce-color-white);
 	outline-offset: 2px;
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button:is(:hover, :focus-visible) {
+	background: var(--ce-color-navy-hover);
 }
 
 .ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button::before {
@@ -3635,8 +3651,8 @@
 	}
 
 	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button {
-		width: 1.75rem;
-		height: 1.75rem;
+		width: 2.75rem;
+		height: 2.75rem;
 	}
 
 	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button::before {
@@ -3683,19 +3699,6 @@
 .ce-home-editorial .ce-home-skinlab__content p:not(.ce-eyebrow) {
 	max-width: 25rem;
 	font-size: clamp(1rem, 1.25vw, 1.125rem);
-}
-
-.ce-home-editorial .ce-home-recommendation .ce-button--solid .wp-block-button__link {
-	border-color: var(--ce-color-white);
-	background: var(--ce-color-white);
-	color: var(--ce-color-navy);
-}
-
-.ce-home-editorial .ce-home-recommendation .ce-button--solid .wp-block-button__link:hover,
-.ce-home-editorial .ce-home-recommendation .ce-button--solid .wp-block-button__link:focus-visible {
-	border-color: var(--ce-color-navy);
-	background: var(--ce-color-navy);
-	color: var(--ce-color-white);
 }
 
 .ce-home-editorial .ce-home-about {
@@ -3946,9 +3949,14 @@
 }
 
 .ce-editorial-page .ce-v3-banner--light .wp-block-button__link {
-	border-color: var(--ce-color-white);
-	background: var(--ce-color-white);
-	color: var(--ce-color-footer);
+	border-color: var(--ce-color-navy);
+	background: var(--ce-color-navy);
+	color: var(--ce-color-white);
+}
+
+.ce-editorial-page .ce-v3-banner--light .wp-block-button__link:is(:hover, :focus-visible) {
+	border-color: var(--ce-color-navy-hover);
+	background: var(--ce-color-navy-hover);
 }
 
 .ce-editorial-page .ce-v3-banner--light::before {
@@ -4350,12 +4358,15 @@
 	font-weight: 600;
 	line-height: 1.25;
 	text-decoration: none;
+	transition: background-color var(--ce-duration-fast) var(--ce-ease-standard), border-color var(--ce-duration-fast) var(--ce-ease-standard), color var(--ce-duration-fast) var(--ce-ease-standard), transform var(--ce-duration-fast) var(--ce-ease-standard);
 }
 
 .ce-whatsapp-launcher:hover,
 .ce-whatsapp-launcher:focus-visible {
-	background: var(--ce-color-white);
-	color: var(--ce-color-navy);
+	border-color: var(--ce-color-navy-hover);
+	background: var(--ce-color-navy-hover);
+	color: var(--ce-color-white);
+	transform: translateY(-1px);
 }
 
 .ce-whatsapp-launcher:focus-visible {

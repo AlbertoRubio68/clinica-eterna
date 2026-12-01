@@ -1,5 +1,44 @@
 # Registro de cambios
 
+## 3.3.69 — 2026-12-01
+
+- Oculta en escritorio los botones exclusivos del menú móvil para evitar duplicados; siguen apareciendo al desplegar el menú en móvil.
+
+## 3.3.68 — 2026-12-01
+
+- Primera corrección de los CTA duplicados; reemplazada en 3.3.69 al localizar que el bloque móvil se mostraba también en escritorio.
+
+## 3.3.67 — 2026-12-01
+
+- Cambia el panel del menú móvil a fondo blanco y texto negro, incluidos los enlaces y los botones.
+
+## 3.3.66 — 2026-12-01
+
+- Lleva el borde derecho del panel móvil hasta el borde de la pantalla.
+
+## 3.3.65 — 2026-12-01
+
+- Amplía ligeramente el panel del menú móvil, lo alinea a la derecha y redondea la esquina inferior izquierda. Aumenta el tamaño del texto de las opciones y los botones.
+
+## 3.3.64 — 2026-12-01
+
+- Añade Reserva cita y Tarjeta de regalo al menú móvil en castellano y catalán; la tarjeta conserva el estado desactivado hasta configurar su URL.
+
+## 3.3.63 — 2026-12-01
+
+- Iguala color, contorno, tipografía y altura de Tarjeta de regalo con Reserva cita en las cabeceras oscura y clara. Mantiene el botón desactivado hasta configurar la URL.
+- Comprueba en localhost que los botones del tema siguen usando únicamente azul sólido o fondo transparente con contorno en las rutas revisadas de castellano y catalán, también en móvil.
+
+## 3.3.62 — 2026-12-01
+
+- Añade Tarjeta de regalo junto a Reserva cita en la cabecera de escritorio, con etiqueta catalana. La URL HTTPS se configura en Ajustes → Integraciones ETERNA; sin ella, el botón queda desactivado.
+- Ajusta el espaciado de la navegación para mantenerla en una sola fila a 1280 px en castellano y catalán.
+
+## 3.3.61 — 2026-12-01
+
+- Unifica las acciones del tema en botones azules sólidos y botones de contorno transparente, con el mismo desplazamiento sutil al pasar el cursor o recibir foco y altura táctil mínima de 44 px.
+- Elimina los CTA blancos rellenos de la cabecera, los banners y las páginas de catálogo; las flechas de carrusel, la paginación y el acceso a WhatsApp usan el azul del tema. Mantiene el contraste de la cabecera clara y los estilos compartidos con castellano, catalán y Gutenberg.
+
 ## 3.3.60 — 2026-11-27
 
 - Mantiene en una misma fila móvil el título y el botón de las secciones Objetivos, Tratamientos y Tecnologías, en castellano y catalán. Aplica el ajuste directamente al tema servido por localhost.
