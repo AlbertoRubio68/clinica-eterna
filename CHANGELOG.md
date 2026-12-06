@@ -1,5 +1,30 @@
 # Registro de cambios
 
+## 3.3.80 — 2026-12-06
+
+- Sustituye el logo negro de la cabecera clara por el SVG azul proporcionado y elimina el filtro que lo convertía en negro. Ajusta el encuadre del SVG para conservar el tamaño del logo en la cabecera. Compartido en ES/CA.
+
+## 3.3.79 — 2026-12-06
+
+- Acerca las flechas de los sliders de Inicio al Figma v4: círculos blancos sin borde, chevrón oscuro y círculo visual de 28 px en móvil, manteniendo el área táctil de 44 px.
+
+## 3.3.78 — 2026-12-06
+
+- Corrige los controles de los carruseles de Inicio: unifica las flechas en círculos blancos con chevrón gris y elimina la regla azul posterior que prevalecía en Objetivos y Tecnologías.
+
+## 3.3.74 — 2026-12-01
+
+- Ajusta el botón de tarjeta regalo al tamaño tipográfico y las dimensiones compartidas de los botones del tema, conservando el estilo de contorno.
+
+## 3.3.73 — 2026-12-01
+
+- Fuerza el título del bloque de tarjeta regalo del home a blanco.
+
+## 3.3.72 — 2026-12-01
+
+- Añade al home una sección de tarjeta regalo entre Tecnologías y la presentación de la Dra. Patricia Correa, con fondos responsive facilitados y enlace a la URL configurada.
+- Traduce el título, la descripción y el botón al catalán.
+
 ## 3.3.71 — 2026-12-01
 
 - Deja únicamente Instagram y TikTok en “Síguenos” del footer; quita Facebook y YouTube.

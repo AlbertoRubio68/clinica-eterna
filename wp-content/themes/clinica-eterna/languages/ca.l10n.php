@@ -3,6 +3,9 @@
 return array(
 	'language' => 'ca',
 	'messages' => array(
+		'¿Estás buscando el regalo perfecto?' => 'Estàs buscant el regal perfecte?',
+		'Sorprende con nuestra tarjeta regalo de ETERNA. Un detalle para regalar bienestar y dedicar tiempo a uno mismo.' => 'Sorprèn amb la targeta regal d’ETERNA. Un detall per regalar benestar i dedicar temps a un mateix.',
+		'Ver tarjeta regalo' => 'Veure targeta regal',
 		'El mapa de Google Maps se carga solo si aceptas las cookies funcionales.' => 'El mapa de Google Maps només es carrega si acceptes les galetes funcionals.',
 		'Configurar cookies para cargar el mapa' => 'Configura les galetes per carregar el mapa',
 		'Hola, me gustaría recibir información sobre ETERNA.' => 'Hola, m’agradaria rebre informació sobre ETERNA.',

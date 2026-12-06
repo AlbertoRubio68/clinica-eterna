@@ -12,7 +12,7 @@ $language_items = clinica_eterna_get_language_switcher_items();
 $light_header = is_home() || is_archive() || is_page_template( array( 'page-templates/legal.php', 'page-templates/faqs.php', 'page-templates/blog.php' ) )
 	|| is_page( array( 'aviso-legal', 'politica-privacidad', 'politica-cookies', 'terminos-y-condiciones', 'faqs', 'blog' ) );
 $theme_logo     = clinica_eterna_get_theme_image(
-	$light_header ? 'assets/images/brand/logo-cabecera-negro.svg' : 'assets/images/brand/logo-cabecera-blanco.svg',
+	$light_header ? 'assets/images/brand/logo-cabecera-azul.svg' : 'assets/images/brand/logo-cabecera-blanco.svg',
 	__( 'clinica eterna — Medicina estética y regenerativa', 'clinica-eterna' ),
 	'',
 	array( 'ce-theme-logo' ),

@@ -25,7 +25,7 @@
 }
 
 .site-header--light .ce-theme-logo {
-	filter: brightness(0);
+	filter: none;
 }
 
 .site-header--light .custom-logo {
