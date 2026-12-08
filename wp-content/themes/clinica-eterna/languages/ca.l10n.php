@@ -3,11 +3,13 @@
 return array(
 	'language' => 'ca',
 	'messages' => array(
+		'Opciones de %s' => 'Opcions: %s',
 		'¿Estás buscando el regalo perfecto?' => 'Estàs buscant el regal perfecte?',
 		'Sorprende con nuestra tarjeta regalo de ETERNA. Un detalle para regalar bienestar y dedicar tiempo a uno mismo.' => 'Sorprèn amb la targeta regal d’ETERNA. Un detall per regalar benestar i dedicar temps a un mateix.',
 		'Ver tarjeta regalo' => 'Veure targeta regal',
 		'El mapa de Google Maps se carga solo si aceptas las cookies funcionales.' => 'El mapa de Google Maps només es carrega si acceptes les galetes funcionals.',
 		'Configurar cookies para cargar el mapa' => 'Configura les galetes per carregar el mapa',
+		'Passeig de Pere III, 57B, Entresuelo 2ª, 08242 Manresa, Barcelona' => 'Passeig de Pere III, 57B, entresòl 2a, 08242 Manresa, Barcelona',
 		'Hola, me gustaría recibir información sobre ETERNA.' => 'Hola, m’agradaria rebre informació sobre ETERNA.',
 		'Contactar con ETERNA por WhatsApp (se abre en una pestaña nueva)' => 'Contacta amb ETERNA per WhatsApp (s’obre en una pestanya nova)',
 		'Contactar por WhatsApp' => 'Contacta per WhatsApp',

@@ -166,13 +166,13 @@ function clinica_eterna_get_image_placeholder( $label = '', $additional = array(
  * @return string
  */
 function clinica_eterna_get_theme_image( $path, $alt = '', $mobile_path = '', $additional = array(), $loading = 'lazy', $fetchpriority = '' ) {
-	$path = ltrim( (string) $path, '/' );
+	$path = clinica_eterna_original_image_path( $path );
 
 	if ( ! $path || ! file_exists( get_theme_file_path( $path ) ) ) {
 		return '';
 	}
 
-	$mobile_path = ltrim( (string) $mobile_path, '/' );
+	$mobile_path = clinica_eterna_original_image_path( $mobile_path );
 	$mobile_file = $mobile_path ? get_theme_file_path( $mobile_path ) : '';
 	$mobile_path = $mobile_path && file_exists( $mobile_file ) ? $mobile_path : '';
 	$loading     = in_array( $loading, array( 'lazy', 'eager' ), true ) ? $loading : 'lazy';

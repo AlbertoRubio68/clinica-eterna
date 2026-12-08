@@ -139,10 +139,21 @@
 
 .main-navigation ul ul {
 	position: absolute;
+	inset-block-start: 100%;
+	inset-inline-start: 0;
+	z-index: 30;
 	display: block;
-	min-width: 12rem;
-	padding: 0.7rem;
-	background: var(--ce-color-navy);
+	width: max-content;
+	min-width: 22rem;
+	max-width: min(25rem, calc(100vw - 2rem));
+	max-height: min(36rem, calc(100dvh - 7rem));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0.5rem;
+	border: 1px solid var(--ce-color-line);
+	border-radius: 0 0.75rem 0.75rem 0.75rem;
+	background: var(--ce-color-white);
+	color: var(--ce-color-ink);
 	box-shadow: var(--ce-shadow-subtle);
 	visibility: hidden;
 	opacity: 0;
@@ -154,19 +165,75 @@
 	position: relative;
 }
 
-.main-navigation li:hover > ul,
-.main-navigation li:focus-within > ul {
+.main-navigation:not([data-ce-submenus-ready]) li:hover > ul,
+.main-navigation:not([data-ce-submenus-ready]) li:focus-within > ul,
+.main-navigation .is-submenu-open > ul {
 	visibility: visible;
 	opacity: 1;
 	transform: translateY(0);
 }
 
 .main-navigation ul ul li + li {
-	margin-top: 0.6rem;
+	margin-top: 0;
 }
 
 .main-navigation ul ul a {
-	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.25rem;
+	font-size: 0.9375rem;
+	line-height: 1.35;
+	white-space: normal;
+}
+
+.main-navigation ul ul a:is(:hover, :focus-visible) {
+	background: var(--ce-color-paper);
+}
+
+.main-navigation .menu-item-has-children > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding-inline-end: 1.75rem;
+}
+
+.main-navigation .submenu-toggle {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	display: inline-grid;
+	place-items: center;
+	width: 1.5rem;
+	min-width: 0;
+	height: 2.75rem;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--ce-radius-round);
+	background: transparent;
+	color: inherit;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.submenu-toggle::before {
+	width: 0.4375rem;
+	height: 0.4375rem;
+	border-inline-end: 1.5px solid currentColor;
+	border-block-end: 1.5px solid currentColor;
+	content: '';
+	transform: translateY(-0.125rem) rotate(45deg);
+}
+
+.submenu-toggle[aria-expanded="true"]::before {
+	transform: translateY(0.125rem) rotate(225deg);
+}
+
+.main-navigation .submenu-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
 }
 
 .main-navigation a,
@@ -417,7 +484,40 @@ a.site-footer__social-link:hover {
 	white-space: normal;
 }
 
-@media (max-width: 960px) {
+@media (min-width: 1280px) {
+	.site-header__inner {
+		gap: clamp(1rem, 1.5vw, 1.75rem);
+	}
+
+	.site-header__controls {
+		gap: 0.75rem;
+	}
+
+	.site-header__actions {
+		flex-shrink: 0;
+		gap: 0.5rem;
+	}
+
+	.main-navigation > #primary-menu > ul {
+		flex-wrap: nowrap;
+		gap: clamp(0.5rem, 0.65vw, 0.875rem);
+	}
+
+	.main-navigation > #primary-menu > ul > li > a {
+		font-size: clamp(0.875rem, 1.05vw, 1rem);
+		white-space: nowrap;
+	}
+}
+
+@media (min-width: 1280px) and (max-width: 1399px) {
+	.site-header__actions :is(.header-cta-menu a, .header-cta) {
+		min-width: 0;
+		padding-inline: 0.75rem;
+		font-size: 0.8125rem;
+	}
+}
+
+@media (max-width: 1279.98px) {
 	.site-header__inner {
 		width: min(calc(100% - 2.25rem), var(--ce-content-width));
 		gap: 1rem;
@@ -477,6 +577,9 @@ a.site-footer__social-link:hover {
 		flex-direction: column;
 		gap: 0.7rem;
 		min-width: min(18rem, calc(100vw - 2rem));
+		max-height: calc(100dvh - 6.5rem - var(--wp-admin--admin-bar--height, 0px));
+		overflow-y: auto;
+		overscroll-behavior: contain;
 		padding: 1.125rem;
 		border: 1px solid var(--ce-color-line);
 		border-radius: 0 0 0 1.25rem;
@@ -529,6 +632,13 @@ a.site-footer__social-link:hover {
 
 	.main-navigation ul ul {
 		position: static;
+		width: 100%;
+		min-width: 0;
+		max-width: none;
+		max-height: none;
+		overflow: visible;
+		padding: 0.25rem 0 0.5rem 0.5rem;
+		border: 0;
 		background: var(--ce-color-white);
 		color: var(--ce-color-ink);
 		visibility: visible;
@@ -538,9 +648,29 @@ a.site-footer__social-link:hover {
 	}
 
 	.main-navigation ul ul li + li {
-		margin-top: 0.35rem;
+		margin-top: 0;
 	}
 
+	.main-navigation[data-ce-submenus-ready] ul ul {
+		display: none;
+	}
+
+	.main-navigation[data-ce-submenus-ready] .is-submenu-open > ul {
+		display: block;
+	}
+
+	.main-navigation .menu-item-has-children > a {
+		width: 100%;
+		padding-inline-end: 3rem;
+	}
+
+	.main-navigation .submenu-toggle {
+		width: 2.75rem;
+	}
+}
+
+
+@media (max-width: 960px) {
 	.site-footer__columns {
 		grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
 		gap: 2.125rem 0.75rem;

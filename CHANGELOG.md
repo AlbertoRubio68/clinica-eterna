@@ -1,5 +1,51 @@
 # Registro de cambios
 
+## 3.3.88 — 2026-12-07
+
+- Ajusta el espacio de la cabecera con los nuevos desplegables y mantiene la navegación completa en una sola fila desde 1280 px, también en catalán. En anchos inferiores usa el menú plegable, con botones de 44 px y desplazamiento interior.
+- Renueva la versión de los assets después del ajuste responsive y conserva el cierre accesible con Escape.
+
+## 3.3.87 — 2026-12-07
+
+- Añade desplegables de Tratamientos (seis categorías) y Objetivos (doce secciones actuales) en la cabecera, en castellano y catalán. Los rótulos y enlaces se obtienen de las páginas publicadas; conserva los submenús que se hayan configurado manualmente en WordPress.
+- Abre las opciones al pasar el ratón o navegar con teclado, mantiene los enlaces principales y añade botones independientes para desplegar en móvil. Incluye estado accesible, cierre con Escape o clic exterior y desplazamiento del panel en pantallas pequeñas.
+- Mantiene las imágenes comprimidas y el resto del diseño de la cabecera.
+
+## 3.3.86 — 2026-12-07
+
+- Comprime sin pérdida las 148 imágenes PNG del tema como WebP: conserva dimensiones, píxeles RGBA y transparencias, y reduce su peso en unos 26 MiB. Los PNG originales se conservan fuera de WordPress, incluidos los ZIP fuente de docs.
+- Actualiza las referencias del tema y de los bloques guardados en castellano y catalán, incluidas las variantes móviles, fondos y Tarjeta de regalo. La migración conserva revisiones y también corrige referencias antiguas restauradas después.
+- Retira del tema las copias PNG sustituidas para que no se dupliquen en la próxima exportación de All-in-One WP Migration. No elimina temas, plugins, contenido ni medios de WordPress.
+
+## 3.3.85 — 2026-12-06
+
+- Restaura el mapa de Google Maps en Contacto aunque el bloque guardado haya perdido el iframe. Usa la ficha confirmada de ETERNA y muestra la dirección enlazada bajo el mapa, en ES/CA y móvil.
+- Conserva el bloqueo del mapa hasta aceptar cookies funcionales y el enlace alternativo para abrir Google Maps.
+- La migración de imágenes conserva el HTML ya guardado al ejecutarse sin sesión administrativa, para evitar que desaparezcan iframes existentes durante la actualización de referencias.
+
+## 3.3.84 — 2026-12-06
+
+- Elimina por indicación expresa las sombras de las letras sobre fotografías, incluida la del título de Blog. Mantiene las imágenes originales y todos los fondos y recuadros oscuros retirados, en ES/CA y móvil.
+
+## 3.3.83 — 2026-12-06
+
+- Retira por nueva indicación todos los recuadros oscuros añadidos detrás de textos, navegación y logo, manteniendo las imágenes originales y eliminadas las capas que oscurecían las fotos completas.
+- Limpia los envoltorios de los rótulos en los bloques editables, en castellano y catalán. Proceso queda sin fondo oscuro también en móvil.
+- Mantiene únicamente una sombra fina en las letras superpuestas para ayudar a leerlas sobre zonas claras, sin recuadros ni capas sobre la fotografía.
+
+## 3.3.82 — 2026-12-06
+
+- Usa los PNG originales de los ZIP de `docs` en Inicio, About, Contacto, Objetivos, Tratamientos y sus categorías, en castellano y catalán. Conserva los archivos sin recompresión y sus variantes de escritorio/móvil; el Blog reutiliza los originales disponibles.
+- Retira las capas que oscurecían fotografías completas y añade fondos oscuros solo detrás de textos, cabeceras, tarjetas y navegación sobre foto. Proceso mantiene la foto original visible y un recuadro semitransparente detrás del título y descripción.
+- Guarda las nuevas referencias y los rótulos de las tarjetas en bloques editables mediante una migración única con copia previa y revisión. Conserva textos, horarios, enlaces y controles.
+- Seis recursos del Blog no tienen original independiente en los ZIP suministrados y conservan sus WebP actuales.
+
+## 3.3.81 — 2026-12-06
+
+- Actualiza About según las exportaciones v6: biografía, historia de ETERNA, Proceso, valoraciones y cierre de Skin Lab en castellano y catalán, conservando las imágenes, enlaces y horarios actuales.
+- Guarda la actualización en bloques editables con copia previa y migración única por página; adapta los textos a móvil y añade navegación de valoraciones cuando hay desbordamiento.
+- Refuerza el contraste de Proceso con una capa oscura uniforme, manteniendo el texto blanco y su tamaño de párrafo.
+
 ## 3.3.80 — 2026-12-06
 
 - Sustituye el logo negro de la cabecera clara por el SVG azul proporcionado y elimina el filtro que lo convertía en negro. Ajusta el encuadre del SVG para conservar el tamaño del logo en la cabecera. Compartido en ES/CA.

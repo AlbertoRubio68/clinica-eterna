@@ -28,3 +28,5 @@ require_once $clinica_eterna_inc_dir . '/polylang.php';
 require_once $clinica_eterna_inc_dir . '/patterns.php';
 require_once $clinica_eterna_inc_dir . '/v5-import.php';
 require_once $clinica_eterna_inc_dir . '/home-gift-card.php';
+require_once $clinica_eterna_inc_dir . '/about-v6.php';
+require_once $clinica_eterna_inc_dir . '/original-images.php';

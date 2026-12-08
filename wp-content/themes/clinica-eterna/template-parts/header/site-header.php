@@ -42,7 +42,7 @@ $theme_logo     = clinica_eterna_get_theme_image(
 		</div>
 
 		<div class="site-header__controls">
-			<nav class="main-navigation" aria-label="<?php esc_attr_e( 'Menú principal', 'clinica-eterna' ); ?>">
+			<nav class="main-navigation" aria-label="<?php esc_attr_e( 'Menú principal', 'clinica-eterna' ); ?>" data-submenu-label="<?php esc_attr_e( 'Opciones de %s', 'clinica-eterna' ); ?>">
 				<button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
 					<span class="menu-toggle__label"><?php esc_html_e( 'Menú', 'clinica-eterna' ); ?></span>
 					<span class="menu-toggle__icon" aria-hidden="true"></span>

@@ -202,22 +202,26 @@ add_filter( 'render_block_core/html', static function ( $html ) {
 		return $html;
 	}
 	$tag = new WP_HTML_Tag_Processor( $html );
-	if ( ! $tag->next_tag( array( 'class_name' => 'ce-figma-map' ) ) || ! $tag->next_tag( 'iframe' ) ) {
+	if ( ! $tag->next_tag( array( 'class_name' => 'ce-figma-map' ) ) ) {
 		return $html;
 	}
-	$source = (string) $tag->get_attribute( 'src' );
-	if ( 'www.google.com' !== wp_parse_url( $source, PHP_URL_HOST ) || '/maps' !== wp_parse_url( $source, PHP_URL_PATH ) ) {
-		return $html;
-	}
-	$source = add_query_arg( 'hl', function_exists( 'pll_current_language' ) && 'ca' === pll_current_language() ? 'ca' : 'es', $source );
+	$source = add_query_arg(
+		array(
+			'cid' => '1174485466460919778',
+			'hl' => function_exists( 'pll_current_language' ) && 'ca' === pll_current_language() ? 'ca' : 'es',
+			'output' => 'embed',
+		),
+		'https://www.google.com/maps'
+	);
 	return sprintf(
-		'<div class="ce-figma-map ce-map-preview" data-ce-map><p>%2$s</p><button class="ce-button ce-button--solid" type="button" data-ce-load-map hidden>%3$s</button><a href="%4$s" rel="noreferrer">%5$s</a><iframe data-faz-src="%1$s" data-faz-category="functional" title="%6$s" referrerpolicy="no-referrer"></iframe></div>',
+		'<div class="ce-contact-map"><div class="ce-figma-map ce-map-preview" data-ce-map><p>%2$s</p><button class="ce-button ce-button--solid" type="button" data-ce-load-map hidden>%3$s</button><a href="%4$s" rel="noreferrer">%5$s</a><iframe data-faz-src="%1$s" data-faz-category="functional" title="%6$s" loading="lazy" referrerpolicy="no-referrer"></iframe></div><p class="ce-contact-map__address"><a href="%4$s" rel="noreferrer">%7$s</a></p></div>',
 		esc_url( $source, array( 'https' ) ),
 		esc_html__( 'El mapa de Google Maps se carga solo si aceptas las cookies funcionales.', 'clinica-eterna' ),
 		esc_html__( 'Cargar mapa', 'clinica-eterna' ),
 		esc_url( clinica_eterna_map_url() ),
 		esc_html__( 'Abrir en Google Maps', 'clinica-eterna' ),
-		esc_attr__( 'Mapa de ETERNA en Manresa', 'clinica-eterna' )
+		esc_attr__( 'Mapa de ETERNA en Manresa', 'clinica-eterna' ),
+		esc_html__( 'Passeig de Pere III, 57B, Entresuelo 2ª, 08242 Manresa, Barcelona', 'clinica-eterna' )
 	);
 } );
 
