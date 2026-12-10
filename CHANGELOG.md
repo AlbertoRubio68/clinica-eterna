@@ -1,5 +1,33 @@
 # Registro de cambios
 
+## 3.3.92 — 2026-12-11
+
+- Permite que el cuerpo se ajuste al ancho útil en pantallas pequeñas, incluida la barra de scroll clásica: elimina el mínimo fijo de 320 px que provocaba 15 px de desbordamiento en un viewport de 320 px.
+- Revisión de composición de las 38 páginas ES/CA: hero, secciones inferiores, tarjetas, pies, desplegables y carruseles. Evidencia y límites en el registro; no se reintroducen capas oscuras ni sombras.
+- Sin ZIP ni publicación.
+
+## 3.3.91 — 2026-12-11
+
+- Corrige los títulos de tarjetas que se superponían al hero en Objetivos, Tecnología y catálogos: los estilos base de ce-image-card se habían quedado en un módulo cargado solo en algunas páginas al dividir CSS en 3.3.89.
+- Extrae cards.css común para todas las familias y Gutenberg. Cada imagen y título vuelve a quedar contenido en su tarjeta; no cambia los textos ni los hero, fotos, fondos o sombras.
+- Verifica posición de títulos además de ancho de página e imágenes; evidencias y límites en el registro. Sin ZIP ni publicación.
+
+## 3.3.90 — 2026-12-10
+
+- Retira Google Tag Manager, Search Console, correo de recepción y newsletter de Integraciones ETERNA; los valores antiguos quedan ignorados al leer y excluidos al guardar.
+- Elimina la carga de GTM, su seguimiento y la etiqueta de verificación, el formulario/envío de solicitudes y el enlace de newsletter. Conserva Doctoralia, tarjeta regalo, Skin Lab, WhatsApp y el consentimiento funcional del mapa en ES/CA.
+- Actualiza documentación y validaciones. Sin ZIP ni publicación.
+
+## 3.3.89 — 2026-12-10
+
+- Retira las migraciones de init y añade mantenimiento administrativo/CLI explícito con vista previa, lotes, permisos, hashes, bloqueo y copias/revisiones.
+- Entrega variantes de fotos con picture, dimensiones y carga diferida; conserva originales y bloques editables.
+- Centraliza Skin Lab, omite datos legales desconocidos y notas internas por petición del usuario y unifica las FAQ cerradas en ES/CA.
+- Declara WordPress 6.7/PHP 8.0 como mínimos técnicos, comprueba FAZ en ejecución y modulariza CSS por familia compartiendo la cascada con Gutenberg.
+- Protege los generadores históricos, documenta las dependencias y consolida recursos idénticos manteniendo alias compatibles. Limpia metadatos de descarga y documentación contradictoria.
+- Sin ZIP ni publicación. Validaciones y bloqueo Docker detallados en el registro.
+
+
 ## 3.3.88 — 2026-12-07
 
 - Ajusta el espacio de la cabecera con los nuevos desplegables y mantiene la navegación completa en una sola fila desde 1280 px, también en catalán. En anchos inferiores usa el menú plegable, con botones de 44 px y desplazamiento interior.

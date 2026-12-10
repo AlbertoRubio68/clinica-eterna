@@ -1,3 +1,5 @@
+> Documento de referencia histórica. Para el estado y las decisiones vigentes consultar [ESTADO_ACTUAL.md](ESTADO_ACTUAL.md) y el registro operativo. No repetir tareas completadas ni usar sus instrucciones antiguas de ZIP, overlays o dependencias como una orden actual.
+
 # Backlog visual — Figma v2
 
 Este backlog convierte la referencia vigente de Figma v2 en tareas de

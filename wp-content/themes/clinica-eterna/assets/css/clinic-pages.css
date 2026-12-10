@@ -1,0 +1,314 @@
+/* CONTACTO v2. */
+.ce-editorial-page--contact .entry-content {
+	background: var(--ce-color-white);
+}
+
+.ce-figma-contact-hero__copy {
+	align-items: center;
+}
+
+.ce-figma-contact-hero__lead {
+	max-width: 40rem;
+	margin: 0;
+	font-size: clamp(1rem, 1.5vw, 1.25rem);
+	font-weight: var(--ce-font-weight-semibold);
+}
+
+.ce-editorial-page--contact .ce-figma-contact-copy h2 {
+	font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.ce-figma-contact-information {
+	display: grid;
+	grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+	align-items: stretch;
+}
+
+.ce-figma-contact-copy {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 6vw, 5rem);
+	text-align: start;
+}
+
+.ce-figma-contact-copy > :is(h2, p) {
+	width: min(100%, 34rem);
+}
+
+.ce-figma-contact-copy > p {
+	margin: 1rem 0 0;
+	color: var(--ce-color-muted);
+}
+
+.ce-figma-contact-copy > :is(.ce-contact-data, .ce-contact-schedule) {
+	margin-block-start: 1.5rem;
+	color: var(--ce-color-muted);
+	font-size: var(--ce-font-size-sm);
+}
+
+.ce-contact-data a {
+	color: var(--ce-color-navy);
+}
+
+.ce-contact-schedule {
+	line-height: 1.9;
+}
+
+/* Iconos decorativos de Contacto, compartidos con el lienzo de Gutenberg. */
+.ce-figma-contact-copy .ce-contact-detail-link {
+	display: inline-block;
+	position: relative;
+	max-width: 100%;
+	padding-inline-start: 1.5rem;
+	margin-block-end: 0.5rem;
+	overflow-wrap: anywhere;
+}
+
+.ce-figma-contact-copy .ce-contact-detail-link:last-child {
+	margin-block-end: 0;
+}
+
+.ce-figma-contact-copy :is(.ce-contact-detail-link, .ce-contact-schedule)::before {
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 0.25em;
+	width: 1rem;
+	height: 1rem;
+	background-color: var(--ce-color-muted);
+	mask: var(--ce-contact-icon) center / contain no-repeat;
+	content: '';
+}
+
+.ce-contact-detail-link--phone {
+	--ce-contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.59a1 1 0 0 1-.25 1.01z'/%3E%3C/svg%3E");
+}
+
+.ce-contact-detail-link--whatsapp {
+	--ce-contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a9.75 9.75 0 0 0-8.4 14.7L2 22l5.5-1.55A9.75 9.75 0 1 0 12 2ZM8.4 6.9c.3 0 .5.02.7.46l.96 2.23c.1.23.09.41-.05.6l-.65.79c-.16.2-.1.37.05.6a8.3 8.3 0 0 0 3.6 3.1c.29.12.45.1.62-.1l.96-1.09c.16-.18.32-.2.57-.09l2.1 1c.26.13.39.25.39.44.02.55-.28 1.56-.97 1.98-.64.39-1.43.63-2.94.09a11.9 11.9 0 0 1-6-4.89c-.65-.91-.94-1.76-.94-2.55 0-.94.38-1.66 1-2.25.18-.18.37-.32.6-.32Z'/%3E%3C/svg%3E");
+}
+
+.ce-contact-detail-link--email {
+	--ce-contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm-.3 2.2a.75.75 0 0 0 .04 1.06l8.74 8a.75.75 0 0 0 1.02 0l8.74-8a.75.75 0 1 0-1.02-1.1L12 13.7 3.76 6.16a.75.75 0 0 0-1.06.04z'/%3E%3C/svg%3E");
+}
+
+.ce-contact-detail-link--location {
+	--ce-contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a8.5 8.5 0 0 0-8.5 8.5c0 5.6 8.5 13.5 8.5 13.5s8.5-7.9 8.5-13.5A8.5 8.5 0 0 0 12 1zm0 4.8a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z'/%3E%3C/svg%3E");
+}
+
+.ce-figma-contact-copy .ce-contact-schedule {
+	--ce-contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-.75 4a.75.75 0 0 1 1.5 0v6.25H17a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75z'/%3E%3C/svg%3E");
+	position: relative;
+	padding-inline-start: 1.5rem;
+}
+
+.ce-figma-contact-map {
+	min-height: 38rem;
+}
+
+.ce-contact-map {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	height: 100%;
+	min-height: 38rem;
+}
+
+.ce-contact-map .ce-figma-map,
+.ce-contact-map .ce-figma-map iframe {
+	min-height: 0;
+}
+
+.ce-contact-map__address {
+	margin: 0;
+	padding: 1rem;
+	background: var(--ce-color-white);
+	font-size: var(--ce-font-size-body);
+	line-height: 1.4;
+	text-align: center;
+}
+
+.ce-figma-map,
+.ce-figma-map iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 38rem;
+	border: 0;
+}
+
+.ce-figma-contact-cta {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	min-height: 16rem;
+	padding: 3rem 1rem;
+	background: var(--ce-color-clay);
+	background-image: url('../images/originals/contact/textura-desktop.webp');
+	background-position: center;
+	background-size: cover;
+	color: var(--ce-color-white);
+	text-align: center;
+}
+
+.ce-figma-contact-cta h2,
+.ce-figma-contact-cta p {
+	color: var(--ce-color-white);
+}
+
+.ce-figma-contact-cta p {
+	max-width: 42rem;
+	margin: 1rem auto 0;
+}
+
+@media (max-width: 767px) {
+	.ce-home-editorial .ce-desktop-only,
+	.ce-editorial-page .ce-desktop-only {
+		display: none;
+	}
+
+	.ce-home-editorial .ce-mobile-only,
+	.ce-editorial-page .ce-mobile-only {
+		display: block;
+	}
+
+	.ce-home-editorial .ce-carousel__controls {
+		display: none;
+	}
+
+	.ce-home-editorial .ce-home-hero,
+	.ce-home-editorial .ce-home-hero__inner {
+		min-height: 600px;
+	}
+
+	.ce-home-editorial .ce-home-hero__inner {
+		width: 100%;
+		padding: 7rem 1rem 2rem;
+	}
+
+	.ce-home-editorial .ce-home-hero h1 {
+		font-size: clamp(2rem, 9vw, 3rem);
+	}
+
+	.ce-home-editorial .ce-home-hero__actions {
+		align-items: stretch;
+		flex-direction: column;
+		width: min(100%, 15rem);
+		margin-inline: auto;
+	}
+
+	.ce-home-editorial .ce-home-hero__actions .wp-block-button {
+		width: 100%;
+	}
+
+	.ce-home-editorial .ce-home-hero__actions .wp-block-button__link {
+		width: 100%;
+	}
+
+	.ce-home-editorial .ce-section-heading--split {
+		align-items: center;
+		flex-direction: row;
+	}
+
+	.ce-home-editorial .ce-section-heading--split > .wp-block-group__inner-container {
+		align-items: center;
+		flex-direction: row;
+	}
+
+	.ce-home-editorial .ce-section-heading--split h2 {
+		max-width: 55%;
+		font-size: clamp(1rem, 4.3vw, 1.25rem);
+	}
+
+	.ce-home-editorial .ce-section-heading__action {
+		align-self: center;
+		min-width: 7rem;
+		padding-inline: 0.55rem;
+	}
+
+	.ce-home-editorial .ce-section-heading__action .wp-block-button__link {
+		min-width: clamp(7rem, 34vw, 8rem);
+		padding-inline: 0.55rem;
+		font-size: 0.58rem;
+		white-space: nowrap;
+	}
+
+	.ce-home-editorial .ce-treatment-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ce-home-editorial .ce-home-about > .wp-block-group__inner-container {
+		display: block;
+	}
+
+	.ce-figma-about-hero,
+	.ce-figma-contact-hero,
+	.ce-figma-about-hero__copy,
+	.ce-figma-contact-hero__copy {
+		min-height: 350px;
+	}
+
+	.ce-figma-about-hero,
+	.ce-figma-about-hero__copy {
+		min-height: 320px;
+	}
+
+	.ce-figma-about-hero__copy,
+	.ce-figma-contact-hero__copy {
+		padding: 6rem 1rem 2rem;
+	}
+
+	.ce-figma-about-hero__copy h1 {
+		font-size: clamp(1.35rem, 6vw, 2.25rem);
+	}
+
+	.ce-figma-split,
+	.ce-figma-contact-information {
+		display: block;
+	}
+
+	.ce-figma-split__media,
+	.ce-figma-contact-map,
+	.ce-figma-map iframe {
+		min-height: 24rem;
+	}
+
+	.ce-figma-split__copy {
+		min-height: 20rem;
+		padding: 3.5rem 1rem;
+	}
+
+	.ce-figma-split--space .ce-figma-split__media {
+		order: 2;
+	}
+
+	.ce-figma-value-grid,
+	.ce-figma-process-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ce-figma-values {
+		padding-inline: 1rem;
+	}
+
+	.ce-figma-process {
+		padding-inline: 1rem;
+	}
+
+	.ce-figma-process-card {
+		min-height: 20rem;
+	}
+
+	.ce-figma-contact-copy {
+		min-height: 42rem;
+		padding: 3.5rem 1rem;
+	}
+
+	.ce-figma-contact-cta {
+		min-height: 21rem;
+		background-image: url('../images/originals/contact/textura-mobile.webp');
+	}
+}
+

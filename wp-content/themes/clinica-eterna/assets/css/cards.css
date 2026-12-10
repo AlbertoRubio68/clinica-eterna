@@ -1,0 +1,60 @@
+/* Shared photo cards: absolute labels and images are contained by each card.
+ * Loaded for every layout, including catalogues, objectives and technology. */
+.ce-image-card {
+	position: relative;
+	overflow: hidden;
+	min-height: 10.75rem;
+	border-radius: var(--ce-radius-card);
+	background: none;
+	color: var(--ce-color-white);
+}
+
+.ce-image-card__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 280ms ease;
+}
+
+.ce-image-card__shade {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(var(--ce-color-navy-rgb), 0.03) 20%, rgba(var(--ce-color-navy-deep-rgb), 0.52) 100%);
+}
+
+.ce-image-card h3 {
+	position: absolute;
+	inset: auto 0.75rem 1.3rem;
+	z-index: 1;
+	margin: 0;
+	color: var(--ce-color-white);
+	font-family: var(--ce-font-body);
+	font-size: 0.69rem;
+	font-weight: var(--ce-font-weight-bold);
+	letter-spacing: 0.02em;
+	line-height: 1.25;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.ce-image-card:hover .ce-image-card__image,
+.ce-image-card:focus-visible .ce-image-card__image {
+	transform: scale(1.04);
+}
+
+.ce-home-editorial .ce-image-card__image,
+.ce-home-editorial .ce-image-card__image img,
+.ce-editorial-page .ce-image-card__image,
+.ce-editorial-page .ce-image-card__image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.ce-home-editorial .ce-image-card__image img,
+.ce-editorial-page .ce-image-card__image img {
+	object-fit: cover;
+}
+

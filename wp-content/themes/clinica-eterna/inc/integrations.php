@@ -12,18 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/faz-cookie.php';
 
 function clinica_eterna_integrations() {
-	return wp_parse_args(
-		get_option( 'clinica_eterna_integrations', array() ),
-		array(
-			'gtm'        => '',
-			'search'     => '',
-			'doctoralia' => '',
-			'gift_card'  => '',
-			'whatsapp'   => '34601887005',
-			'recipient'  => '',
-			'newsletter' => '',
-		)
+	$defaults = array(
+		'doctoralia' => '',
+		'gift_card'  => '',
+		'skinlab'    => 'https://eternaskinlab.com/',
+		'whatsapp'   => '34601887005',
 	);
+	$saved = get_option( 'clinica_eterna_integrations', array() );
+	// Retired settings cannot reactivate services from an older database/export.
+	return wp_parse_args( array_intersect_key( is_array( $saved ) ? $saved : array(), $defaults ), $defaults );
 }
 
 function clinica_eterna_sanitize_integrations( $input ) {
@@ -35,16 +32,9 @@ function clinica_eterna_sanitize_integrations( $input ) {
 		$raw   = isset( $input[ $key ] ) && is_string( $input[ $key ] ) ? trim( $input[ $key ] ) : '';
 		$value = $raw;
 		switch ( $key ) {
-			case 'gtm':
-				$value = strtoupper( $value );
-				$valid = preg_match( '/^GTM-[A-Z0-9]{4,16}$/D', $value );
-				break;
-			case 'search':
-				$valid = preg_match( '/^[A-Za-z0-9_-]{10,128}$/D', $value );
-				break;
 			case 'doctoralia':
 			case 'gift_card':
-			case 'newsletter':
+			case 'skinlab':
 				$host  = wp_parse_url( $value, PHP_URL_HOST );
 				$valid = $host && 'https' === wp_parse_url( $value, PHP_URL_SCHEME ) && ! wp_parse_url( $value, PHP_URL_USER ) && ! wp_parse_url( $value, PHP_URL_PASS );
 				if ( 'doctoralia' === $key ) {
@@ -55,9 +45,6 @@ function clinica_eterna_sanitize_integrations( $input ) {
 			case 'whatsapp':
 				$value = preg_replace( '/[+\s().-]/', '', $value );
 				$valid = preg_match( '/^[1-9][0-9]{7,14}$/D', $value );
-				break;
-			case 'recipient':
-				$valid = is_email( $value );
 				break;
 		}
 		$clean[ $key ] = '' === $raw || $valid ? $value : $old;
@@ -70,13 +57,10 @@ function clinica_eterna_sanitize_integrations( $input ) {
 
 function clinica_eterna_integration_fields() {
 	return array(
-		'gtm'        => array( __( 'Google Tag Manager', 'clinica-eterna' ), 'text', __( 'ID GTM-… de un contenedor configurado para consentimiento. Configura GA4 y las etiquetas autorizadas en el contenedor.', 'clinica-eterna' ) ),
-		'search'     => array( __( 'Google Search Console', 'clinica-eterna' ), 'text', __( 'Valor content de la etiqueta de verificación. Deja vacío si verificas mediante DNS.', 'clinica-eterna' ) ),
 		'doctoralia' => array( __( 'Doctoralia', 'clinica-eterna' ), 'url', __( 'URL HTTPS de reserva de la clínica en Doctoralia España.', 'clinica-eterna' ) ),
 		'gift_card'  => array( __( 'Tarjeta de regalo', 'clinica-eterna' ), 'url', __( 'URL HTTPS a la que llevará el botón de la cabecera. Déjala vacía hasta tener el enlace definitivo.', 'clinica-eterna' ) ),
+		'skinlab'    => array( 'Eterna Skin Lab', 'url', __( 'URL HTTPS de la tienda Eterna Skin Lab.', 'clinica-eterna' ) ),
 		'whatsapp'   => array( __( 'WhatsApp Business', 'clinica-eterna' ), 'tel', __( 'Número internacional. Ejemplo: +34 601 887 005.', 'clinica-eterna' ) ),
-		'recipient'  => array( __( 'Correo de recepción', 'clinica-eterna' ), 'email', __( 'Activa el formulario de Contacto. Comprueba la entrega de correo de WordPress antes de usarlo con pacientes.', 'clinica-eterna' ) ),
-		'newsletter' => array( __( 'Newsletter', 'clinica-eterna' ), 'url', __( 'URL HTTPS del formulario público de suscripción de tu proveedor.', 'clinica-eterna' ) ),
 	);
 }
 
@@ -112,9 +96,6 @@ add_action( 'admin_menu', static function () {
 			?>
 			<div class="wrap">
 				<h1><?php esc_html_e( 'Integraciones ETERNA', 'clinica-eterna' ); ?></h1>
-				<?php if ( clinica_eterna_has_legacy_gtm() ) : ?>
-					<div class="notice notice-warning"><p><?php esc_html_e( 'GTM4WP está activo. Desactívalo antes de usar la medición de ETERNA para evitar cargas duplicadas.', 'clinica-eterna' ); ?></p></div>
-				<?php endif; ?>
 				<form method="post" action="options.php">
 					<?php settings_fields( 'clinica_eterna_integrations' ); ?>
 					<?php do_settings_sections( 'clinica-eterna-integraciones' ); ?>
@@ -143,7 +124,7 @@ function clinica_eterna_booking_url() {
 	if ( $settings['doctoralia'] ) {
 		return $settings['doctoralia'];
 	}
-	return clinica_eterna_get_contact_url() . ( $settings['recipient'] ? '#solicitud' : '' );
+	return clinica_eterna_get_contact_url();
 }
 
 function clinica_eterna_is_contact_page() {
@@ -226,10 +207,6 @@ add_filter( 'render_block_core/html', static function ( $html ) {
 } );
 
 add_action( 'wp_head', static function () {
-	$settings = clinica_eterna_integrations();
-	if ( is_front_page() && $settings['search'] ) {
-		printf( '<meta name="google-site-verification" content="%s">' . "\n", esc_attr( $settings['search'] ) );
-	}
 	if ( ! is_front_page() && ! clinica_eterna_is_contact_page() ) {
 		return;
 	}
@@ -254,34 +231,16 @@ add_action( 'wp_head', static function () {
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 } );
 
-function clinica_eterna_has_legacy_gtm() {
-	$plugin = 'duracelltomi-google-tag-manager/duracelltomi-google-tag-manager-for-wordpress.php';
-	return in_array( $plugin, (array) get_option( 'active_plugins' ), true ) ||
-		( is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )[ $plugin ] ) );
-}
-
-function clinica_eterna_measurement_enabled() {
-	return clinica_eterna_faz_active() && clinica_eterna_integrations()['gtm'] && ! is_user_logged_in() && ! clinica_eterna_has_legacy_gtm();
-}
-
 function clinica_eterna_faz_active() {
-	$plugin = 'faz-cookie-manager/faz-cookie-manager.php';
-	return in_array( $plugin, (array) get_option( 'active_plugins' ), true ) ||
-		( is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )[ $plugin ] ) );
-}
-
-function clinica_eterna_measurement_page() {
-	$about = clinica_eterna_get_page_by_slug( 'sobre-nosotros' );
-	return is_front_page() || ( $about && is_page( $about->ID ) );
+	// Loaded API is authoritative; stale active_plugins options are insufficient.
+	return function_exists( 'faz_parse_consent_cookie' ) && class_exists( '\FazCookie\Admin\Modules\Cookies\Includes\Cookie_Controller' );
 }
 
 add_action( 'wp_enqueue_scripts', static function () {
 	$handle = 'clinica-eterna-integrations';
 	wp_enqueue_script( $handle, get_theme_file_uri( 'assets/js/integrations.js' ), array(), clinica_eterna_get_theme_version(), true );
-	$gtm = clinica_eterna_measurement_page() && clinica_eterna_measurement_enabled() ? clinica_eterna_integrations()['gtm'] : '';
 	wp_add_inline_script( $handle, 'window.clinicaEternaIntegrations = ' . wp_json_encode(
 		array(
-			'gtm' => $gtm,
 			'faz' => clinica_eterna_faz_active(),
 			'mapTitle' => __( 'Mapa de ETERNA en Manresa', 'clinica-eterna' ),
 			'mapSettingsLabel' => __( 'Configurar cookies para cargar el mapa', 'clinica-eterna' ),

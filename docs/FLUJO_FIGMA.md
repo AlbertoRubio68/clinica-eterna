@@ -1,26 +1,13 @@
-# Flujo de actualización desde Figma
+# Flujo de cambios desde Figma
 
-Los frames con `✅` de la exportación en `figma/v4/Web Eterna(3)` son la
-referencia vigente. Las fotos de
-`docs/*.zip` se preparan como WebP en el tema. Los textos y la composición
-de las páginas se editan en Gutenberg.
+La referencia vigente se determina por página en [ESTADO_ACTUAL.md](ESTADO_ACTUAL.md): About v6; contenido editorial v5; flechas de Inicio v4 y cambios posteriores del registro. Los documentos v1/v2 describen etapas históricas.
 
-1. Identificar el frame aprobado y registrar si afecta a escritorio, móvil o ambos.
-2. Localizar el template, template part o patrón nativo relacionado.
-3. Mover a `assets/css/tokens.css` cualquier cambio global de color, tipografía, espaciado, radio o breakpoint.
-4. Aplicar cambios específicos en `header.css`, `home.css` o `tienda.css` según el componente; no poner CSS de marca en el Customizer.
-5. Mantener textos, imágenes, menús y productos en WordPress para que una actualización del tema no los sobrescriba.
-6. Comparar la implementación con el PNG/JPG del frame usando `scripts/compare-figma.py`. Ejemplo:
+1. Consultar el registro operativo y la orden del usuario. Identificar el frame y la sección afectados.
+2. Localizar los bloques/plantillas y módulos CSS de esa familia en inc/assets.php. Conservar la edición en WordPress y compartir estilos con Gutenberg.
+3. Mantener fotografías originales, horarios, ES/CA y móvil. No restaurar fondos oscuros ni sombras siguiendo una captura histórica.
+4. Separar visualización pública de cambios persistentes de contenido. Utilizar la herramienta de mantenimiento con vista previa y copias; los generadores antiguos no sincronizan contenido editado.
+5. Comprobar responsive, destinos, teclado, imágenes y consentimiento cuando proceda. No enviar mensajes/formularios sin autorización para la prueba.
+6. Incrementar versión para PHP/CSS desplegable, actualizar CHANGELOG y el registro. Documentar qué se comprobó y los bloqueos reales.
+7. No generar ZIP ni publicar salvo nueva petición expresa. Una actualización de tema no migra BD, widgets ni plugins.
 
-   ```sh
-   python3 scripts/compare-figma.py "figma/v4/Web Eterna(3)/✅ HOME - Desktop.png" --url http://localhost:8080/
-   ```
-
-   Para móvil, usa la imagen móvil y un `--url` con la ruta correspondiente. El comando toma el ancho de la referencia, captura el viewport y crea `artifacts/figma-comparison/<frame>/comparacion.html`, donde el control permite revelar la captura web sobre Figma. Añade `--full-page` para comparar una captura de página completa o `--viewport 1440x900` para fijar dimensiones. Requiere `python3 -m pip install Pillow playwright` y `python3 -m playwright install chromium` una sola vez por entorno.
-7. Revisar teclado, foco, contraste, 1440 px y 375 px en `http://localhost:8080`, corrigiendo diferencias visibles antes de cerrar.
-8. Incrementar `Version` en `style.css` por cada cambio PHP o CSS desplegable.
-9. Añadir una entrada en `CHANGELOG.md` con fecha, alcance y archivos afectados.
-10. Ejecutar `./scripts/validate-theme.sh` y `./pack.sh`.
-11. Subir el ZIP desde **Apariencia → Temas → Añadir tema → Subir tema**.
-
-Los estilos de página se mantienen encapsulados en clases `ce-*`, de modo que un cambio de Home no tiene que modificar Blog. Los cambios de tokens sí son globales y deben revisarse en todas las vistas.
+Comparación opcional: scripts/compare-figma.py genera una comparación local con Pillow y Playwright cuando el entorno lo permite. Sus dependencias y acceso deben verificarse; no interpretar una captura como certificación de todas las páginas o de su contenido clínico/legal.

@@ -1,29 +1,41 @@
-# Guía de migración a Arsys
+# Migración de Clínica ETERNA a Arsys
 
-Esta guía describe el orden de trabajo. Los datos reales, credenciales, dominio y textos legales deben confirmarse antes de ejecutar la migración.
+Procedimiento para una migración expresamente autorizada. Este documento no autoriza publicar ni importar datos automáticamente. No generar ZIP salvo petición del usuario.
 
-## Preparación y copias
+## Preparación
 
-1. Poner el sitio local en modo de mantenimiento si procede y hacer una copia de seguridad verificable.
-2. Exportar la base de datos completa en formato SQL.
-3. Copiar `wp-content/uploads/` conservando nombres, fechas y permisos.
-4. Guardar una copia del ZIP del tema generado con `./pack.sh` y de la configuración de Polylang.
+1. Guardar y verificar copias de BD, uploads, tema, plugins y ajustes. Conservar las copias fuera de la carpeta pública.
+2. Revisar la integridad del origen completo antes de importar una exportación. La auditoría del tema no certifica núcleo, plugins, MU-plugins, uploads, usuarios, opciones ni tareas de la BD. Ver el seguimiento histórico de seguridad.
+3. Preparar una instalación limpia de WordPress y plugins de fuentes oficiales, PHP compatible y actualizado y configuración nueva. No reutilizar archivos de la instalación comprometida.
 
-## Instalación en Arsys
+## Componentes y datos necesarios
 
-1. Crear la base de datos y el usuario de WordPress en el panel de Arsys.
-2. Instalar una versión de WordPress compatible con el tema y PHP soportado por el proveedor.
-3. Importar el SQL en la base de datos vacía.
-4. Copiar `uploads` a `wp-content/uploads/`.
-5. Instalar y activar Polylang si el sitio bilingüe está aprobado.
-6. Subir y activar el ZIP de `clinica-eterna` desde wp-admin.
+| Componente | Dónde vive / qué trasladar |
+| --- | --- |
+| Tema independiente clinica-eterna | Código y assets del tema; WordPress >= 6.7, PHP técnico >= 8.0 (desarrollo PHP 8.3) |
+| Polylang | Plugin oficial, idiomas ES/CA, relaciones de traducción, menús y widgets en BD |
+| FAZ Cookie Manager | Plugin oficial y configuración/inventario en BD; no forma parte del tema |
+| Contenido y medios | Páginas, entradas, bloques, metadatos y uploads revisados |
+| Integraciones ETERNA | URLs, número, identificadores y destinatarios configurados en esa instalación |
 
-## URLs y verificación
+El último inventario documentado de local recoge Polylang 3.9.2 y FAZ 1.40.0. Es una referencia del entorno, no una recomendación de instalar versiones antiguas: usar versiones oficiales compatibles y verificarlas juntas antes del cambio.
 
-1. Sustituir la URL local por el dominio definitivo mediante una herramienta segura para URLs serializadas, como WP-CLI `search-replace` con copia previa.
-2. No hacer un reemplazo textual directo sobre el SQL sin tener en cuenta datos serializados.
-3. Guardar los enlaces permanentes en **Ajustes → Enlaces permanentes** para regenerar reglas.
-4. Comprobar portada, páginas, menús, traducciones, imágenes, entradas, productos y cuenta de WooCommerce si están configurados.
-5. Comprobar que no quedan referencias a `localhost:8080` y que no hay contenido legal o clínico pendiente publicado accidentalmente.
+## Instalación y configuración
 
-La migración de la base de datos y de medios es independiente del ZIP del tema. El ZIP solo actualiza el código de `wp-content/themes/clinica-eterna/`.
+1. Importar únicamente el contenido/BD previamente revisado y copiar los uploads necesarios.
+2. Instalar y activar Polylang y FAZ antes de considerar completa la migración del sitio bilingüe y su consentimiento.
+3. Instalar el tema independiente. No instalar Storefront o WooCommerce por seguir instrucciones históricas.
+4. Sustituir URLs con una herramienta compatible con datos serializados, por ejemplo WP-CLI search-replace con copia y dry-run; nunca reemplazar directamente todo el SQL como texto.
+5. Revisar portada, página de entradas, plantillas, traducciones, menús, widgets, permalinks e Integraciones ETERNA. Skin Lab usa https://eternaskinlab.com/ salvo cambio confirmado.
+6. El mantenimiento del tema es explícito: vista previa en Herramientas → Mantenimiento ETERNA o `wp eterna maintain`; aplicar solo tras revisar el alcance. No ejecutar generadores históricos para actualizar contenido ya editado.
+
+## Consentimiento y verificación
+
+- FAZ debe estar realmente cargado, no solo nombrado en active_plugins. Sin su API, Maps y GTM permanecen bloqueados y no se ofrecen controles que dependan de un plugin inexistente.
+- Trasladar GDPR opt-in, idiomas, categorías, inventario, caducidad y registros conforme a la configuración aprobada. Revisar dominio/cookies y cachés en el nuevo entorno.
+- En una sesión nueva sin autenticar: comprobar rechazo, aceptar solo Funcionales y retirar. El mapa debe empezar sin src, cargar únicamente tras el permiso y volver a bloquearse al revocar; comprobar ES/CA y móvil.
+- El tema ya no integra GTM, Search Console, correo receptor ni newsletter. Los valores antiguos no deben activar esos servicios tras una importación; los ajustes disponibles son Doctoralia, Tarjeta de regalo, Skin Lab y WhatsApp.
+- Verificar las 38 rutas públicas, enlaces, alias de assets históricos, imágenes, horarios y destinos. Los datos legales no confirmados se omiten: no atribuir a esa omisión una validación jurídica.
+- El formulario de correo del tema se ha retirado. Comprobar el destino de Doctoralia y los canales manuales; no considerar activa una reserva porque su botón devuelva HTTP 200.
+
+La entrega del tema, la migración de BD y los plugins son operaciones distintas. Revisar núcleo, permisos, tareas y accesos del hosting antes de cerrar la recuperación de seguridad.

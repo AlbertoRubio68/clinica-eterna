@@ -126,31 +126,4 @@ function ce_about_v6_update_blocks( $blocks, $copy, &$step, $section = '' ) {
 	return $blocks;
 }
 
-function ce_about_v6_migrate() {
-	$pages = get_posts( array(
-		'post_type'        => 'page',
-		'post_status'      => 'any',
-		'post_name__in'    => array( 'sobre-nosotros', 'sobre-nosaltres', 'about' ),
-		'numberposts'      => -1,
-		'suppress_filters' => true,
-		'lang'             => '',
-	) );
-	foreach ( $pages as $page ) {
-		if ( '1' === get_post_meta( $page->ID, '_ce_about_v6_version', true ) || ! str_contains( $page->post_content, 'ce-figma-split--founder' ) ) {
-			continue;
-		}
-		$language = function_exists( 'pll_get_post_language' ) ? pll_get_post_language( $page->ID ) : 'es';
-		$step = 0;
-		$content = serialize_blocks( ce_about_v6_update_blocks( parse_blocks( $page->post_content ), ce_about_v6_copy( $language ), $step ) );
-		if ( 3 !== $step ) {
-			continue;
-		}
-		add_post_meta( $page->ID, '_ce_about_v6_previous_content', wp_slash( $page->post_content ), true );
-		wp_save_post_revision( $page->ID );
-		$result = wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $content ) ), true );
-		if ( ! is_wp_error( $result ) ) {
-			update_post_meta( $page->ID, '_ce_about_v6_version', '1' );
-		}
-	}
-}
-add_action( 'init', 'ce_about_v6_migrate', 30 );
+// Content updates are explicit: Tools > Mantenimiento ETERNA or wp eterna maintain.

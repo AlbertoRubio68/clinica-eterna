@@ -1,0 +1,185 @@
+/* Canales de contacto y preferencias de medición. */
+.ce-request {
+	max-width: 50rem;
+	padding-block: clamp(2.5rem, 6vw, 5rem);
+	scroll-margin-top: 1.5rem;
+}
+
+.ce-request h2 {
+	margin: 0 0 1rem;
+	font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.ce-request__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.ce-request__fields label {
+	display: grid;
+	gap: 0.375rem;
+	min-width: 0;
+	font-weight: var(--ce-font-weight-semibold);
+}
+
+.ce-request__fields :is(input, select) {
+	width: 100%;
+	min-width: 0;
+	min-height: 2.875rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--ce-color-muted);
+	border-radius: 0.375rem;
+	background: var(--ce-color-white);
+	color: var(--ce-color-ink);
+	font: inherit;
+}
+
+.ce-request__privacy {
+	display: flex;
+	align-items: baseline;
+	gap: 0.625rem;
+}
+
+.ce-request__notice {
+	padding: 1rem;
+	border-inline-start: 0.25rem solid var(--ce-color-navy);
+	background: var(--ce-color-sage-soft);
+}
+
+.ce-figma-map.ce-map-preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 1.5rem;
+	background: var(--ce-color-paper);
+	color: var(--ce-color-ink);
+	text-align: center;
+}
+
+.ce-map-preview p {
+	margin: 0;
+}
+
+.ce-whatsapp-launcher {
+	position: fixed;
+	z-index: 30;
+	inset-inline-end: max(1rem, env(safe-area-inset-right));
+	inset-block-end: max(1rem, env(safe-area-inset-bottom));
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	min-height: 3rem;
+	padding: 0.625rem 1rem;
+	border: 1px solid var(--ce-color-white);
+	border-radius: var(--ce-radius-pill);
+	background: var(--ce-color-navy);
+	box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 18%);
+	color: var(--ce-color-white);
+	font-family: var(--ce-font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+	transition: background-color var(--ce-duration-fast) var(--ce-ease-standard), border-color var(--ce-duration-fast) var(--ce-ease-standard), color var(--ce-duration-fast) var(--ce-ease-standard), transform var(--ce-duration-fast) var(--ce-ease-standard);
+}
+
+.ce-whatsapp-launcher:hover,
+.ce-whatsapp-launcher:focus-visible {
+	border-color: var(--ce-color-navy-hover);
+	background: var(--ce-color-navy-hover);
+	color: var(--ce-color-white);
+	transform: translateY(-1px);
+}
+
+.ce-whatsapp-launcher:focus-visible {
+	outline: 3px solid var(--ce-color-navy);
+	outline-offset: 3px;
+}
+
+.ce-whatsapp-launcher__icon {
+	width: 1.5rem;
+	height: 1.5rem;
+	background: currentColor;
+	mask: var(--ce-contact-icon) center / contain no-repeat;
+}
+
+body:has(.faz-consent-container:not(.faz-hide), .faz-modal.faz-modal-open, .main-navigation.is-open) .ce-whatsapp-launcher {
+	display: none;
+}
+
+body:has(.ce-whatsapp-launcher) .site-footer__bottom {
+	padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media print {
+	.ce-whatsapp-launcher {
+		display: none;
+	}
+}
+
+.site-footer .ce-footer-integrations {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1rem;
+	margin-block-start: 0.75rem;
+}
+
+.site-footer .ce-footer-integrations button {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.site-footer .ce-footer-integrations :is(a, button) {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+[data-ce-map] [hidden],
+.ce-footer-integrations [hidden],
+.ce-contact-detail-link--whatsapp[hidden] {
+	display: none;
+}
+
+@media (max-width: 600px) {
+	.ce-request__fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.ce-editorial-page .ce-v3-hero.ce-v5-regeneration-hero h1 {
+	max-width: 70rem;
+}
+
+@media (min-width: 1024px) {
+	.ce-editorial-page .ce-v3-hero.ce-v5-regeneration-hero h1 {
+		font-size: clamp(2.25rem, 3vw, 3.375rem);
+	}
+}
+
+.ce-map-preview iframe { display: none; }
+
+.ce-home-editorial .ce-home-hero__shade,
+.ce-image-card__shade {
+	display: none;
+}
+
+.ce-home-editorial .ce-image-card::after,
+.ce-home-editorial :is(.ce-home-recommendation, .ce-home-skinlab)::after,
+.ce-editorial-page :is(.ce-figma-about-hero, .ce-figma-contact-hero)::after,
+.ce-editorial-page :is(.ce-v3-hero, .ce-v3-banner)::before {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.ce-carousel__button::after,
+	.ce-home-editorial .ce-carousel__controls button::after {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+}

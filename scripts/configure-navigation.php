@@ -20,6 +20,7 @@ if ( 'cli' !== PHP_SAPI ) {
 $_SERVER['HTTP_HOST']   = 'localhost:8080';
 $_SERVER['REQUEST_URI'] = '/';
 
+if ( in_array( '--dry-run', $argv, true ) || ! in_array( '--apply', $argv, true ) ) { echo "Vista previa: añadir únicamente menús y enlaces que falten; conservar asignaciones editadas. No se modificó WordPress.\n"; exit( 0 ); }
 require '/var/www/html/wp-load.php';
 
 /**
@@ -200,10 +201,10 @@ foreach ( $menus as $slug => $configuration ) {
 }
 
 $locations = get_nav_menu_locations();
-$locations['primary']    = $menu_objects['ce-menu-principal']->term_id;
-$locations['header_cta'] = $menu_objects['ce-menu-reserva']->term_id;
-$locations['legal']      = $menu_objects['ce-menu-legal']->term_id;
-$locations['footer']     = $menu_objects['ce-menu-footer']->term_id;
+$locations['primary'] = ! empty( $locations['primary'] ) ? $locations['primary'] : $menu_objects[ 'ce-menu-principal' ]->term_id;
+$locations['header_cta'] = ! empty( $locations['header_cta'] ) ? $locations['header_cta'] : $menu_objects[ 'ce-menu-reserva' ]->term_id;
+$locations['legal'] = ! empty( $locations['legal'] ) ? $locations['legal'] : $menu_objects[ 'ce-menu-legal' ]->term_id;
+$locations['footer'] = ! empty( $locations['footer'] ) ? $locations['footer'] : $menu_objects[ 'ce-menu-footer' ]->term_id;
 set_theme_mod( 'nav_menu_locations', $locations );
 
 echo "Ubicaciones asignadas: primary, header_cta, legal y footer\n";

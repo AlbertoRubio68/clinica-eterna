@@ -178,7 +178,8 @@ function clinica_eterna_get_theme_image( $path, $alt = '', $mobile_path = '', $a
 	$loading     = in_array( $loading, array( 'lazy', 'eager' ), true ) ? $loading : 'lazy';
 	$fetchpriority = in_array( $fetchpriority, array( 'high', 'low', 'auto' ), true ) ? $fetchpriority : '';
 	$class       = clinica_eterna_get_css_classes( 'ce-theme-image', array(), $additional );
-	$dimensions  = getimagesize( get_theme_file_path( $path ) );
+	$info        = clinica_eterna_image_manifest()[ $path ] ?? array();
+	$dimensions  = $info ? array( $info['width'], $info['height'] ) : getimagesize( get_theme_file_path( $path ) );
 	$attributes  = array(
 		'class'    => $class,
 		'src'      => get_theme_file_uri( $path ),
@@ -283,10 +284,20 @@ function clinica_eterna_get_post_image( $post_id = 0, $size = 'large', $alt = ''
 function clinica_eterna_close_card_details( $html ) {
 	$tags = new WP_HTML_Tag_Processor( $html );
 
-	if ( $tags->next_tag( 'DETAILS' ) && $tags->has_class( 'ce-v3-card__details' ) ) {
+	if ( $tags->next_tag( 'DETAILS' ) && ( $tags->has_class( 'ce-v3-card__details' ) || $tags->has_class( 'ce-faq-item' ) ) ) {
 		$tags->remove_attribute( 'open' );
 	}
 
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/details', 'clinica_eterna_close_card_details' );
+
+/** Whether editable content replaces the initial WordPress scaffold. */
+function clinica_eterna_has_editorial_content( $raw ) {
+	if ( ! trim( $raw ) ) { return false; }
+	$text = wp_strip_all_tags( $raw );
+	foreach ( array( 'Te damos la bienvenida a WordPress.', 'Welcome to WordPress.' ) as $marker ) {
+		if ( str_contains( $text, $marker ) ) { return false; }
+	}
+	return true;
+}

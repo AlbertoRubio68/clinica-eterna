@@ -1,0 +1,217 @@
+/* ABOUT v2. */
+.ce-editorial-page--about .entry-content {
+	color: var(--ce-color-ink);
+}
+
+.ce-figma-about-hero,
+.ce-figma-contact-hero {
+	position: relative;
+	min-height: min(700px, 76vw);
+	overflow: hidden;
+	background: var(--ce-color-navy-deep);
+}
+
+.ce-figma-contact-hero,
+.ce-figma-contact-hero__copy {
+	min-height: min(620px, 50vw);
+}
+
+.ce-figma-about-hero__image,
+.ce-figma-contact-hero__image {
+	position: absolute;
+	inset: 0;
+}
+
+.ce-figma-about-hero__image .ce-theme-image,
+.ce-figma-contact-hero__image .ce-theme-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ce-figma-about-hero::after,
+.ce-figma-contact-hero::after {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(var(--ce-color-navy-deep-rgb), 0.5), rgba(var(--ce-color-navy-deep-rgb), 0.08));
+	content: '';
+}
+
+.ce-figma-about-hero__copy,
+.ce-figma-contact-hero__copy {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	width: min(calc(100% - 2rem), 50rem);
+	min-height: min(700px, 76vw);
+	margin-inline: auto;
+	padding: 8rem 1rem 4rem;
+	color: var(--ce-color-white);
+	text-align: center;
+}
+
+.ce-figma-contact-hero__copy {
+	min-height: min(620px, 50vw);
+}
+
+.ce-figma-about-hero__copy h1,
+.ce-figma-contact-hero__copy h1,
+.ce-figma-contact-hero__copy p {
+	color: var(--ce-color-white);
+}
+
+.ce-figma-about-hero__copy h1 {
+	max-width: 46rem;
+	margin: 0;
+	font-size: clamp(2rem, 3vw, 2.65rem);
+}
+
+.ce-figma-split {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: stretch;
+	background: var(--ce-color-white);
+}
+
+.ce-figma-split .wp-block-column {
+	min-width: 0;
+}
+
+.ce-figma-split__media {
+	min-height: 33rem;
+}
+
+.ce-figma-split__media .ce-theme-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ce-figma-split__copy {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	padding: clamp(2.5rem, 7vw, 6rem);
+	text-align: center;
+}
+
+.ce-figma-split__copy h2,
+.ce-figma-values > h2,
+.ce-figma-process > h2,
+.ce-figma-contact-copy h2,
+.ce-figma-contact-cta h2 {
+	margin: 0;
+	font-size: clamp(1.9rem, 3.4vw, 3rem);
+	text-transform: uppercase;
+}
+
+.ce-figma-split__copy > p:not(.ce-figma-quote) {
+	max-width: 34rem;
+	margin: 1rem auto 0;
+	color: var(--ce-color-muted);
+}
+
+.ce-figma-quote {
+	max-width: 28rem;
+	margin: 1.5rem auto 0;
+	color: var(--ce-color-navy);
+	font-family: var(--ce-font-display);
+	font-style: italic;
+}
+
+.ce-figma-values {
+	padding: clamp(3rem, 6vw, 5rem) min(3rem, 5vw);
+	background: var(--ce-color-pink);
+	text-align: center;
+}
+
+.ce-figma-values > p {
+	max-width: 58rem;
+	margin: 1rem auto 2rem;
+	color: var(--ce-color-muted);
+}
+
+.ce-figma-value-grid,
+.ce-figma-process-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.ce-figma-value-card {
+	padding: 1.6rem 1.2rem;
+	border-radius: var(--ce-radius-card);
+	background: var(--ce-color-white);
+}
+
+.ce-figma-value-card h3 {
+	margin: 0;
+	font-family: var(--ce-font-body);
+	font-size: var(--ce-font-size-body);
+	font-weight: var(--ce-font-weight-bold);
+	text-transform: uppercase;
+}
+
+.ce-figma-value-card p {
+	margin: 0.65rem 0 0;
+	color: var(--ce-color-muted);
+	font-size: var(--ce-font-size-body);
+}
+
+.ce-figma-split--space .ce-figma-split__copy {
+	background: var(--ce-color-white);
+}
+
+.ce-figma-process {
+	padding: clamp(3.5rem, 7vw, 6rem) min(3rem, 5vw);
+	text-align: center;
+}
+
+.ce-figma-process > h2 {
+	margin-bottom: 2rem;
+}
+
+.ce-figma-process-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	max-width: 75rem;
+	margin-inline: auto;
+}
+
+.ce-figma-process-card {
+	min-height: 22rem;
+	border-radius: var(--ce-radius-card);
+	color: var(--ce-color-white);
+}
+
+.ce-figma-process-card .ce-image-card__image {
+	position: absolute;
+	margin: 0;
+}
+
+.ce-figma-process-card__copy {
+	position: absolute;
+	inset: auto 1.25rem 1.4rem;
+	z-index: 1;
+}
+
+.ce-figma-process-card__copy h3 {
+	position: static;
+	margin: 0;
+	font-size: var(--ce-font-size-body);
+}
+
+.ce-figma-process-card__copy p {
+	margin: 0.5rem 0 0;
+	font-size: var(--ce-font-size-body);
+}
+
+.ce-figma-process > .ce-button {
+	margin-top: 1.75rem;
+}
+

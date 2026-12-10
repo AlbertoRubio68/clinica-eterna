@@ -22,6 +22,9 @@ $_SERVER['REQUEST_URI'] = '/';
 
 require '/var/www/html/wp-load.php';
 
+$apply = in_array( '--apply', $argv, true ) && ! in_array( '--dry-run', $argv, true );
+$publish_new = in_array( '--publish-new', $argv, true );
+
 /*
  * Todas las páginas son de primer nivel: los helpers del tema las resuelven
  * con get_page_by_path( $slug ), que no encuentra páginas hijas.
@@ -71,17 +74,17 @@ foreach ( $pages as $page ) {
 	);
 
 	if ( $existing ) {
-		$data['ID'] = $existing->ID;
-
-		if ( ce_is_wordpress_sample( $existing->post_content ) ) {
-			$data['post_content'] = '';
-		}
-
-		$id = wp_update_post( wp_slash( $data ), true );
-	} else {
-		$data['post_content'] = '';
-		$id                   = wp_insert_post( wp_slash( $data ), true );
+		$ids[ $page['slug'] ] = $existing->ID;
+		echo "Conservada {$existing->ID} /{$page['slug']}/: título, estado, contenido y plantilla intactos.\n";
+		continue;
 	}
+	if ( ! $apply ) {
+		echo "Vista previa: crear /{$page['slug']}/ como " . ( $publish_new ? 'publicada' : 'borrador' ) . " con --apply.\n";
+		continue;
+	}
+	$data['post_status'] = $publish_new ? 'publish' : 'draft';
+	$data['post_content'] = '';
+	$id = wp_insert_post( wp_slash( $data ), true );
 
 	if ( is_wp_error( $id ) ) {
 		fwrite( STDERR, "ERROR {$page['slug']}: {$id->get_error_message()}\n" );
@@ -101,33 +104,25 @@ foreach ( $pages as $page ) {
 	echo ( $existing ? 'Actualizada' : 'Creada' ) . " {$id} /{$page['slug']}/ [{$page['template']}]\n";
 }
 
+if ( ! $apply ) { echo "Vista previa terminada. No se modificó contenido ni configuración.\n"; exit( 0 ); }
+if ( ! $publish_new ) { echo "Borradores creados. La configuración actual se conserva.\n"; exit( 0 ); }
+// Set bootstrap configuration only when it has not already been configured.
 // Ajustes → Lectura.
-update_option( 'show_on_front', 'page' );
-update_option( 'page_on_front', $ids['inicio'] );
-update_option( 'page_for_posts', $ids['blog'] );
+if ( ! get_option( 'page_on_front' ) ) { update_option( 'show_on_front', 'page' ); }
+if ( ! get_option( 'page_on_front' ) ) { update_option( 'page_on_front', $ids['inicio'] ); }
+if ( ! get_option( 'page_for_posts' ) ) { update_option( 'page_for_posts', $ids['blog'] ); }
 
 // Ajustes → Privacidad.
-update_option( 'wp_page_for_privacy_policy', $ids['politica-privacidad'] );
-
-// La entrada de ejemplo de WordPress no debe aparecer en el blog.
-$sample_post = get_page_by_path( 'hola-mundo', OBJECT, 'post' );
-
-if ( $sample_post && 'publish' === $sample_post->post_status ) {
-	wp_update_post(
-		array(
-			'ID'          => $sample_post->ID,
-			'post_status' => 'draft',
-		)
-	);
-	echo "Entrada de ejemplo {$sample_post->ID} pasada a borrador\n";
-}
+if ( ! get_option( 'wp_page_for_privacy_policy' ) ) { update_option( 'wp_page_for_privacy_policy', $ids['politica-privacidad'] ); }
 
 // Ajustes → Enlaces permanentes.
 // En CLI WordPress no detecta mod_rewrite y escribiría un .htaccess vacío.
+if ( ! get_option( 'permalink_structure' ) ) {
 add_filter( 'got_rewrite', '__return_true' );
 require_once ABSPATH . 'wp-admin/includes/misc.php';
 update_option( 'permalink_structure', '/%postname%/' );
 $GLOBALS['wp_rewrite']->init();
 flush_rewrite_rules( true );
+}
 
 echo "Portada: {$ids['inicio']} · Entradas: {$ids['blog']} · Enlaces: /%postname%/\n";

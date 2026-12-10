@@ -11,6 +11,8 @@
  * @package ClinicaEterna
  */
 
+if ( 'cli' !== PHP_SAPI ) { http_response_code( 403 ); exit; }
+if ( in_array( '--dry-run', $argv, true ) || ! in_array( '--apply', $argv, true ) ) { echo "Vista previa: semilla histórica de Inicio; no se modificó WordPress. Usa --apply y, para reemplazar, --force.\n"; exit( 0 ); }
 require_once '/var/www/html/wp-load.php';
 
 $page_id = (int) get_option( 'page_on_front' );
@@ -225,6 +227,8 @@ $content = <<<'BLOCKS'
 <!-- /wp:group -->
 BLOCKS;
 
+add_post_meta( $page_id, '_ce_home_seed_backup_v1', wp_slash( $page->post_content ), true );
+wp_save_post_revision( $page_id );
 $updated = wp_update_post(
 	wp_slash(
 		array(

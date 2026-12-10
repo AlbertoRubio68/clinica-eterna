@@ -59,12 +59,11 @@ assert.equal(h.scripts.length, 0, 'Functional consent alone does not load analyt
 assert.equal(h.removed.length, 1, 'Functional consent releases the map presentation');
 h.update({ isUserActionCompleted: true, categories: { analytics: true, functional: true } });
 h.restore({ isUserActionCompleted: true, categories: { analytics: true, functional: true } });
-assert.equal(h.scripts.length, 1, 'Analytics consent loads one container across repeated events');
-assert.match(h.scripts[0].src, /^https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-TEST123$/);
+assert.equal(h.scripts.length, 0, 'Retired GTM never loads, even with a legacy config and Analytics consent');
 h.update({ isUserActionCompleted: true, categories: { analytics: false, functional: true } });
-assert.equal(h.reloads, 1, 'Withdrawing analytics stops running tags by reloading');
+assert.equal(h.reloads, 0, 'Analytics changes do not reload the functional map');
 const mapOnly = harness();
 mapOnly.restore({ isUserActionCompleted: true, categories: { analytics: false, functional: true } });
 mapOnly.update({ isUserActionCompleted: true, categories: { analytics: false, functional: false } });
 assert.equal(mapOnly.reloads, 1, 'Withdrawing functional consent stops the active embed');
-console.log('PASS: FAZ availability, initial/default/reject states, separate categories, duplicate events and withdrawal.');
+console.log('PASS: FAZ availability, functional map lifecycle, repeated events, withdrawal and legacy GTM disabled.');

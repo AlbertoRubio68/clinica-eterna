@@ -14,21 +14,8 @@ $contact_title     = get_the_title() ? get_the_title() : __( 'Contacto', 'clinic
 $has_page_content  = false;
 
 if ( have_posts() ) {
-
 	the_post();
-	$raw_page_content   = trim( get_the_content() );
-	$page_content       = trim( wp_strip_all_tags( $raw_page_content ) );
-	$starter_content    = array( 'Te damos la bienvenida a WordPress.', 'Welcome to WordPress.' );
-	$has_starter_marker = false;
-
-	foreach ( $starter_content as $marker ) {
-		if ( false !== strpos( $page_content, $marker ) ) {
-			$has_starter_marker = true;
-			break;
-		}
-	}
-
-	$has_page_content = (bool) $raw_page_content && ! $has_starter_marker;
+	$has_page_content = clinica_eterna_has_editorial_content( get_the_content() );
 }
 ?>
 <main id="primary" class="site-main ce-contact">

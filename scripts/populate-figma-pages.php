@@ -9,10 +9,20 @@
  * El contenido se guarda en WordPress y queda editable en Gutenberg.
  * --v4 importa el nuevo catálogo, FAQ, legales y blog.
  * --v3 actualiza las seis páginas revisadas. --home-only limita la carga a Inicio.
- * --force permite sustituir contenido con el importador anterior.
+ * --apply habilita escritura; --force permite sustituir contenido seleccionado.
+ * Los contenidos nuevos se crean como borrador; --publish-new permite publicarlos.
  *
  * @package ClinicaEterna
  */
+
+if ( 'cli' !== PHP_SAPI ) { http_response_code( 403 ); exit; }
+if ( in_array( '--dry-run', $argv, true ) || ! in_array( '--apply', $argv, true ) ) {
+	fwrite( STDOUT, "Vista previa: no se modificará WordPress. Modos: --v3, --v4, --home-only o --bootstrap. Añade --apply para ejecutar; --force solo reemplaza contenido editorial explícitamente seleccionado. Los menús y widgets existentes siempre se conservan.\n" );
+	exit( 0 );
+}
+if ( ! array_intersect( array( '--v3', '--v4', '--home-only', '--bootstrap' ), $argv ) ) {
+	fwrite( STDERR, "Selecciona un modo explícito. No se aplicó ningún cambio.\n" ); exit( 2 );
+}
 
 require_once '/var/www/html/wp-load.php';
 
@@ -521,6 +531,9 @@ function ce_figma_allow_contact_map( $allowed, $context ) {
 }
 
 function ce_figma_save_page_content( $page, $content ) {
+	if ( $content === $page->post_content ) { return $page->ID; }
+	add_post_meta( $page->ID, '_ce_generator_content_backup_v1', wp_slash( $page->post_content ), true );
+	wp_save_post_revision( $page->ID );
 	$is_contact = 'contacto' === $page->post_name;
 	if ( $is_contact ) {
 		add_filter( 'wp_kses_allowed_html', 'ce_figma_allow_contact_map', 10, 2 );
@@ -698,9 +711,7 @@ function ce_figma_replace_menu_items( $menu_id, $items ) {
 	if ( ! $menu_id ) {
 		return false;
 	}
-	foreach ( wp_get_nav_menu_items( $menu_id ) ?: array() as $old_item ) {
-		wp_delete_post( $old_item->ID, true );
-	}
+	if ( wp_get_nav_menu_items( $menu_id ) ) { return true; } // Preserve edited and translated menus.
 	foreach ( $items as $position => $item ) {
 		$result = wp_update_nav_menu_item(
 			$menu_id,
@@ -729,7 +740,7 @@ function ce_figma_configure_navigation() {
 			array( 'title' => 'Objetivos', 'url' => ce_figma_page_url( 'objetivos', '/objetivos/' ) ),
 			array( 'title' => 'About', 'url' => ce_figma_page_url( 'sobre-nosotros', '/sobre-nosotros/' ) ),
 			array( 'title' => 'Blog', 'url' => ce_figma_page_url( 'blog', '/blog/' ) ),
-			array( 'title' => 'Eterna Skin Lab', 'url' => ce_figma_page_url( 'contacto', '/contacto/' ) ),
+			array( 'title' => 'Eterna Skin Lab', 'url' => clinica_eterna_skinlab_url() ),
 		)
 	);
 	$cta_ok = ce_figma_replace_menu_items(
@@ -737,8 +748,8 @@ function ce_figma_configure_navigation() {
 		array( array( 'title' => 'Reserva cita', 'url' => ce_figma_page_url( 'contacto', '/contacto/' ) ) )
 	);
 	$locations = get_nav_menu_locations();
-	$locations['primary']     = $primary_id;
-	$locations['header_cta']  = $cta_id;
+	$locations['primary']     = $locations['primary'] ?? $primary_id;
+	$locations['header_cta']  = $locations['header_cta'] ?? $cta_id;
 	set_theme_mod( 'nav_menu_locations', $locations );
 	return $primary_ok && $cta_ok;
 }
@@ -778,7 +789,7 @@ function ce_figma_footer_widgets() {
 					'<a href="' . esc_url( ce_figma_page_url( 'objetivos', '/objetivos/' ) ) . '">Objetivos</a>',
 					'<a href="' . esc_url( ce_figma_page_url( 'sobre-nosotros', '/sobre-nosotros/' ) ) . '">About</a>',
 					'<a href="' . esc_url( ce_figma_page_url( 'blog', '/blog/' ) ) . '">Blog</a>',
-					'<a href="' . esc_url( ce_figma_page_url( 'contacto', '/contacto/' ) ) . '">Eterna Skin Lab</a>',
+					'<a href="' . esc_url( clinica_eterna_skinlab_url() ) . '">Eterna Skin Lab</a>',
 				)
 			),
 		),
@@ -806,12 +817,15 @@ function ce_figma_footer_widgets() {
 }
 
 function ce_figma_configure_footer() {
-	$text_widgets = array( '_multiwidget' => 1 );
+	$text_widgets = get_option( 'widget_text', array( '_multiwidget' => 1 ) );
+	add_option( 'ce_generator_widget_text_backup_v1', $text_widgets, '', false );
 	$sidebars     = get_option( 'sidebars_widgets', array() );
-	$next_id      = 1;
+	$numeric_ids = array_filter( array_keys( $text_widgets ), 'is_int' );
+	$next_id = $numeric_ids ? max( $numeric_ids ) + 1 : 1;
 	$widget_ids   = array();
 
 	foreach ( ce_figma_footer_widgets() as $sidebar => $widget ) {
+		if ( ! empty( $sidebars[ $sidebar ] ) ) { continue; }
 		$id = $next_id++;
 		$text_widgets[ $id ] = array(
 			// El template ya imprime el título de cada columna una sola vez.
@@ -824,6 +838,7 @@ function ce_figma_configure_footer() {
 		$sidebars[ $sidebar ] = array( $widget_ids[ $sidebar ] );
 	}
 
+	add_option( 'ce_generator_sidebars_backup_v1', get_option( 'sidebars_widgets', array() ), '', false );
 	$sidebars['array_version'] = 3;
 	update_option( 'widget_text', $text_widgets );
 	update_option( 'sidebars_widgets', $sidebars );
@@ -2707,7 +2722,7 @@ function ce_figma_v4_faqs() {
 		if ( 5 === $index ) {
 			$copy .= ce_figma_v3_cta( 'Contactar con la clínica', '/contacto/' );
 		}
-		$details .= ce_figma_v4_details( $question, $copy, 'ce-faq-item', 0 === $index );
+		$details .= ce_figma_v4_details( $question, $copy, 'ce-faq-item', false );
 	}
 	return ce_figma_group( 'ce-v4-faqs', ce_figma_heading( 'Preguntas frecuentes', 1 ) . ce_figma_group( 'ce-faq-list', $details ) );
 }
@@ -2789,7 +2804,7 @@ function ce_figma_import_v4() {
 				'post_name'     => $slug,
 				'post_title'    => $title,
 				'post_type'     => 'page',
-				'post_status'   => 'publish',
+				'post_status'   => in_array( '--publish-new', $GLOBALS['argv'], true ) ? 'publish' : 'draft',
 				'post_content'  => $content,
 				'page_template' => 'page-templates/legal.php',
 			) ), true );
@@ -2830,7 +2845,7 @@ function ce_figma_import_v4() {
 			'post_name'    => $slug,
 			'post_title'   => $title,
 			'post_type'    => 'post',
-			'post_status'  => 'publish',
+			'post_status'  => in_array( '--publish-new', $GLOBALS['argv'], true ) ? 'publish' : 'draft',
 			'post_content' => ce_figma_v4_blog_content( $key, $asset, $data['blog'][ $key ] ),
 			'post_excerpt' => $data['blog'][ $key ][0][1],
 			'menu_order'   => 'post1' === $key ? 1 : 2,
@@ -2843,18 +2858,7 @@ function ce_figma_import_v4() {
 		echo "{$slug}: entrada importada.\n";
 	}
 
-	$terms = get_page_by_path( 'terminos-y-condiciones', OBJECT, 'page' );
-	$widgets = get_option( 'widget_text', array() );
-	foreach ( $widgets as $id => $widget ) {
-		if ( isset( $widget['text'] ) && false !== strpos( $widget['text'], '<a href="#">Términos y condiciones</a>' ) ) {
-			$widgets[ $id ]['text'] = str_replace(
-				'<a href="#">Términos y condiciones</a>',
-				'<a href="' . esc_url( get_permalink( $terms ) ) . '">Términos y condiciones</a>',
-				$widget['text']
-			);
-		}
-	}
-	update_option( 'widget_text', $widgets );
+	// Widgets already edited in WordPress are preserved in every mode.
 	return true;
 }
 

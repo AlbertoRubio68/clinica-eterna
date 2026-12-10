@@ -106,7 +106,7 @@ textarea {
 
 body {
 	margin: 0;
-	min-width: 320px;
+	min-width: 0;
 	color: var(--ce-color-ink);
 	background: var(--ce-color-white);
 	line-height: var(--ce-line-height-body);

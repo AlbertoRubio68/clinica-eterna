@@ -1,0 +1,353 @@
+/* Catálogos y páginas editoriales de la exportación de Figma v4. */
+.ce-editorial-page--catalogue .ce-v3-card .ce-image-card h3 {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	margin: 0;
+	padding: 1.5rem 16%;
+	color: var(--ce-color-white);
+	font-family: var(--ce-font-body);
+	font-size: clamp(1rem, 1.55vw, 1.375rem);
+	font-weight: var(--ce-font-weight-semibold);
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.ce-editorial-page .ce-catalogue-intro p {
+	margin: 1rem 0 0;
+}
+
+.ce-editorial-page .ce-catalogue-intro h2 + p {
+	margin-block-start: 2.5rem;
+}
+
+.ce-editorial-page .ce-v3-banner--light h2,
+.ce-editorial-page .ce-v3-banner--light p {
+	color: var(--ce-color-footer);
+}
+
+.ce-editorial-page .ce-v3-banner--light .wp-block-button__link {
+	border-color: var(--ce-color-navy);
+	background: var(--ce-color-navy);
+	color: var(--ce-color-white);
+}
+
+.ce-editorial-page .ce-v3-banner--light .wp-block-button__link:is(:hover, :focus-visible) {
+	border-color: var(--ce-color-navy-hover);
+	background: var(--ce-color-navy-hover);
+}
+
+.ce-editorial-page .ce-v3-banner--light::before {
+	background: transparent;
+}
+
+.ce-editorial-page .ce-v4-faqs {
+	width: min(calc(100% - 1.5rem), 68.5rem);
+	margin-inline: auto;
+	padding-block: clamp(1.25rem, 5vw, 5.25rem);
+}
+
+.ce-v4-faqs h1 {
+	margin: 0 0 clamp(1.5rem, 4.5vw, 4.375rem);
+	font-size: 1.5rem;
+	text-transform: uppercase;
+}
+
+.ce-v4-faqs .ce-faq-list {
+	border: 0;
+}
+
+.ce-v4-faqs .ce-faq-item {
+	margin-block-end: 0.625rem;
+	border: 1px solid var(--ce-color-line);
+}
+
+.ce-v4-faqs .ce-faq-item summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem;
+	color: var(--ce-color-ink);
+	font: inherit;
+	line-height: 1.15;
+	list-style: none;
+}
+
+.ce-v4-faqs .ce-faq-item summary::after {
+	flex: none;
+	font-size: 1.5rem;
+	line-height: 1;
+	content: '+';
+}
+
+.ce-v4-faqs .ce-faq-item[open] summary::after {
+	content: '−';
+}
+
+.ce-v4-faqs .ce-faq-item p {
+	max-width: none;
+	margin: 0;
+	padding: 0 1rem 1.25rem;
+	line-height: 1.25;
+}
+
+.ce-v4-faqs .ce-faq-item .wp-block-buttons {
+	margin: 0 1rem 1rem;
+}
+
+.ce-legal .ce-legal-hero {
+	padding-block: clamp(1.5rem, 3vw, 3rem) 0;
+	border: 0;
+	background: var(--ce-color-white);
+	text-align: center;
+}
+
+.ce-legal .ce-legal-hero h1 {
+	margin: 0;
+	font-size: 1.5rem;
+	text-transform: uppercase;
+}
+
+.ce-legal .ce-legal-content,
+.ce-editorial-page--legal .is-root-container {
+	width: min(calc(100% - 2rem), 76rem);
+	max-width: none;
+	margin-inline: auto;
+	padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+:is(.ce-legal .entry-content, .ce-editorial-page--legal .is-root-container) {
+	line-height: 1.3;
+}
+
+:is(.ce-legal .entry-content, .ce-editorial-page--legal .is-root-container) :is(h2, h3) {
+	margin-block: 2.5rem 1rem;
+	font-size: 1rem;
+	font-weight: var(--ce-font-weight-bold);
+}
+
+:is(.ce-legal .entry-content, .ce-editorial-page--legal .is-root-container) h3 {
+	margin-block-start: 1.25rem;
+}
+
+:is(.ce-legal .entry-content, .ce-editorial-page--legal .is-root-container) :is(p, li, td, th) {
+	overflow-wrap: anywhere;
+}
+
+.ce-blog--figma .ce-blog-list {
+	width: min(calc(100% - 2rem), var(--ce-content-width-wide));
+	padding-block: clamp(1.25rem, 4vw, 4.75rem);
+}
+
+.ce-blog--figma .ce-blog-grid,
+.ce-v4-related__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	align-items: start;
+	gap: 0.75rem;
+}
+
+.ce-blog--figma .ce-blog-intro {
+	position: relative;
+	grid-column: span 2;
+	min-width: 0;
+	aspect-ratio: 1;
+	overflow: hidden;
+	border-radius: 3.5rem;
+	background: var(--ce-color-pink);
+}
+
+.ce-blog-intro img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ce-blog-intro h1 {
+	position: absolute;
+	top: 8%;
+	left: 8%;
+	max-width: 65%;
+	margin: 0;
+	color: var(--ce-color-white);
+	font-family: var(--ce-font-body);
+	font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+	text-transform: uppercase;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card {
+	border: 0;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card__image {
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	border-radius: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card__image img {
+	height: 100%;
+	object-fit: cover;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card__content {
+	padding: 1rem 0.375rem 0;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card :is(h2, h3) {
+	order: -1;
+	margin: 0;
+	font: var(--ce-font-weight-bold) 1rem/1.15 var(--ce-font-body);
+	text-transform: uppercase;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card__date {
+	margin: 0.2rem 0 0.5rem;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card__excerpt {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	font-size: 0.875rem;
+	line-height: 1.2;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-blog-card__excerpt p {
+	margin: 0;
+}
+
+:is(.ce-blog--figma, .ce-v4-related) .ce-text-link {
+	padding-block-start: 0.75rem;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+}
+
+.ce-v4-post-cover {
+	position: relative;
+	height: clamp(33rem, 48.6vw, 43.75rem);
+	background: var(--ce-color-pink);
+}
+
+.ce-v4-post-cover :is(.wp-block-group__inner-container, .wp-block-image, img) {
+	width: 100%;
+	height: 100%;
+}
+
+.ce-v4-post-cover img {
+	display: block;
+	object-fit: cover;
+	object-position: center;
+}
+
+.ce-v4-post-title,
+.ce-editorial-page .ce-v4-post-copy {
+	width: min(calc(100% - 2rem), 46rem);
+	margin-inline: auto;
+}
+
+.ce-editorial-post .entry-content > .ce-v4-post-title {
+	margin-block: clamp(2.5rem, 5vw, 4.375rem) clamp(2rem, 4vw, 3.5rem);
+	font-size: clamp(1.4rem, 2vw, 1.7rem);
+	text-transform: uppercase;
+}
+
+.ce-v4-post-copy :is(h2, h3) {
+	margin-block: 3rem 1rem;
+	font-size: 1.1rem;
+	font-weight: var(--ce-font-weight-bold);
+}
+
+.ce-v4-post-copy h3 {
+	margin-block-start: 1.25rem;
+	font-size: 1rem;
+}
+
+.ce-v4-post-copy :is(p, li) {
+	line-height: 1.3;
+}
+
+.ce-v4-post-copy .ce-v4-post-photo {
+	width: min(100%, 31rem);
+	margin: 3.5rem auto;
+}
+
+.ce-v4-post-copy .ce-v4-post-photo img {
+	display: block;
+	width: 100%;
+	border-radius: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.ce-v4-post-copy .wp-block-buttons {
+	margin-top: 2rem;
+}
+
+.ce-v4-post-copy .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: min(var(--ce-button-width), 80vw);
+	min-height: var(--ce-button-height);
+	font-size: var(--ce-button-font-size);
+}
+
+@media (max-width: 767px) {
+	.ce-v4-post-copy .wp-block-button__link {
+		width: min(var(--ce-button-width-mobile), 80vw);
+		min-height: var(--ce-button-height-mobile);
+		font-size: var(--ce-button-font-size-mobile);
+	}
+}
+
+.ce-v4-related {
+	width: min(calc(100% - 2rem), var(--ce-content-width-wide));
+	margin: 0 auto;
+	padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.ce-v4-related h2 {
+	margin-block: 0 2rem;
+	font-size: 1.5rem;
+}
+
+@media (max-width: 767px) {
+	.ce-v4-faqs h1 {
+		text-align: center;
+	}
+
+	.ce-v4-faqs .ce-faq-item summary {
+		padding: 0.85rem;
+	}
+
+	.ce-blog--figma .ce-blog-grid,
+	.ce-v4-related__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	.ce-blog--figma .ce-blog-intro {
+		grid-column: auto;
+		aspect-ratio: 5 / 8;
+		margin-inline: -1rem;
+		border-radius: 0;
+	}
+
+	.ce-blog--figma .ce-blog-list {
+		padding-block-start: 0;
+	}
+
+	.ce-v4-post-cover {
+		height: 37.5rem;
+	}
+
+	.ce-v4-post-copy .ce-v4-post-photo {
+		margin-block: 2.5rem;
+	}
+}
+

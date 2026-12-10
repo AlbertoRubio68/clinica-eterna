@@ -1,0 +1,536 @@
+/* Figma v2 desktop: evita que los grupos internos de Gutenberg desplacen el
+ * copy de los banners y que la imagen de presentación determine una altura
+ * desproporcionada por su relación de aspecto. */
+@media (min-width: 1024px) {
+	.ce-home-editorial .ce-home-section--objectives .ce-section-heading h2 {
+		font-size: 1.5rem;
+		letter-spacing: 0;
+	}
+
+	.ce-home-editorial .ce-home-section--objectives .ce-section-heading__action .wp-block-button__link {
+		width: var(--ce-button-width);
+		min-width: var(--ce-button-width);
+		min-height: var(--ce-button-height);
+		font-size: var(--ce-button-font-size);
+		font-weight: 500;
+		letter-spacing: 0;
+	}
+
+	.ce-home-editorial .ce-home-hero,
+	.ce-home-editorial .ce-home-hero__inner {
+		min-height: 43.75rem;
+	}
+
+	.ce-home-editorial .ce-home-hero__copy {
+		width: min(100%, 58rem);
+		max-width: 58rem;
+		transform: translate(8.5rem, 3rem);
+	}
+
+	.ce-home-editorial .ce-home-hero .ce-eyebrow {
+		display: none;
+	}
+
+	.ce-home-editorial .ce-home-hero h1 {
+		max-width: none;
+		font-size: clamp(2.5rem, 3.4vw, 3rem);
+		letter-spacing: -0.04em;
+		line-height: 1.08;
+		white-space: nowrap;
+	}
+
+	.ce-home .ce-home-hero__lead {
+		width: 100%;
+		max-width: none;
+		margin-top: 0.25rem;
+		font-size: clamp(2.25rem, 2.9vw, 2.55rem);
+		line-height: 1.12;
+		white-space: nowrap;
+	}
+
+	.ce-home-editorial .ce-home-hero__actions {
+		gap: 1.25rem;
+		margin-top: 5.25rem;
+	}
+
+	.ce-home-editorial .ce-home-hero__actions .wp-block-button__link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--ce-button-width);
+		min-height: var(--ce-button-height);
+		padding: var(--ce-button-padding);
+		font-size: var(--ce-button-font-size);
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: uppercase;
+	}
+
+	.ce-home-editorial .ce-home-about > .wp-block-group__inner-container {
+		height: 44rem;
+		min-height: 44rem;
+	}
+
+	.ce-home-editorial .ce-home-about__media {
+		min-height: 0;
+	}
+
+	.ce-home-editorial .ce-home-about__media .ce-theme-image,
+	.ce-home-editorial .ce-home-about__media .ce-theme-image img {
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.ce-home-editorial .ce-home-about__content {
+		align-self: stretch;
+		justify-content: center;
+	}
+}
+
+/* Portada de Figma v2 con botones, imágenes y citas editables en Gutenberg. */
+.ce-home-editorial .wp-block-buttons:not(.ce-home-hero__actions) {
+	margin: 0;
+}
+
+.ce-home-editorial .ce-home-hero__actions,
+.ce-home-editorial .ce-home-recommendation__content .wp-block-buttons,
+.ce-home-editorial .ce-home-skinlab__content .wp-block-buttons,
+.ce-home-editorial .ce-home-valuation .wp-block-buttons {
+	justify-content: center;
+}
+
+.ce-home-editorial .ce-home-section {
+	padding-block: clamp(2rem, 3vw, 3.5rem);
+	background: var(--ce-color-white);
+}
+
+.ce-home-editorial .ce-home-section .ce-section-heading {
+	margin-block-end: 1.5rem;
+}
+
+.ce-home-editorial .ce-image-card {
+	min-height: 0;
+	aspect-ratio: 10 / 13;
+	border-radius: calc(var(--ce-radius-card) * 2);
+}
+
+.ce-home-editorial .ce-image-card::after {
+	position: absolute;
+	inset: 0;
+	background: rgba(var(--ce-color-navy-deep-rgb), 0.18);
+	content: '';
+	pointer-events: none;
+}
+
+.ce-home-editorial .ce-image-card h3 {
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 1rem;
+	font-size: clamp(0.9rem, 1.15vw, 1.25rem);
+}
+
+.ce-home-editorial .ce-treatment-card h3 a::after {
+	position: absolute;
+	inset: 0;
+	content: '';
+}
+
+.ce-home-editorial .ce-carousel__viewport {
+	padding-block: 0;
+}
+
+/* El área visible llega a ambos bordes; el espacio de los extremos se desplaza con las tarjetas. */
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel {
+	--ce-carousel-edge-space: clamp(1rem, 1.7vw, 1.5rem);
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__viewport {
+	scroll-padding-inline: var(--ce-carousel-edge-space);
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__item:first-child {
+	margin-inline-start: var(--ce-carousel-edge-space);
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__track > .wp-block-group__inner-container::after {
+	flex: 0 0 calc(var(--ce-carousel-edge-space) - 0.6rem);
+	content: '';
+}
+
+@media (min-width: 768px) {
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) {
+		container-type: inline-size;
+	}
+
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel {
+		width: 100cqi;
+		margin-inline: calc(50% - 50cqi);
+	}
+}
+
+.ce-home-editorial .ce-carousel__controls {
+	position: absolute;
+	inset: 50% 0.5rem auto;
+	z-index: 4;
+	justify-content: space-between;
+	margin: 0;
+	pointer-events: none;
+	transform: translateY(-50%);
+}
+
+.ce-home-editorial .ce-carousel__controls button {
+	pointer-events: auto;
+}
+
+/* Controles de las galerías de Objetivos y Tecnologías. */
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls {
+	inset-inline: 1.125rem;
+}
+
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) [data-ce-carousel-action="next"] {
+	margin-inline-start: auto;
+}
+
+.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button[hidden],
+.ce-home-editorial .entry-content :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel:not([data-ce-carousel-ready]) .ce-carousel__controls {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls {
+		inset-inline: 1.25rem;
+	}
+
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--technologies) .ce-carousel__controls button::before {
+		width: 0.6875rem;
+		height: 0.6875rem;
+	}
+}
+
+.ce-home-editorial :is(.ce-home-recommendation, .ce-home-skinlab) {
+	isolation: isolate;
+}
+
+.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-skinlab__content) {
+	width: min(100%, 64rem);
+	max-width: none;
+	margin-inline: auto;
+	padding: 1.5rem 1rem;
+}
+
+.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-skinlab__content),
+.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-skinlab__content) > .wp-block-group__inner-container {
+	display: grid;
+	justify-items: center;
+	gap: 1.5rem;
+}
+
+.ce-home-editorial .ce-home-skinlab__content,
+.ce-home-editorial .ce-home-skinlab__content > .wp-block-group__inner-container {
+	row-gap: clamp(1.5rem, 2.25vw, 2rem);
+}
+
+.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-skinlab__content) p:not(.ce-eyebrow) {
+	margin: 0;
+	font-weight: var(--ce-font-weight-semibold);
+	line-height: 1.1;
+}
+
+.ce-home-editorial .ce-home-recommendation__content p:not(.ce-eyebrow) {
+	max-width: 61rem;
+	color: var(--ce-color-navy);
+	font-size: clamp(1.0625rem, 1.53vw, 1.375rem);
+}
+
+.ce-home-editorial .ce-home-skinlab__content p:not(.ce-eyebrow) {
+	max-width: 25rem;
+	font-size: clamp(1rem, 1.25vw, 1.125rem);
+}
+
+.ce-home-editorial .ce-home-about {
+	background: var(--ce-color-white);
+}
+
+.ce-home-editorial .ce-home-gift-card {
+	position: relative;
+	display: grid;
+	min-height: 20rem;
+	place-items: center;
+	padding: 3rem 1.5rem;
+	background: url('../images/home/gift-card-desktop.webp') center / cover no-repeat;
+	color: var(--ce-color-white);
+	text-align: center;
+}
+
+.ce-home-editorial .ce-home-gift-card__content {
+	width: min(100%, 44rem);
+}
+
+.ce-home-editorial .ce-home-gift-card h2 {
+	margin: 0 0 1rem;
+	color: var(--ce-color-white);
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	font-weight: var(--ce-font-weight-regular);
+	text-transform: uppercase;
+}
+
+.ce-home-editorial .ce-home-gift-card p {
+	margin: 0 auto 1.5rem;
+	font-size: clamp(1rem, 1.35vw, 1.25rem);
+	font-weight: var(--ce-font-weight-semibold);
+}
+
+.ce-home-editorial .ce-home-gift-card .wp-block-buttons {
+	justify-content: center;
+}
+
+.ce-home-editorial .ce-home-gift-card .wp-block-button__link {
+	width: min(var(--ce-button-width), 100%);
+	min-height: var(--ce-button-height);
+	padding: var(--ce-button-padding);
+	border-color: var(--ce-color-white);
+	color: var(--ce-color-white);
+	font-size: var(--ce-button-font-size);
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+	.ce-home-editorial .ce-home-gift-card {
+		min-height: 28rem;
+		padding: 3rem 1.25rem;
+		background-image: url('../images/home/gift-card-mobile.webp');
+	}
+
+	.ce-home-editorial .ce-home-gift-card p {
+		max-width: 23rem;
+	}
+
+	.ce-home-editorial .ce-home-gift-card .wp-block-button__link {
+		width: min(var(--ce-button-width-mobile), 80vw);
+		min-height: var(--ce-button-height-mobile);
+		font-size: var(--ce-button-font-size-mobile);
+	}
+}
+
+.ce-home-editorial .ce-home-about__content {
+	align-items: center;
+	justify-self: center;
+	width: 100%;
+	padding: 3rem 2rem;
+	text-align: center;
+}
+
+.ce-home-editorial .ce-home-about__content > .wp-block-group__inner-container {
+	align-items: center;
+}
+
+.ce-home-editorial .ce-home-about__content h2,
+.ce-home-editorial .ce-home-valuation h2 {
+	font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+}
+
+.ce-home-editorial .ce-home-about__content p,
+.ce-home-editorial .ce-home-valuation p {
+	color: var(--ce-color-ink);
+}
+
+.ce-home-editorial .ce-home-skinlab {
+	min-height: clamp(37.5rem, 49vw, 44rem);
+}
+
+.ce-home-editorial .ce-home-valuation {
+	padding: 2rem 1rem;
+}
+
+.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-about__content, .ce-home-skinlab__content, .ce-home-valuation) .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: min(var(--ce-button-width), 80vw);
+	min-height: var(--ce-button-height);
+	font-size: var(--ce-button-font-size);
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.ce-home-editorial .ce-home-testimonials .ce-section-heading {
+	margin: 0;
+}
+
+.ce-home-editorial .ce-home-testimonials .ce-testimonial-card {
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ce-home-editorial .ce-home-testimonials .ce-carousel__controls {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	.ce-home-editorial .ce-home-section .ce-section-heading h2 {
+		font-size: 1.5rem;
+	}
+
+	.ce-home-editorial .ce-home-section .ce-section-heading__action .wp-block-button__link {
+		width: var(--ce-button-width);
+		min-height: var(--ce-button-height);
+		font-size: var(--ce-button-font-size);
+		font-weight: 500;
+		letter-spacing: 0;
+	}
+
+	.ce-home-editorial .ce-home-section .ce-carousel__item {
+		flex-basis: clamp(25.25rem, 28vw, 30rem);
+	}
+}
+
+@media (max-width: 767px) {
+	.ce-home-editorial .ce-home-hero__inner {
+		align-items: end;
+		padding: 6rem 1rem 2rem;
+	}
+
+	.ce-home-editorial .ce-home-hero__inner > .wp-block-group__inner-container {
+		align-items: end;
+	}
+
+	.ce-home-editorial .ce-home-hero__lead {
+		font-size: 1.2rem;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+
+	.ce-home-editorial .ce-home-hero__actions {
+		width: min(100%, var(--ce-button-width-mobile));
+		gap: 0.65rem;
+		margin: clamp(3.5rem, 20vw, 6rem) auto 0;
+	}
+
+	.ce-home-editorial .ce-home-hero__actions .wp-block-button__link {
+		min-height: var(--ce-button-height-mobile);
+		font-size: 0.875rem;
+	}
+
+	.ce-home-editorial .ce-home-section {
+		padding-block: 2.25rem;
+	}
+
+	.ce-home-editorial .ce-home-section .ce-section-heading {
+		margin-block-end: 2.25rem;
+	}
+
+	.ce-home-editorial .ce-section-heading--split,
+	.ce-home-editorial .ce-section-heading--split > .wp-block-group__inner-container {
+		flex-wrap: wrap;
+	}
+
+	.ce-home-editorial .ce-section-heading--split h2 {
+		font-size: clamp(1.05rem, 5vw, 1.35rem);
+	}
+
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--treatments, .ce-home-section--technologies) .ce-section-heading--split > .wp-block-group__inner-container {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+	}
+
+	.ce-home-editorial :is(.ce-home-section--objectives, .ce-home-section--treatments, .ce-home-section--technologies) .ce-section-heading--split h2 {
+		min-width: 0;
+		max-width: none;
+	}
+
+	.ce-home-editorial .ce-section-heading__action .wp-block-button__link {
+		min-width: clamp(7rem, 47vw, 11.2rem);
+		min-height: var(--ce-button-height-mobile);
+		font-size: clamp(0.66rem, 3.6vw, 1rem);
+		white-space: normal;
+	}
+
+	.ce-home-editorial .ce-home-section .ce-carousel {
+		margin-inline: -1rem;
+	}
+
+	.ce-home-editorial .ce-home-section .ce-carousel__item {
+		flex-basis: 84%;
+	}
+
+	.ce-home-editorial .ce-home-section .ce-carousel__controls,
+	.ce-home-editorial .ce-home-testimonials .ce-carousel__controls {
+		display: flex;
+	}
+
+	.ce-home-editorial .ce-treatment-card {
+		border-radius: var(--ce-radius-card);
+	}
+
+	.ce-home-editorial .ce-treatment-card h3 {
+		padding-inline: 0.5rem;
+		font-size: clamp(0.76rem, 3.9vw, 1rem);
+	}
+
+	.ce-home-editorial .ce-home-recommendation {
+		min-height: 37.5rem;
+	}
+
+	.ce-home-editorial .ce-home-about__media {
+		aspect-ratio: 5 / 8;
+	}
+
+	.ce-home-editorial .ce-home-about__content {
+		min-height: 34rem;
+	}
+
+	.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-about__content, .ce-home-skinlab__content, .ce-home-valuation) .wp-block-button__link {
+		width: min(var(--ce-button-width-mobile), 80vw);
+		min-height: var(--ce-button-height-mobile);
+		font-size: var(--ce-button-font-size-mobile);
+	}
+
+	.ce-home-editorial .ce-home-recommendation__content p:not(.ce-eyebrow) {
+		max-width: 20.5rem;
+		font-size: 1rem;
+	}
+
+	.ce-home-editorial .ce-home-skinlab__content p:not(.ce-eyebrow) {
+		max-width: 20rem;
+	}
+
+	.ce-home-editorial :is(.ce-home-recommendation__content, .ce-home-skinlab__content) .wp-block-button__link {
+		min-height: var(--ce-button-height-mobile);
+		padding-block: 0.5rem;
+		font-size: var(--ce-button-font-size-mobile);
+		line-height: 1.1;
+	}
+
+	.ce-home-editorial .ce-home-recommendation__content .wp-block-button__link {
+		padding-inline: 0.75rem;
+	}
+
+	.ce-home-editorial .ce-home-skinlab__content .wp-block-button__link {
+		padding-inline: 1rem;
+	}
+
+	.ce-home-editorial .ce-home-testimonials .ce-testimonial-grid {
+		display: flex;
+		flex-wrap: nowrap !important;
+	}
+
+	.ce-home-editorial .ce-home-testimonials .ce-testimonial-card {
+		display: block;
+		flex: 0 0 92% !important;
+	}
+
+	.ce-home-editorial .ce-home-testimonials .ce-testimonial-card p {
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+}
+

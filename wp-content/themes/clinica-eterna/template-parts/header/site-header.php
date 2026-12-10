@@ -7,7 +7,7 @@
 
 $booking_url    = clinica_eterna_booking_url();
 $gift_card_url  = clinica_eterna_integrations()['gift_card'];
-$has_booking    = clinica_eterna_integrations()['doctoralia'] || clinica_eterna_integrations()['recipient'];
+$has_booking    = (bool) clinica_eterna_integrations()['doctoralia'];
 $language_items = clinica_eterna_get_language_switcher_items();
 $light_header = is_home() || is_archive() || is_page_template( array( 'page-templates/legal.php', 'page-templates/faqs.php', 'page-templates/blog.php' ) )
 	|| is_page( array( 'aviso-legal', 'politica-privacidad', 'politica-cookies', 'terminos-y-condiciones', 'faqs', 'blog' ) );

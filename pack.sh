@@ -30,5 +30,6 @@ rm -f -- "$OUTPUT_FILE"
 
 (cd "$ROOT_DIR/wp-content/themes" && zip -qr "$OUTPUT_FILE" clinica-eterna \
 	-x 'clinica-eterna/.DS_Store' 'clinica-eterna/*/.DS_Store' \
-	-x 'clinica-eterna/Thumbs.db' 'clinica-eterna/*/Thumbs.db')
+	-x 'clinica-eterna/Thumbs.db' 'clinica-eterna/*/Thumbs.db' \
+	-x '*Zone.Identifier' '*.Identifier' '*.tmp' '*.bak')
 echo "ZIP creado: $OUTPUT_FILE"
