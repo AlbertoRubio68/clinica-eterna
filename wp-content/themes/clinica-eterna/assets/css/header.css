@@ -570,7 +570,7 @@ a.site-footer__social-link:hover {
 	.main-navigation > #primary-menu {
 		position: absolute;
 		inset-block-start: calc(100% + 0.75rem);
-		inset-inline-end: -1.125rem;
+		inset-inline-end: -0.75rem;
 		z-index: 10;
 		display: none;
 		align-items: stretch;
@@ -614,16 +614,18 @@ a.site-footer__social-link:hover {
 		display: flex;
 	}
 
-	.mobile-menu-actions .header-cta {
+	.main-navigation > #primary-menu .mobile-menu-actions .header-cta {
 		width: 100%;
-		border-color: var(--ce-color-ink);
-		color: var(--ce-color-ink);
+		border-color: var(--ce-color-navy);
+		background: var(--ce-color-navy);
+		color: var(--ce-color-white);
 		font-size: 1rem;
 	}
 
-	.mobile-menu-actions .header-cta:is(:hover, :focus-visible) {
-		background: var(--ce-color-sage);
-		color: var(--ce-color-ink);
+	.main-navigation > #primary-menu .mobile-menu-actions .header-cta:is(:hover, :focus-visible) {
+		border-color: var(--ce-color-navy-hover);
+		background: var(--ce-color-navy-hover);
+		color: var(--ce-color-white);
 	}
 
 	.main-navigation.is-open > #primary-menu {

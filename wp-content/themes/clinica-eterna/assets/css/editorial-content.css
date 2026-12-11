@@ -159,6 +159,12 @@
 	background: var(--ce-color-pink);
 }
 
+.ce-blog-intro > picture {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+
 .ce-blog-intro img {
 	display: block;
 	width: 100%;

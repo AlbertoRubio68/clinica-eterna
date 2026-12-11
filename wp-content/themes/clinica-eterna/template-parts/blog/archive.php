@@ -38,7 +38,7 @@ $archive_title = $archive_title ? $archive_title : __( 'Blog', 'clinica-eterna' 
 		<div class="ce-blog-grid">
 			<?php if ( is_home() ) : ?>
 				<header class="ce-blog-intro">
-					<?php echo clinica_eterna_get_theme_image( 'assets/images/figma-v3/about/proceso-tratamiento-seguimiento.webp', '', '', array(), 'eager', 'high' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo clinica_eterna_get_theme_image( 'assets/images/originals/blog/portada-desktop.png', '', 'assets/images/originals/blog/portada-mobile.png', array(), 'eager', 'high' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<h1><?php esc_html_e( 'Descubre más sobre medicina estética y cuidado de la piel', 'clinica-eterna' ); ?></h1>
 				</header>
 			<?php endif; ?>

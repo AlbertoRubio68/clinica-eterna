@@ -1,5 +1,17 @@
 # Registro de cambios
 
+## 3.3.94 — 2026-12-11
+
+- Sustituye la portada del Blog por las dos imágenes originales PNG aportadas: escritorio 681×681 y móvil 375×600, sin recomprimir ni alterar el color.
+- Selección nativa mediante picture hasta 767 px, con dimensiones, carga prioritaria y encuadre específico por dispositivo; compartida por castellano y catalán.
+- Recursos propios del Blog: About conserva su fotografía. Sin capas oscuras, sombras, ZIP ni publicación.
+
+## 3.3.93 — 2026-12-11
+
+- Ajusta el anclaje del menú móvil para que no sobresalga 3 px en pantallas de 320 px con barra de scroll clásica.
+- Mantiene texto blanco, fondo y borde azul en los CTA de reserva y regalo del menú móvil: el estilo genérico de los enlaces ya no cambia el texto de Reserva cita a negro.
+- Completa la revisión visual ES/CA de páginas y estados interactivos. Sin ZIP ni publicación.
+
 ## 3.3.92 — 2026-12-11
 
 - Permite que el cuerpo se ajuste al ancho útil en pantallas pequeñas, incluida la barra de scroll clásica: elimina el mínimo fijo de 320 px que provocaba 15 px de desbordamiento en un viewport de 320 px.

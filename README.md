@@ -1,6 +1,6 @@
 # Clínica ETERNA
 
-WordPress con el tema clásico independiente `clinica-eterna`, versión 3.3.92.
+WordPress con el tema clásico independiente `clinica-eterna`, versión 3.3.94.
 
 ## Estado vigente
 
