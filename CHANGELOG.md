@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 3.3.95 — 2026-12-19
+
+- Corrige el icono del botón flotante de WhatsApp en todas las páginas e idiomas. El dibujo pasa a formar parte del botón y evita el cuadrado blanco cuando no se carga el CSS de Contacto.
+
 ## 3.3.94 — 2026-12-11
 
 - Sustituye la portada del Blog por las dos imágenes originales PNG aportadas: escritorio 681×681 y móvil 375×600, sin recomprimir ni alterar el color.

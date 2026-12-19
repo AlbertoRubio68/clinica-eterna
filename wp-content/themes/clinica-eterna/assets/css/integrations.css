@@ -100,10 +100,10 @@
 }
 
 .ce-whatsapp-launcher__icon {
+	display: block;
+	flex: none;
 	width: 1.5rem;
 	height: 1.5rem;
-	background: currentColor;
-	mask: var(--ce-contact-icon) center / contain no-repeat;
 }
 
 body:has(.faz-consent-container:not(.faz-hide), .faz-modal.faz-modal-open, .main-navigation.is-open) .ce-whatsapp-launcher {

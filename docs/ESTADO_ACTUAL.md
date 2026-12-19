@@ -1,6 +1,6 @@
 # Estado actual y decisiones de Clínica ETERNA
 
-Actualizado: 2026-12-11. Tema: 3.3.94. Registro de tareas: [ESTADO_TAREAS.md](ESTADO_TAREAS.md).
+Actualizado: 2026-12-19. Tema: 3.3.95. Registro de tareas: [ESTADO_TAREAS.md](ESTADO_TAREAS.md).
 
 ## Arquitectura
 
