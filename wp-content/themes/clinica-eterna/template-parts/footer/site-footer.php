@@ -69,7 +69,14 @@ $social_links = array(
 		<div class="site-footer__inner">
 			<div class="site-footer__copyright">
 				<?php if ( is_active_sidebar( 'footer-copyright' ) ) : ?>
-					<?php dynamic_sidebar( 'footer-copyright' ); ?>
+					<?php
+					$remove_design_credit = static function ( $text ) {
+						return preg_replace( '~\h*/\h*(?:Diseño|Disseny)\h+web\h+Fuego\h+Haus(?:®|&reg;|&#174;|&#x0*ae;)~iu', '', $text ) ?? $text;
+					};
+					add_filter( 'widget_text', $remove_design_credit );
+					dynamic_sidebar( 'footer-copyright' );
+					remove_filter( 'widget_text', $remove_design_credit );
+					?>
 				<?php else : ?>
 					<p>
 						<?php

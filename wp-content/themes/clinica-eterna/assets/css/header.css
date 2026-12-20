@@ -503,6 +503,24 @@ a.site-footer__social-link:hover {
 		gap: clamp(0.5rem, 0.65vw, 0.875rem);
 	}
 
+	.main-navigation > #primary-menu > ul > .menu-item-has-children {
+		--ce-submenu-toggle-offset: 0.25rem;
+	}
+
+	.main-navigation > #primary-menu > ul > .menu-item-has-children > a {
+		padding-inline-end: calc(1.5rem - var(--ce-submenu-toggle-offset));
+	}
+
+	.main-navigation > #primary-menu > ul > .menu-item-has-children > .submenu-toggle {
+		/* El área clicable ocupa parte del hueco, pero la flecha termina con su opción. */
+		inset-inline-end: calc(-1 * var(--ce-submenu-toggle-offset));
+	}
+
+	.main-navigation > #primary-menu > ul > .menu-item-has-children > .submenu-toggle::before {
+		justify-self: end;
+		margin-inline-end: calc(0.09375rem + var(--ce-submenu-toggle-offset));
+	}
+
 	.main-navigation > #primary-menu > ul > li > a {
 		font-size: clamp(0.875rem, 1.05vw, 1rem);
 		white-space: nowrap;

@@ -313,9 +313,21 @@
 	display: none;
 }
 
+.ce-editorial-page--about .ce-figma-process-card .ce-image-card__image img {
+	filter: brightness(0.6);
+}
+
 .ce-editorial-page--about .ce-figma-process-card__copy :is(h3, p) {
 	color: var(--ce-color-white);
 	line-height: 1.4;
+}
+
+.ce-editorial-page--about .ce-figma-process-card__copy h3 {
+	font-weight: 800;
+}
+
+.ce-editorial-page--about .ce-figma-process-card__copy p {
+	font-weight: var(--ce-font-weight-semibold);
 }
 
 .ce-editorial-page--about .ce-figma-split__copy {

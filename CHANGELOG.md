@@ -1,5 +1,29 @@
 # Registro de cambios
 
+## 3.3.101 — 2026-12-20
+
+- Retira el crédito de diseño de Fuego Haus del pie de página en castellano y catalán.
+
+## 3.3.100 — 2026-12-20
+
+- Acerca las flechas de Tratamientos y Objetivos 0,25 rem a sus etiquetas en el escritorio ES/CA y conserva la separación visual entre opciones.
+
+## 3.3.99 — 2026-12-20
+
+- Iguala visualmente la separación entre las opciones del menú de escritorio en ES/CA. La flecha de cada desplegable marca el final de su elemento y la lista aplica el mismo espacio después de cada opción.
+
+## 3.3.98 — 2026-12-20
+
+- Reduce en 0,5 rem el espacio después de Tratamientos y Objetivos en el menú de escritorio, también en catalán.
+
+## 3.3.97 — 2026-12-19
+
+- Actualiza la cabecera de la entrada de ácido hialurónico en castellano y catalán con los PNG originales de escritorio y móvil. La portada elige la imagen según el ancho de pantalla.
+
+## 3.3.96 — 2026-12-19
+
+- Oscurece ligeramente las tres fotos originales de Proceso en About y refuerza el peso de sus títulos y párrafos en castellano y catalán, también en móvil.
+
 ## 3.3.95 — 2026-12-19
 
 - Corrige el icono del botón flotante de WhatsApp en todas las páginas e idiomas. El dibujo pasa a formar parte del botón y evita el cuadrado blanco cuando no se carga el CSS de Contacto.

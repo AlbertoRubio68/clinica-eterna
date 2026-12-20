@@ -1,6 +1,6 @@
 # Estado actual y decisiones de Clínica ETERNA
 
-Actualizado: 2026-12-19. Tema: 3.3.95. Registro de tareas: [ESTADO_TAREAS.md](ESTADO_TAREAS.md).
+Actualizado: 2026-12-20. Tema: 3.3.101. Registro de tareas: [ESTADO_TAREAS.md](ESTADO_TAREAS.md).
 
 ## Arquitectura
 
@@ -15,9 +15,9 @@ Tema clásico independiente, sin Storefront/WooCommerce. Contenido en bloques na
 | Inicio | Composición actual aprobada y cambios posteriores del registro; flechas según v4 |
 | Cabecera | Desplegables 3.3.88; ajuste de anclaje y CTA móvil 3.3.93; logo azul en cabeceras claras y blanco sobre fotos |
 | Portada del Blog | PNG originales específicos para escritorio/móvil aportados el 11/12/2026, tema 3.3.94; compartidos ES/CA |
-| Fotografías | Originales disponibles, WebP sin pérdida; sin capas oscuras, recuadros oscuros ni sombras de letras |
+| Fotografías | Originales disponibles, WebP sin pérdida. Las tres fotos de Proceso de About llevan un oscurecimiento ligero y el texto gana peso. Sin capas, recuadros ni sombras de texto |
 
-El usuario mantiene dos CTA (azul/contorno) y círculos blancos de carrusel como excepción. No restaurar overlays siguiendo un backlog antiguo. Los seis archivos originales del Blog pendientes siguen pendientes por decisión del usuario.
+El usuario mantiene dos CTA (azul/contorno) y círculos blancos de carrusel como excepción. No restaurar overlays siguiendo un backlog antiguo. La entrada de ácido hialurónico usa las dos fotos originales de cabecera aportadas el 19/12/2026. Quedan cuatro archivos originales del Blog pendientes.
 
 ## Datos confirmados
 

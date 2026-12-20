@@ -12,7 +12,7 @@
 
 ## Preferencias confirmadas del usuario
 
-- Conservar las fotografías originales disponibles. No oscurecerlas, añadir fondos oscuros a los textos ni sombras de letras.
+- Conservar las fotografías originales disponibles. Las tres fotos de Proceso de About llevan un oscurecimiento ligero por petición del usuario. Mantener el brillo original en el resto de fotos y prescindir de fondos oscuros y sombras de texto.
 - About usa Figma v6. El contenido editorial de categorías, FAQs, legales y entradas parte de v5. Las flechas de Inicio siguen la referencia v4 aprobada.
 - No cambiar los horarios actuales por compararlos con mockups.
 - Dos estilos de CTA: azul sólido y contorno transparente. Los controles de carrusel blancos son la excepción expresa de diseño.
