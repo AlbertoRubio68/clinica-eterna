@@ -70,7 +70,6 @@ if ( have_posts() ) {
 		</div>
 	</section>
 	<?php endif; ?>
-	<?php get_template_part( 'template-parts/pages/contact-request' ); ?>
 </main>
 
 <?php get_footer(); ?>

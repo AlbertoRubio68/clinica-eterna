@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 3.3.104 — 2026-12-20
+
+- Retira la franja adicional de reserva tras el contenido de Contacto en ES y CA. Los botones de la cabecera y de la página mantienen el enlace a Doctoralia.
+
 ## 3.3.103 — 2026-12-20
 
 - Compacta la franja inferior del pie. El copyright y los enlaces comparten fila cuando caben, con espacio reservado para los accesos flotantes a WhatsApp y cookies.
