@@ -110,8 +110,23 @@ body:has(.faz-consent-container:not(.faz-hide), .faz-modal.faz-modal-open, .main
 	display: none;
 }
 
-body:has(.ce-whatsapp-launcher) .site-footer__bottom {
-	padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
+body:has(.ce-whatsapp-launcher, .faz-btn-revisit) .site-footer__bottom {
+	padding-block-end: calc(3.25rem + max(1rem, env(safe-area-inset-bottom, 0px)));
+}
+
+@media (min-width: 1024px) {
+	/* En pantallas anchas los botones quedan a los lados, sin añadir altura al pie. */
+	body:has(.ce-whatsapp-launcher, .faz-btn-revisit) .site-footer__bottom {
+		padding-block-end: env(safe-area-inset-bottom, 0px);
+	}
+
+	body:has(.faz-btn-revisit) .site-footer__bottom > .site-footer__inner {
+		padding-inline-start: max(0px, calc(4rem - var(--ce-footer-gutter)));
+	}
+
+	body:has(.ce-whatsapp-launcher) .site-footer__bottom > .site-footer__inner {
+		padding-inline-end: max(0px, calc(10rem + max(1rem, env(safe-area-inset-right, 0px)) - var(--ce-footer-gutter)));
+	}
 }
 
 @media print {
@@ -123,8 +138,7 @@ body:has(.ce-whatsapp-launcher) .site-footer__bottom {
 .site-footer .ce-footer-integrations {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.75rem 1rem;
-	margin-block-start: 0.75rem;
+	gap: 0.25rem 0.75rem;
 }
 
 .site-footer .ce-footer-integrations button {
@@ -137,6 +151,9 @@ body:has(.ce-whatsapp-launcher) .site-footer__bottom {
 }
 
 .site-footer .ce-footer-integrations :is(a, button) {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 1.5rem;
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
 }

@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 3.3.103 — 2026-12-20
+
+- Compacta la franja inferior del pie. El copyright y los enlaces comparten fila cuando caben, con espacio reservado para los accesos flotantes a WhatsApp y cookies.
+
 ## 3.3.102 — 2026-12-20
 
 - Sustituye el carrusel de valoraciones de Inicio y About en ES/CA por el shortcode de Trustindex para reseñas de Google. La sección se oculta si WordPress no reconoce el shortcode.

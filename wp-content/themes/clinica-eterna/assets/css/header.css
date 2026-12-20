@@ -451,8 +451,13 @@ a.site-footer__social-link:hover {
 }
 
 .site-footer__copyright {
-	padding-block: 4.125rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1.25rem;
+	padding-block: 0.625rem;
 	font-size: 0.875rem;
+	line-height: 1.35;
 	overflow-wrap: anywhere;
 }
 
@@ -722,9 +727,5 @@ a.site-footer__social-link:hover {
 
 	.site-footer__column--redes .site-footer__column-title {
 		margin-block-end: 1.5rem;
-	}
-
-	.site-footer__copyright {
-		padding-block: 1.5rem;
 	}
 }
