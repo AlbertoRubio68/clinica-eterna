@@ -53,3 +53,50 @@ add_filter( 'the_content', static function ( $html ) {
 	if ( ! is_admin() && clinica_eterna_is_legal_post() ) { return clinica_eterna_remove_legal_notes( $html ); }
 	return $html;
 }, 30 );
+
+/**
+ * Replace only the old reviews carousel, keeping the section and its heading.
+ * The home page places the carousel inside an extra container group.
+ */
+function clinica_eterna_replace_review_carousel( $block, $shortcode_block ) {
+	foreach ( $block['innerBlocks'] as $index => $child ) {
+		if ( 'core/group' !== $child['blockName'] ) {
+			continue;
+		}
+
+		$classes = preg_split( '/\s+/', $child['attrs']['className'] ?? '' );
+		if ( in_array( 'ce-carousel', $classes, true ) ) {
+			$block['innerBlocks'][ $index ] = $shortcode_block;
+		} elseif ( in_array( 'ce-container', $classes, true ) ) {
+			$block['innerBlocks'][ $index ] = clinica_eterna_replace_review_carousel( $child, $shortcode_block );
+		}
+	}
+
+	return $block;
+}
+
+add_filter( 'render_block_data', static function ( $block ) {
+	if ( is_admin() || 'core/group' !== $block['blockName'] ) {
+		return $block;
+	}
+
+	$classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
+	if ( ! in_array( 'ce-home-testimonials', $classes, true ) ) {
+		return $block;
+	}
+
+	$shortcode_block = parse_blocks( "<!-- wp:shortcode -->\n[trustindex no-registration=google]\n<!-- /wp:shortcode -->" )[0];
+	$updated = clinica_eterna_replace_review_carousel( $block, $shortcode_block );
+	if ( $updated === $block || shortcode_exists( 'trustindex' ) ) {
+		return $updated;
+	}
+
+	// With the plugin inactive, omit the section instead of printing raw shortcode.
+	return array(
+		'blockName'    => null,
+		'attrs'        => array(),
+		'innerBlocks'  => array(),
+		'innerHTML'    => '',
+		'innerContent' => array(),
+	);
+} );

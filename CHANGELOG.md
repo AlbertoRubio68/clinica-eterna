@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 3.3.102 — 2026-12-20
+
+- Sustituye el carrusel de valoraciones de Inicio y About en ES/CA por el shortcode de Trustindex para reseñas de Google. La sección se oculta si WordPress no reconoce el shortcode.
+
 ## 3.3.101 — 2026-12-20
 
 - Retira el crédito de diseño de Fuego Haus del pie de página en castellano y catalán.
